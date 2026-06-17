@@ -1,0 +1,1 @@
+{"nodes": [{"id": "in", "kind": "input"}, {"id": "mp", "kind": "op", "op": "MaxPool", "inputs": ["in"], "attrs": {"kernel_shape": [30, 1], "strides": [1, 1], "pads": [29, 0, 0, 0]}}, {"id": "out", "kind": "output", "inputs": ["mp"]}], "positions": {}}

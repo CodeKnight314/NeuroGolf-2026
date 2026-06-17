@@ -1,0 +1,42 @@
+[
+ {
+  "task": 206,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/verify_rounds/r221/task206.onnx",
+  "gain": 0.022,
+  "cost": 6535,
+  "points": 16.215072373941677,
+  "tag": "claude-derive"
+ },
+ {
+  "task": 20,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/verify_rounds/r221/task020.onnx",
+  "gain": 0.013,
+  "cost": 7402,
+  "points": 16.0904944870539,
+  "tag": "claude-derive"
+ },
+ {
+  "task": 76,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/verify_rounds/r221/task076.onnx",
+  "gain": 0.012,
+  "cost": 43661,
+  "points": 14.315789465898172,
+  "tag": "claude-derive"
+ },
+ {
+  "task": 66,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/verify_rounds/r221/task066.onnx",
+  "gain": 0.008,
+  "cost": 36530,
+  "points": 14.494110880210672,
+  "tag": "claude-derive"
+ },
+ {
+  "task": 216,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/verify_rounds/r221/task216.onnx",
+  "gain": 0.004,
+  "cost": 84642,
+  "points": 13.653814123697442,
+  "tag": "claude-derive"
+ }
+]

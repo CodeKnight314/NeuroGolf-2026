@@ -1,0 +1,44 @@
+{
+  "task": 27,
+  "nodes": [
+    {"id":"in","kind":"input"},
+
+    {"id":"ax","kind":"constant","tensor":{"dtype":"INT64","dims":[3],"values":[1,2,3]}},
+
+    {"id":"x1s","kind":"constant","tensor":{"dtype":"INT64","dims":[3],"values":[1,0,0]}},
+    {"id":"x1e","kind":"constant","tensor":{"dtype":"INT64","dims":[3],"values":[2,10,10]}},
+    {"id":"x1t","kind":"constant","tensor":{"dtype":"INT64","dims":[3],"values":[1,1,1]}},
+    {"id":"x1","kind":"op","op":"Slice","inputs":["in","x1s","x1e","ax","x1t"]},
+
+    {"id":"r99s","kind":"constant","tensor":{"dtype":"INT64","dims":[3],"values":[1,9,9]}},
+    {"id":"r99e","kind":"constant","tensor":{"dtype":"INT64","dims":[3],"values":[2,-31,-31]}},
+    {"id":"r99t","kind":"constant","tensor":{"dtype":"INT64","dims":[3],"values":[1,-1,-1]}},
+    {"id":"r99","kind":"op","op":"Slice","inputs":["in","r99s","r99e","ax","r99t"]},
+
+    {"id":"r10s","kind":"constant","tensor":{"dtype":"INT64","dims":[3],"values":[1,10,10]}},
+    {"id":"r10e","kind":"constant","tensor":{"dtype":"INT64","dims":[3],"values":[2,0,0]}},
+    {"id":"r10","kind":"op","op":"Slice","inputs":["in","r10s","r10e","ax","r99t"]},
+
+    {"id":"dr","kind":"op","op":"Sub","inputs":["r99","r10"]},
+    {"id":"mr","kind":"op","op":"Mul","inputs":["x1","dr"]},
+    {"id":"od","kind":"op","op":"ReduceSum","inputs":["mr"],"attrs":{"axes":[1,2,3],"keepdims":1}},
+    {"id":"zero","kind":"constant","tensor":{"dtype":"FLOAT","dims":[],"values":[0.0]}},
+    {"id":"sel","kind":"op","op":"Greater","inputs":["od","zero"]},
+    {"id":"chosen","kind":"op","op":"Where","inputs":["sel","r99","r10"]},
+
+    {"id":"half","kind":"constant","tensor":{"dtype":"FLOAT","dims":[],"values":[0.5]}},
+    {"id":"x1b","kind":"op","op":"Greater","inputs":["x1","half"]},
+    {"id":"chb","kind":"op","op":"Greater","inputs":["chosen","half"]},
+    {"id":"nx1","kind":"op","op":"Not","inputs":["x1b"]},
+    {"id":"predb","kind":"op","op":"And","inputs":["chb","nx1"]},
+    {"id":"npred","kind":"op","op":"Not","inputs":["predb"]},
+    {"id":"ch0b","kind":"op","op":"And","inputs":["nx1","npred"]},
+
+    {"id":"catb","kind":"op","op":"Concat","inputs":["ch0b","x1b","predb"],"attrs":{"axis":1}},
+    {"id":"catf","kind":"op","op":"Cast","inputs":["catb"],"attrs":{"to":1}},
+    {"id":"padded","kind":"op","op":"Pad","inputs":["catf"],"attrs":{"pads":[0,0,0,0,0,7,20,20],"value":0.0,"mode":"constant"}},
+
+    {"id":"out","kind":"output","inputs":["padded"]}
+  ],
+  "positions":{}
+}

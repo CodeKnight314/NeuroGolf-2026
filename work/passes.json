@@ -1,0 +1,5458 @@
+{
+"1": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781225956.998145,
+"last_gain": null,
+"last_cost": 2690,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"2": {
+"passes": 9,
+"dry": 5,
+"last_ts": 1781666295.860738,
+"last_gain": null,
+"last_cost": 41348,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"3": {
+"passes": 4,
+"dry": 0,
+"last_ts": 1781490310.6785622,
+"last_gain": 0.3447,
+"last_cost": 843.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"4": {
+"passes": 11,
+"dry": 0,
+"last_ts": 1781687365.880141,
+"last_gain": 0.091,
+"last_cost": 26873,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"5": {
+"passes": 11,
+"dry": 3,
+"last_ts": 1781689200.831989,
+"last_gain": null,
+"last_cost": 30613.0,
+"tags": [
+"blend-lbcopy",
+"harness-llm",
+"agent",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"6": {
+"passes": 5,
+"dry": 0,
+"last_ts": 1781672676.5852501,
+"last_gain": 0.4935,
+"last_cost": 395.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"7": {
+"passes": 5,
+"dry": 0,
+"last_ts": 1781484136.398059,
+"last_gain": 0.5338,
+"last_cost": 1975.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"8": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781693761.827793,
+"last_gain": null,
+"last_cost": 10527,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"9": {
+"passes": 13,
+"dry": 4,
+"last_ts": 1781687366.8956711,
+"last_gain": 0.0265,
+"last_cost": 33462,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"10": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781665533.0374038,
+"last_gain": 0.7708,
+"last_cost": 1152,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"11": {
+"passes": 8,
+"dry": 0,
+"last_ts": 1781665533.118946,
+"last_gain": 0.4975,
+"last_cost": 1989,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"12": {
+"passes": 8,
+"dry": 2,
+"last_ts": 1781671150.447299,
+"last_gain": 0.0007,
+"last_cost": 5625.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"13": {
+"passes": 10,
+"dry": 4,
+"last_ts": 1781679153.734827,
+"last_gain": 0.0095,
+"last_cost": 6304,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"14": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781669612.635574,
+"last_gain": null,
+"last_cost": 11742.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"15": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225359.344676,
+"last_gain": null,
+"last_cost": 900,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"16": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225361.198542,
+"last_gain": null,
+"last_cost": 10,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"17": {
+"passes": 13,
+"dry": 2,
+"last_ts": 1781636047.592659,
+"last_gain": null,
+"last_cost": 24944.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"18": {
+"passes": 6,
+"dry": 2,
+"last_ts": 1781665536.982395,
+"last_gain": 0.0427,
+"last_cost": 83256,
+"tags": [
+"blend-lbcopy",
+"agent",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"19": {
+"passes": 13,
+"dry": 1,
+"last_ts": 1781532052.979553,
+"last_gain": null,
+"last_cost": 4161.0,
+"tags": [
+"golfsearch",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"20": {
+"passes": 10,
+"dry": 2,
+"last_ts": 1781670125.9071722,
+"last_gain": null,
+"last_cost": 7402,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"21": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781679178.0433621,
+"last_gain": null,
+"last_cost": 3797,
+"tags": [
+"harness-llm",
+"nemotron",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"22": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781666315.465321,
+"last_gain": 0.0233,
+"last_cost": 1529,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"23": {
+"passes": 5,
+"dry": 1,
+"last_ts": 1781625427.935949,
+"last_gain": 0.0281,
+"last_cost": 28102,
+"tags": [
+"blend-lbcopy",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"24": {
+"passes": 5,
+"dry": 1,
+"last_ts": 1781665537.1771462,
+"last_gain": 0.0085,
+"last_cost": 4317,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"25": {
+"passes": 10,
+"dry": 3,
+"last_ts": 1781605765.010298,
+"last_gain": 0.0386,
+"last_cost": 28426,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"26": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781223900.029515,
+"last_gain": null,
+"last_cost": 724,
+"tags": [
+"agent",
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"27": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781671339.246322,
+"last_gain": null,
+"last_cost": 2463,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"28": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781692928.3102348,
+"last_gain": 0.0994,
+"last_cost": 1588.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"29": {
+"passes": 11,
+"dry": 2,
+"last_ts": 1781683669.912371,
+"last_gain": null,
+"last_cost": 14412,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"30": {
+"passes": 4,
+"dry": 1,
+"last_ts": 1781665537.4545522,
+"last_gain": 0.0325,
+"last_cost": 5446,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"31": {
+"passes": 13,
+"dry": 0,
+"last_ts": 1781692474.138857,
+"last_gain": 0.0731,
+"last_cost": 4379.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"32": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781695697.371677,
+"last_gain": null,
+"last_cost": 1693.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"33": {
+"passes": 10,
+"dry": 3,
+"last_ts": 1781684163.868927,
+"last_gain": null,
+"last_cost": 3289,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"34": {
+"passes": 8,
+"dry": 0,
+"last_ts": 1781665538.056149,
+"last_gain": 0.4495,
+"last_cost": 9764,
+"tags": [
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"35": {
+"passes": 7,
+"dry": 2,
+"last_ts": 1781675376.367483,
+"last_gain": null,
+"last_cost": 5429,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"36": {
+"passes": 5,
+"dry": 2,
+"last_ts": 1781692858.373929,
+"last_gain": null,
+"last_cost": 4368.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"37": {
+"passes": 10,
+"dry": 3,
+"last_ts": 1781670125.337168,
+"last_gain": 0.0015,
+"last_cost": 13487.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"38": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781665538.163017,
+"last_gain": 0.3385,
+"last_cost": 839,
+"tags": [
+"harness-llm",
+"nemotron",
+"exact-compress",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"39": {
+"passes": 13,
+"dry": 0,
+"last_ts": 1781692156.5310972,
+"last_gain": 0.6178,
+"last_cost": 909.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"40": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781665538.367369,
+"last_gain": 0.2258,
+"last_cost": 2270,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"41": {
+"passes": 11,
+"dry": 1,
+"last_ts": 1781684163.8278022,
+"last_gain": null,
+"last_cost": 9724,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"42": {
+"passes": 9,
+"dry": 3,
+"last_ts": 1781696128.378738,
+"last_gain": null,
+"last_cost": 6264,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"43": {
+"passes": 5,
+"dry": 0,
+"last_ts": 1781665538.749228,
+"last_gain": 0.1232,
+"last_cost": 1091,
+"tags": [
+"harness-llm",
+"nemotron",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"44": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781681104.119141,
+"last_gain": 0.0411,
+"last_cost": 21118,
+"tags": [
+"blend-lbcopy",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"45": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781484367.870743,
+"last_gain": 0.4942,
+"last_cost": 2112.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"46": {
+"passes": 9,
+"dry": 5,
+"last_ts": 1781685421.780318,
+"last_gain": null,
+"last_cost": 21921,
+"tags": [
+"claude-derive",
+"exact-compress",
+"team-merge",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"47": {
+"passes": 5,
+"dry": 2,
+"last_ts": 1781678227.932626,
+"last_gain": null,
+"last_cost": 1804,
+"tags": [
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"48": {
+"passes": 5,
+"dry": 3,
+"last_ts": 1781669514.702741,
+"last_gain": 0.0092,
+"last_cost": 4561,
+"tags": [
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"49": {
+"passes": 10,
+"dry": 3,
+"last_ts": 1781687367.196706,
+"last_gain": 0.0162,
+"last_cost": 1227,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"50": {
+"passes": 8,
+"dry": 3,
+"last_ts": 1781696128.338712,
+"last_gain": null,
+"last_cost": 5070,
+"tags": [
+"harness-llm",
+"golfsearch",
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"51": {
+"passes": 9,
+"dry": 4,
+"last_ts": 1781680342.642076,
+"last_gain": 0.0009,
+"last_cost": 11195,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"52": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781216772.71077,
+"last_gain": null,
+"last_cost": 1228,
+"tags": [
+"agent",
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"53": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225400.642808,
+"last_gain": null,
+"last_cost": 30,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"54": {
+"passes": 9,
+"dry": 0,
+"last_ts": 1781685761.681369,
+"last_gain": 0.1608,
+"last_cost": 51608.0,
+"tags": [
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"55": {
+"passes": 8,
+"dry": 0,
+"last_ts": 1781558255.082137,
+"last_gain": 0.0537,
+"last_cost": 4427.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"56": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225415.733346,
+"last_gain": null,
+"last_cost": 213,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"57": {
+"passes": 14,
+"dry": 0,
+"last_ts": 1781692100.050128,
+"last_gain": 0.4394,
+"last_cost": 1082.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"58": {
+"passes": 9,
+"dry": 3,
+"last_ts": 1781669612.234096,
+"last_gain": null,
+"last_cost": 4915.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"59": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781665541.2944179,
+"last_gain": 0.5298,
+"last_cost": 2236,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"60": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781669363.225374,
+"last_gain": 0.1847,
+"last_cost": 1725,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"61": {
+"passes": 5,
+"dry": 0,
+"last_ts": 1781474658.18609,
+"last_gain": 1.8008,
+"last_cost": 2961.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"62": {
+"passes": 12,
+"dry": 0,
+"last_ts": 1781689905.676579,
+"last_gain": 0.131,
+"last_cost": 5918.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"63": {
+"passes": 5,
+"dry": 0,
+"last_ts": 1781665541.3777332,
+"last_gain": 0.8526,
+"last_cost": 2452,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"64": {
+"passes": 7,
+"dry": 4,
+"last_ts": 1781560720.805212,
+"last_gain": null,
+"last_cost": 21368,
+"tags": [
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"65": {
+"passes": 9,
+"dry": 4,
+"last_ts": 1781674528.494375,
+"last_gain": null,
+"last_cost": 6555,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"66": {
+"passes": 19,
+"dry": 4,
+"last_ts": 1781688116.936477,
+"last_gain": 0.0173,
+"last_cost": 18953.0,
+"tags": [
+"blend-lbcopy",
+"agent",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"67": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225435.723552,
+"last_gain": null,
+"last_cost": 315,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"68": {
+"passes": 9,
+"dry": 1,
+"last_ts": 1781686250.799057,
+"last_gain": 0.0379,
+"last_cost": 2588,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"69": {
+"passes": 9,
+"dry": 0,
+"last_ts": 1781531689.3841379,
+"last_gain": 0.9875,
+"last_cost": 5343.0,
+"tags": [
+"claude-derive",
+"harness-llm",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"70": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781578564.7445,
+"last_gain": 0.7352,
+"last_cost": 3461.0,
+"tags": [
+"harness-llm",
+"nemotron",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"71": {
+"passes": 7,
+"dry": 2,
+"last_ts": 1781560720.845765,
+"last_gain": null,
+"last_cost": 13795,
+"tags": [
+"blend-lbcopy",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"72": {
+"passes": 3,
+"dry": 3,
+"last_ts": 1781669612.394948,
+"last_gain": null,
+"last_cost": 1309,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"73": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781225978.7385018,
+"last_gain": null,
+"last_cost": 300,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"75": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781681799.0559292,
+"last_gain": 0.0603,
+"last_cost": 3299,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"76": {
+"passes": 11,
+"dry": 3,
+"last_ts": 1781684855.9228978,
+"last_gain": null,
+"last_cost": 35043,
+"tags": [
+"blend-lbcopy",
+"agent",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"77": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781696368.730855,
+"last_gain": 0.0814,
+"last_cost": 19817.0,
+"tags": [
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"78": {
+"passes": 4,
+"dry": 0,
+"last_ts": 1781515309.104104,
+"last_gain": 0.0747,
+"last_cost": 3842,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"79": {
+"passes": 5,
+"dry": 2,
+"last_ts": 1781575331.248169,
+"last_gain": null,
+"last_cost": 14710.0,
+"tags": [
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"80": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781685761.762676,
+"last_gain": 0.2421,
+"last_cost": 32855.0,
+"tags": [
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"81": {
+"passes": 2,
+"dry": 0,
+"last_ts": 1781665542.849752,
+"last_gain": 0.8592,
+"last_cost": 977,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"82": {
+"passes": 8,
+"dry": 2,
+"last_ts": 1781681215.628026,
+"last_gain": null,
+"last_cost": 2419,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"83": {
+"passes": 2,
+"dry": 0,
+"last_ts": 1781665542.986342,
+"last_gain": 0.734,
+"last_cost": 864,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"84": {
+"passes": 8,
+"dry": 2,
+"last_ts": 1781679177.881479,
+"last_gain": null,
+"last_cost": 4057,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"85": {
+"passes": 7,
+"dry": 2,
+"last_ts": 1781695697.248123,
+"last_gain": null,
+"last_cost": 12698,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"86": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781681797.49755,
+"last_gain": 0.3486,
+"last_cost": 11579,
+"tags": [
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"87": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225467.1417348,
+"last_gain": null,
+"last_cost": 368,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"88": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781666745.177493,
+"last_gain": null,
+"last_cost": 7261,
+"tags": [
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"89": {
+"passes": 11,
+"dry": 3,
+"last_ts": 1781682788.725667,
+"last_gain": null,
+"last_cost": 11891,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"90": {
+"passes": 4,
+"dry": 1,
+"last_ts": 1781687089.030217,
+"last_gain": 0.0052,
+"last_cost": 6881,
+"tags": [
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"91": {
+"passes": 12,
+"dry": 3,
+"last_ts": 1781691868.898738,
+"last_gain": null,
+"last_cost": 9041,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"92": {
+"passes": 10,
+"dry": 1,
+"last_ts": 1781680340.3872519,
+"last_gain": null,
+"last_cost": 20797,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"93": {
+"passes": 8,
+"dry": 0,
+"last_ts": 1781687085.610131,
+"last_gain": 0.0531,
+"last_cost": 7699,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"94": {
+"passes": 10,
+"dry": 4,
+"last_ts": 1781695697.331081,
+"last_gain": null,
+"last_cost": 3522,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"95": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781225987.396982,
+"last_gain": null,
+"last_cost": 900,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"97": {
+"passes": 2,
+"dry": 2,
+"last_ts": 1781216369.973511,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"98": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225488.251009,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"99": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781225998.369056,
+"last_gain": null,
+"last_cost": 3510,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"100": {
+"passes": 4,
+"dry": 2,
+"last_ts": 1781692858.3326411,
+"last_gain": null,
+"last_cost": 2802,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"101": {
+"passes": 18,
+"dry": 10,
+"last_ts": 1781643676.203456,
+"last_gain": 0.0003,
+"last_cost": 56791,
+"tags": [
+"blend-lbcopy",
+"agent",
+"claude-derive",
+"golfsearch",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"102": {
+"passes": 8,
+"dry": 2,
+"last_ts": 1781669384.106446,
+"last_gain": null,
+"last_cost": 10268.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"103": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781672728.646385,
+"last_gain": 0.1661,
+"last_cost": 155.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"104": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781694555.450196,
+"last_gain": 0.2044,
+"last_cost": 1424.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"105": {
+"passes": 4,
+"dry": 0,
+"last_ts": 1781667444.6505961,
+"last_gain": 0.2311,
+"last_cost": 5599,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"106": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781521923.136072,
+"last_gain": 0.2877,
+"last_cost": 873.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"107": {
+"passes": 17,
+"dry": 3,
+"last_ts": 1781688116.9778,
+"last_gain": 0.0047,
+"last_cost": 6312.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"108": {
+"passes": 4,
+"dry": 0,
+"last_ts": 1781687085.233551,
+"last_gain": 0.1056,
+"last_cost": 1347,
+"tags": [
+"harness-llm",
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"109": {
+"passes": 13,
+"dry": 0,
+"last_ts": 1781691773.713006,
+"last_gain": 0.2648,
+"last_cost": 7600.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"110": {
+"passes": 10,
+"dry": 4,
+"last_ts": 1781676452.923092,
+"last_gain": null,
+"last_cost": 34663,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"111": {
+"passes": 2,
+"dry": 0,
+"last_ts": 1781665545.886652,
+"last_gain": 0.1016,
+"last_cost": 720,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"112": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781643683.463261,
+"last_gain": 0.0035,
+"last_cost": 16700,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"113": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225518.98417,
+"last_gain": null,
+"last_cost": 30,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"114": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781631207.9457102,
+"last_gain": null,
+"last_cost": 765.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"116": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225521.899819,
+"last_gain": null,
+"last_cost": 30,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"118": {
+"passes": 4,
+"dry": 0,
+"last_ts": 1781690696.4279091,
+"last_gain": 0.205,
+"last_cost": 39472.0,
+"tags": [
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"119": {
+"passes": 14,
+"dry": 4,
+"last_ts": 1781687366.503734,
+"last_gain": 0.035,
+"last_cost": 8090,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"exact-compress",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"120": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225528.14488,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"121": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781692201.921841,
+"last_gain": 0.3472,
+"last_cost": 1349.0,
+"tags": [
+"enumdag",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"122": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225541.1358578,
+"last_gain": null,
+"last_cost": 2510,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"123": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781693762.0340421,
+"last_gain": null,
+"last_cost": 1836.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"124": {
+"passes": 10,
+"dry": 1,
+"last_ts": 1781694697.2787042,
+"last_gain": null,
+"last_cost": 6131,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"125": {
+"passes": 8,
+"dry": 2,
+"last_ts": 1781669383.864189,
+"last_gain": null,
+"last_cost": 10001.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"126": {
+"passes": 3,
+"dry": 3,
+"last_ts": 1781666745.617982,
+"last_gain": null,
+"last_cost": 4909,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"127": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225549.5590699,
+"last_gain": null,
+"last_cost": 900,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"128": {
+"passes": 11,
+"dry": 2,
+"last_ts": 1781686251.94857,
+"last_gain": 0.0035,
+"last_cost": 4307,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"129": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781665546.558186,
+"last_gain": 0.8163,
+"last_cost": 206,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"130": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781665546.6365561,
+"last_gain": 0.2161,
+"last_cost": 543,
+"tags": [
+"harness-llm",
+"nemotron",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"131": {
+"passes": 10,
+"dry": 3,
+"last_ts": 1781687089.565963,
+"last_gain": 0.0049,
+"last_cost": 12859,
+"tags": [
+"golfsearch",
+"claude-derive",
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"132": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781520338.399138,
+"last_gain": 0.2494,
+"last_cost": 9374,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"133": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781357369.727871,
+"last_gain": 0.0002,
+"last_cost": 191415,
+"tags": [
+"golfsearch-nocrop"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"134": {
+"passes": 9,
+"dry": 2,
+"last_ts": 1781680343.553843,
+"last_gain": null,
+"last_cost": 8839,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"135": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225571.569099,
+"last_gain": null,
+"last_cost": 360,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"136": {
+"passes": 3,
+"dry": 1,
+"last_ts": 1781679177.9630358,
+"last_gain": null,
+"last_cost": 4036,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"137": {
+"passes": 8,
+"dry": 0,
+"last_ts": 1781603176.465672,
+"last_gain": 0.2478,
+"last_cost": 11734,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"138": {
+"passes": 17,
+"dry": 4,
+"last_ts": 1781683669.954248,
+"last_gain": null,
+"last_cost": 18718,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"139": {
+"passes": 5,
+"dry": 1,
+"last_ts": 1781668769.7566369,
+"last_gain": null,
+"last_cost": 1813,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"140": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225580.5510058,
+"last_gain": null,
+"last_cost": 368,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"141": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781692928.354578,
+"last_gain": 0.11,
+"last_cost": 2855.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"142": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781679108.498231,
+"last_gain": 0.0425,
+"last_cost": 622,
+"tags": [
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"143": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781691198.4652889,
+"last_gain": null,
+"last_cost": 8369,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"144": {
+"passes": 2,
+"dry": 0,
+"last_ts": 1781625604.280492,
+"last_gain": 0.3534,
+"last_cost": 302,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"145": {
+"passes": 7,
+"dry": 3,
+"last_ts": 1781678441.067575,
+"last_gain": 0.0496,
+"last_cost": 27507.0,
+"tags": [
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"147": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225589.2310772,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"148": {
+"passes": 10,
+"dry": 3,
+"last_ts": 1781680341.3639219,
+"last_gain": 0.0017,
+"last_cost": 14195,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"149": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781672727.493931,
+"last_gain": 0.1663,
+"last_cost": 199.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"150": {
+"passes": 2,
+"dry": 0,
+"last_ts": 1781665547.9817102,
+"last_gain": 0.4837,
+"last_cost": 434,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"151": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225610.913454,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"152": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781679108.0035782,
+"last_gain": 0.0425,
+"last_cost": 622,
+"tags": [
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"153": {
+"passes": 13,
+"dry": 5,
+"last_ts": 1781674652.2574148,
+"last_gain": null,
+"last_cost": 5333.0,
+"tags": [
+"enumdag",
+"blend-lbcopy",
+"agent",
+"claude-derive",
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"154": {
+"passes": 13,
+"dry": 3,
+"last_ts": 1781679154.69416,
+"last_gain": 0.0047,
+"last_cost": 6384,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"155": {
+"passes": 2,
+"dry": 0,
+"last_ts": 1781665548.232426,
+"last_gain": 0.4814,
+"last_cost": 435,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"156": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781668873.845029,
+"last_gain": null,
+"last_cost": 3457.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"157": {
+"passes": 7,
+"dry": 2,
+"last_ts": 1781688078.241905,
+"last_gain": 0.0018,
+"last_cost": 66588.0,
+"tags": [
+"golfsearch",
+"claude-derive",
+"exact-compress",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"158": {
+"passes": 3,
+"dry": 2,
+"last_ts": 1781642997.750701,
+"last_gain": null,
+"last_cost": null,
+"tags": [
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"159": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781668873.764197,
+"last_gain": null,
+"last_cost": 8965,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"160": {
+"passes": 4,
+"dry": 0,
+"last_ts": 1781666743.4268548,
+"last_gain": 0.1117,
+"last_cost": 3385,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"161": {
+"passes": 18,
+"dry": 9,
+"last_ts": 1781682101.116199,
+"last_gain": null,
+"last_cost": 13168.0,
+"tags": [
+"agent",
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"162": {
+"passes": 5,
+"dry": 2,
+"last_ts": 1781666295.9011562,
+"last_gain": null,
+"last_cost": 7136.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"163": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781643693.293559,
+"last_gain": 0.0002,
+"last_cost": 5041,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"164": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225620.0018492,
+"last_gain": null,
+"last_cost": 30,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"165": {
+"passes": 12,
+"dry": 3,
+"last_ts": 1781682789.099869,
+"last_gain": null,
+"last_cost": 13408.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"166": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781666745.499857,
+"last_gain": null,
+"last_cost": 5739.0,
+"tags": [
+"harness-llm",
+"nemotron",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"167": {
+"passes": 4,
+"dry": 0,
+"last_ts": 1781665556.628735,
+"last_gain": 0.6783,
+"last_cost": 237,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"168": {
+"passes": 10,
+"dry": 2,
+"last_ts": 1781680344.193353,
+"last_gain": null,
+"last_cost": 7219,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"169": {
+"passes": 11,
+"dry": 1,
+"last_ts": 1781693761.9113119,
+"last_gain": null,
+"last_cost": 4738.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"170": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781683551.58163,
+"last_gain": null,
+"last_cost": 35650.0,
+"tags": [
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"171": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225633.20302,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"172": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225640.391096,
+"last_gain": null,
+"last_cost": 30,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"173": {
+"passes": 11,
+"dry": 2,
+"last_ts": 1781684855.881315,
+"last_gain": null,
+"last_cost": 65452,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"174": {
+"passes": 13,
+"dry": 2,
+"last_ts": 1781666745.217978,
+"last_gain": null,
+"last_cost": 7238,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"175": {
+"passes": 9,
+"dry": 0,
+"last_ts": 1781488276.631788,
+"last_gain": 0.2242,
+"last_cost": 5395.0,
+"tags": [
+"blend-lbcopy",
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"176": {
+"passes": 4,
+"dry": 0,
+"last_ts": 1781665558.3795462,
+"last_gain": 1.847,
+"last_cost": 1249,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"177": {
+"passes": 12,
+"dry": 0,
+"last_ts": 1781692474.0943701,
+"last_gain": 0.0623,
+"last_cost": 5165.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"178": {
+"passes": 11,
+"dry": 3,
+"last_ts": 1781681798.484575,
+"last_gain": 0.0382,
+"last_cost": 2877,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"180": {
+"passes": 2,
+"dry": 0,
+"last_ts": 1781665958.189114,
+"last_gain": 0.347,
+"last_cost": 981,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"181": {
+"passes": 2,
+"dry": 0,
+"last_ts": 1781665558.729099,
+"last_gain": 0.2983,
+"last_cost": 886,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"182": {
+"passes": 10,
+"dry": 4,
+"last_ts": 1781682998.637106,
+"last_gain": null,
+"last_cost": 30410,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"183": {
+"passes": 9,
+"dry": 1,
+"last_ts": 1781677166.423559,
+"last_gain": null,
+"last_cost": 2478,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"184": {
+"passes": 7,
+"dry": 2,
+"last_ts": 1781692474.223422,
+"last_gain": null,
+"last_cost": 3733.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"185": {
+"passes": 9,
+"dry": 2,
+"last_ts": 1781671151.1340349,
+"last_gain": null,
+"last_cost": 6130,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"186": {
+"passes": 3,
+"dry": 2,
+"last_ts": 1781665559.621092,
+"last_gain": 0.0253,
+"last_cost": 351,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"187": {
+"passes": 10,
+"dry": 5,
+"last_ts": 1781676452.8838131,
+"last_gain": null,
+"last_cost": 44898.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"188": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781679104.555722,
+"last_gain": 0.0187,
+"last_cost": 3382,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"189": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781669383.541974,
+"last_gain": null,
+"last_cost": 2354.0,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"190": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781679178.003045,
+"last_gain": null,
+"last_cost": 4324.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"191": {
+"passes": 10,
+"dry": 6,
+"last_ts": 1781671150.406901,
+"last_gain": 0.0014,
+"last_cost": 34464.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"192": {
+"passes": 10,
+"dry": 0,
+"last_ts": 1781582386.9473321,
+"last_gain": 0.4954,
+"last_cost": 9169.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"193": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225652.481376,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"194": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781679107.506709,
+"last_gain": 0.0414,
+"last_cost": 638,
+"tags": [
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"195": {
+"passes": 12,
+"dry": 3,
+"last_ts": 1781679103.007061,
+"last_gain": 0.0241,
+"last_cost": 3322,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"196": {
+"passes": 10,
+"dry": 2,
+"last_ts": 1781669384.0260649,
+"last_gain": null,
+"last_cost": 14229,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"197": {
+"passes": 8,
+"dry": 2,
+"last_ts": 1781679100.144712,
+"last_gain": 0.0194,
+"last_cost": 9189,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"198": {
+"passes": 14,
+"dry": 2,
+"last_ts": 1781592434.136899,
+"last_gain": null,
+"last_cost": 21393.0,
+"tags": [
+"enumdag",
+"blend-lbcopy",
+"harness-search",
+"nemotron",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"199": {
+"passes": 9,
+"dry": 5,
+"last_ts": 1781687085.9771578,
+"last_gain": 0.0091,
+"last_cost": 3289,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"200": {
+"passes": 10,
+"dry": 6,
+"last_ts": 1781688078.2817888,
+"last_gain": 0.0016,
+"last_cost": 2524.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"201": {
+"passes": 13,
+"dry": 8,
+"last_ts": 1781692474.1826391,
+"last_gain": 0.0338,
+"last_cost": 9661.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"202": {
+"passes": 11,
+"dry": 1,
+"last_ts": 1781680339.625003,
+"last_gain": null,
+"last_cost": 21025,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"203": {
+"passes": 9,
+"dry": 1,
+"last_ts": 1781679111.246988,
+"last_gain": 0.006,
+"last_cost": 1654,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"204": {
+"passes": 15,
+"dry": 3,
+"last_ts": 1781678172.200319,
+"last_gain": 0.0353,
+"last_cost": 19466.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"205": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781528280.130948,
+"last_gain": 0.0719,
+"last_cost": 29897.0,
+"tags": [
+"blend-lbcopy",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"206": {
+"passes": 14,
+"dry": 5,
+"last_ts": 1781688078.2005088,
+"last_gain": 0.0041,
+"last_cost": 6335.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"golfsearch",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"207": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781681798.806449,
+"last_gain": 0.1068,
+"last_cost": 834,
+"tags": [
+"harness-llm",
+"nemotron",
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"208": {
+"passes": 5,
+"dry": 1,
+"last_ts": 1781682787.444275,
+"last_gain": null,
+"last_cost": 12392,
+"tags": [
+"claude-derive",
+"team-merge",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"209": {
+"passes": 10,
+"dry": 6,
+"last_ts": 1781674528.4533892,
+"last_gain": null,
+"last_cost": 32976,
+"tags": [
+"blend-lbcopy",
+"agent",
+"golfsearch",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"210": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225663.544953,
+"last_gain": null,
+"last_cost": 30,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"211": {
+"passes": 3,
+"dry": 2,
+"last_ts": 1781207994.254861,
+"last_gain": null,
+"last_cost": 1521,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"212": {
+"passes": 8,
+"dry": 2,
+"last_ts": 1781683885.209795,
+"last_gain": null,
+"last_cost": 5252,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"213": {
+"passes": 9,
+"dry": 2,
+"last_ts": 1781667490.842943,
+"last_gain": null,
+"last_cost": 6466.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"214": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781226059.804343,
+"last_gain": null,
+"last_cost": 1395,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"215": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781682035.819011,
+"last_gain": 0.6572,
+"last_cost": 1132,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"216": {
+"passes": 9,
+"dry": 2,
+"last_ts": 1781682998.677191,
+"last_gain": null,
+"last_cost": 46635,
+"tags": [
+"golfsearch",
+"claude-derive",
+"exact-compress",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"217": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781665561.173766,
+"last_gain": 0.21,
+"last_cost": 1720,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"218": {
+"passes": 12,
+"dry": 2,
+"last_ts": 1781666745.100856,
+"last_gain": null,
+"last_cost": 7656.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"219": {
+"passes": 11,
+"dry": 5,
+"last_ts": 1781689200.789908,
+"last_gain": null,
+"last_cost": 28508,
+"tags": [
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"220": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225671.7235389,
+"last_gain": null,
+"last_cost": 900,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"221": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781665562.6374662,
+"last_gain": 0.1217,
+"last_cost": 2325,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"222": {
+"passes": 9,
+"dry": 1,
+"last_ts": 1781511789.405971,
+"last_gain": null,
+"last_cost": 10279.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"223": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781226067.154271,
+"last_gain": null,
+"last_cost": 90,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"224": {
+"passes": 4,
+"dry": 1,
+"last_ts": 1781680344.519734,
+"last_gain": null,
+"last_cost": 6494,
+"tags": [
+"harness-llm",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"225": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781484181.641512,
+"last_gain": 0.5144,
+"last_cost": 1949.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"226": {
+"passes": 7,
+"dry": 2,
+"last_ts": 1781671339.1655061,
+"last_gain": null,
+"last_cost": 2976,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"227": {
+"passes": 5,
+"dry": 0,
+"last_ts": 1781665562.9589992,
+"last_gain": 0.2657,
+"last_cost": 391,
+"tags": [
+"harness-llm",
+"nemotron",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"228": {
+"passes": 11,
+"dry": 3,
+"last_ts": 1781679177.921129,
+"last_gain": null,
+"last_cost": 4931,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"229": {
+"passes": 5,
+"dry": 0,
+"last_ts": 1781629426.468449,
+"last_gain": 0.3458,
+"last_cost": 547.0,
+"tags": [
+"claude-derive",
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"230": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225682.9881,
+"last_gain": null,
+"last_cost": 900,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"231": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781665563.0448372,
+"last_gain": 0.0953,
+"last_cost": 1820,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"232": {
+"passes": 9,
+"dry": 2,
+"last_ts": 1781669383.784255,
+"last_gain": null,
+"last_cost": 9374.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"233": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781690795.588022,
+"last_gain": 0.0038,
+"last_cost": 115869,
+"tags": [
+"blend-lbcopy",
+"golfsearch-nocrop",
+"golfsearch",
+"exact-compress",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"234": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781503112.780622,
+"last_gain": null,
+"last_cost": 11495.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"235": {
+"passes": 5,
+"dry": 0,
+"last_ts": 1781528280.1708128,
+"last_gain": 0.1612,
+"last_cost": 223.0,
+"tags": [
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"236": {
+"passes": 4,
+"dry": 2,
+"last_ts": 1781675376.408306,
+"last_gain": null,
+"last_cost": 643,
+"tags": [
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"237": {
+"passes": 9,
+"dry": 3,
+"last_ts": 1781622086.0395,
+"last_gain": null,
+"last_cost": 3792.0,
+"tags": [
+"enumdag",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"238": {
+"passes": 9,
+"dry": 5,
+"last_ts": 1781596212.651045,
+"last_gain": 0.0132,
+"last_cost": 6024,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"239": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781665563.126519,
+"last_gain": 1.3003,
+"last_cost": 1930,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"240": {
+"passes": 10,
+"dry": 2,
+"last_ts": 1781671931.0121758,
+"last_gain": null,
+"last_cost": 3226,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"242": {
+"passes": 8,
+"dry": 2,
+"last_ts": 1781681812.018469,
+"last_gain": null,
+"last_cost": 1882.0,
+"tags": [
+"harness-llm",
+"nemotron",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"243": {
+"passes": 10,
+"dry": 2,
+"last_ts": 1781680660.459761,
+"last_gain": null,
+"last_cost": 71059.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"244": {
+"passes": 8,
+"dry": 3,
+"last_ts": 1781671338.190578,
+"last_gain": null,
+"last_cost": 5189,
+"tags": [
+"harness-llm",
+"agent",
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"245": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781489131.1587389,
+"last_gain": 0.1577,
+"last_cost": 4684.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"246": {
+"passes": 8,
+"dry": 3,
+"last_ts": 1781680342.951424,
+"last_gain": null,
+"last_cost": 11104,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"247": {
+"passes": 5,
+"dry": 4,
+"last_ts": 1781671151.052364,
+"last_gain": null,
+"last_cost": 6168,
+"tags": [
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"248": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781665563.728417,
+"last_gain": 0.8001,
+"last_cost": 1839,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"249": {
+"passes": 4,
+"dry": 1,
+"last_ts": 1781213519.339607,
+"last_gain": null,
+"last_cost": 792,
+"tags": [
+"harness-llm",
+"nemotron"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"250": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781675376.286338,
+"last_gain": null,
+"last_cost": 4571.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"251": {
+"passes": 9,
+"dry": 2,
+"last_ts": 1781668873.5976121,
+"last_gain": null,
+"last_cost": 9155,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"golfsearch",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"252": {
+"passes": 4,
+"dry": 4,
+"last_ts": 1781672985.554153,
+"last_gain": null,
+"last_cost": 5420,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"253": {
+"passes": 10,
+"dry": 0,
+"last_ts": 1781666208.52258,
+"last_gain": 0.2947,
+"last_cost": 1249,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"254": {
+"passes": 9,
+"dry": 1,
+"last_ts": 1781695697.2893429,
+"last_gain": null,
+"last_cost": 2479,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"255": {
+"passes": 8,
+"dry": 0,
+"last_ts": 1781698016.440634,
+"last_gain": 0.1533,
+"last_cost": 55840.0,
+"tags": [
+"blend-lbcopy",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"256": {
+"passes": 10,
+"dry": 2,
+"last_ts": 1781666209.127912,
+"last_gain": 0.0361,
+"last_cost": 5356,
+"tags": [
+"harness-llm",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"257": {
+"passes": 2,
+"dry": 0,
+"last_ts": 1781665563.967191,
+"last_gain": 0.5867,
+"last_cost": 599,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"258": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225713.365713,
+"last_gain": null,
+"last_cost": 160,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"259": {
+"passes": 6,
+"dry": 5,
+"last_ts": 1781671150.97202,
+"last_gain": null,
+"last_cost": 6425,
+"tags": [
+"agent",
+"claude-derive",
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"260": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781696128.2985091,
+"last_gain": null,
+"last_cost": 3346.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"261": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225724.477129,
+"last_gain": null,
+"last_cost": 200,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"262": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781665563.9815402,
+"last_gain": 0.4679,
+"last_cost": 352,
+"tags": [
+"harness-llm",
+"nemotron",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"263": {
+"passes": 10,
+"dry": 3,
+"last_ts": 1781669612.715374,
+"last_gain": null,
+"last_cost": 1956.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"264": {
+"passes": 11,
+"dry": 2,
+"last_ts": 1781679177.840864,
+"last_gain": null,
+"last_cost": 9427.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"265": {
+"passes": 4,
+"dry": 0,
+"last_ts": 1781665564.130673,
+"last_gain": 1.0547,
+"last_cost": 11950,
+"tags": [
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"266": {
+"passes": 2,
+"dry": 2,
+"last_ts": 1781207920.0378518,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"267": {
+"passes": 4,
+"dry": 1,
+"last_ts": 1781680660.70063,
+"last_gain": null,
+"last_cost": 883,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"268": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781677166.46482,
+"last_gain": null,
+"last_cost": 8257,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"269": {
+"passes": 11,
+"dry": 1,
+"last_ts": 1781679107.001983,
+"last_gain": 0.0119,
+"last_cost": 2265,
+"tags": [
+"harness-llm",
+"nemotron",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"270": {
+"passes": 8,
+"dry": 2,
+"last_ts": 1781670125.623532,
+"last_gain": null,
+"last_cost": 10651,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"271": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781681740.411253,
+"last_gain": 0.8247,
+"last_cost": 2323,
+"tags": [
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"272": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225732.52789,
+"last_gain": null,
+"last_cost": 460,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"273": {
+"passes": 6,
+"dry": 2,
+"last_ts": 1781696128.258357,
+"last_gain": null,
+"last_cost": 4337.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"274": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781691951.365358,
+"last_gain": 0.5439,
+"last_cost": 804.0,
+"tags": [
+"harness-llm",
+"nemotron",
+"exact-compress",
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"275": {
+"passes": 6,
+"dry": 3,
+"last_ts": 1781686250.152927,
+"last_gain": 0.0216,
+"last_cost": 29339,
+"tags": [
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"276": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225735.147927,
+"last_gain": null,
+"last_cost": 10,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"277": {
+"passes": 5,
+"dry": 0,
+"last_ts": 1781686249.5564642,
+"last_gain": 0.0942,
+"last_cost": 9109,
+"tags": [
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"278": {
+"passes": 9,
+"dry": 1,
+"last_ts": 1781666745.1380742,
+"last_gain": null,
+"last_cost": 7315.0,
+"tags": [
+"harness-llm",
+"nemotron",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"279": {
+"passes": 9,
+"dry": 3,
+"last_ts": 1781691228.380756,
+"last_gain": null,
+"last_cost": 16046.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"280": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781684855.963871,
+"last_gain": null,
+"last_cost": 53711,
+"tags": [
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"281": {
+"passes": 12,
+"dry": 1,
+"last_ts": 1781686250.533401,
+"last_gain": 0.0477,
+"last_cost": 3459,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"282": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225743.752915,
+"last_gain": null,
+"last_cost": 900,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"283": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225754.860472,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"284": {
+"passes": 12,
+"dry": 1,
+"last_ts": 1781680339.306887,
+"last_gain": 0.0028,
+"last_cost": 21316,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"285": {
+"passes": 5,
+"dry": 0,
+"last_ts": 1781665569.318167,
+"last_gain": 0.2095,
+"last_cost": 91831,
+"tags": [
+"blend-lbcopy",
+"golfsearch-nocrop",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"288": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781500075.65166,
+"last_gain": 0.1066,
+"last_cost": 3244,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"289": {
+"passes": 5,
+"dry": 1,
+"last_ts": 1781680660.740303,
+"last_gain": null,
+"last_cost": 1987,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"290": {
+"passes": 15,
+"dry": 0,
+"last_ts": 1781692288.530237,
+"last_gain": 0.2136,
+"last_cost": 3263.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"exact-compress",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"291": {
+"passes": 3,
+"dry": 2,
+"last_ts": 1781667740.874495,
+"last_gain": 0.0456,
+"last_cost": 2571,
+"tags": [
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"292": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781686250.976044,
+"last_gain": 0.0245,
+"last_cost": 2780,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"293": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781366026.7513332,
+"last_gain": 0.0051,
+"last_cost": 8885,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"294": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225774.144087,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"295": {
+"passes": 10,
+"dry": 4,
+"last_ts": 1781621618.7588842,
+"last_gain": null,
+"last_cost": 1643.0,
+"tags": [
+"enumdag",
+"agent",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"296": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781628826.720523,
+"last_gain": 0.9325,
+"last_cost": 891.0,
+"tags": [
+"harness-llm",
+"nemotron",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"297": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781680660.540973,
+"last_gain": null,
+"last_cost": 2245,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"298": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781465671.5819619,
+"last_gain": null,
+"last_cost": 1024.0,
+"tags": [
+"enumdag",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"299": {
+"passes": 4,
+"dry": 0,
+"last_ts": 1781665569.7262862,
+"last_gain": 0.7648,
+"last_cost": 794,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"300": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781677166.383041,
+"last_gain": null,
+"last_cost": 3904,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"301": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781509775.403127,
+"last_gain": 0.0606,
+"last_cost": 6326,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"302": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781668873.925911,
+"last_gain": null,
+"last_cost": 6758,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"303": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781692361.597724,
+"last_gain": 0.159,
+"last_cost": 3899.0,
+"tags": [
+"harness-llm",
+"nemotron",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"304": {
+"passes": 9,
+"dry": 1,
+"last_ts": 1781679102.294162,
+"last_gain": 0.0459,
+"last_cost": 1724,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"305": {
+"passes": 2,
+"dry": 0,
+"last_ts": 1781665569.946995,
+"last_gain": 0.9516,
+"last_cost": 1526,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"306": {
+"passes": 11,
+"dry": 0,
+"last_ts": 1781665570.194784,
+"last_gain": 1.3143,
+"last_cost": 2290,
+"tags": [
+"harness-llm",
+"nemotron",
+"agent",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"307": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781226090.44339,
+"last_gain": null,
+"last_cost": 40,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"308": {
+"passes": 9,
+"dry": 2,
+"last_ts": 1781677166.546011,
+"last_gain": null,
+"last_cost": 9393,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"309": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225796.1536582,
+"last_gain": null,
+"last_cost": 10,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"310": {
+"passes": 10,
+"dry": 3,
+"last_ts": 1781671321.3613398,
+"last_gain": 0.002,
+"last_cost": 7917.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"311": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225815.751241,
+"last_gain": null,
+"last_cost": 30,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"312": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781484483.296659,
+"last_gain": 0.4366,
+"last_cost": 2455.0,
+"tags": [
+"harness-llm",
+"nemotron",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"313": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781680660.7812312,
+"last_gain": null,
+"last_cost": 1479,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"314": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781226097.557963,
+"last_gain": null,
+"last_cost": 500,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"315": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781680660.821186,
+"last_gain": null,
+"last_cost": 1067,
+"tags": [
+"agent",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"316": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781687374.759969,
+"last_gain": null,
+"last_cost": 615,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"317": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225823.12856,
+"last_gain": null,
+"last_cost": 900,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"318": {
+"passes": 3,
+"dry": 1,
+"last_ts": 1781225183.55466,
+"last_gain": null,
+"last_cost": 739,
+"tags": [
+"agent",
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"319": {
+"passes": 7,
+"dry": 5,
+"last_ts": 1781679158.66902,
+"last_gain": 0.0001,
+"last_cost": 23263,
+"tags": [
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"320": {
+"passes": 4,
+"dry": 1,
+"last_ts": 1781666295.819277,
+"last_gain": null,
+"last_cost": 1967,
+"tags": [
+"harness-llm",
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"321": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781671914.820745,
+"last_gain": 0.3092,
+"last_cost": 883.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"322": {
+"passes": 4,
+"dry": 2,
+"last_ts": 1781677166.300471,
+"last_gain": null,
+"last_cost": 867,
+"tags": [
+"blend-lbcopy",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"323": {
+"passes": 6,
+"dry": 3,
+"last_ts": 1781674652.297981,
+"last_gain": null,
+"last_cost": 3754,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"324": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781546674.598248,
+"last_gain": 0.2102,
+"last_cost": 16030.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"326": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225835.121238,
+"last_gain": null,
+"last_cost": 160,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"327": {
+"passes": 9,
+"dry": 0,
+"last_ts": 1781629189.4737,
+"last_gain": 0.2565,
+"last_cost": 807.0,
+"tags": [
+"harness-llm",
+"nemotron",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"328": {
+"passes": 8,
+"dry": 3,
+"last_ts": 1781682101.074708,
+"last_gain": null,
+"last_cost": 17949,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"329": {
+"passes": 5,
+"dry": 1,
+"last_ts": 1781679101.563147,
+"last_gain": 0.0298,
+"last_cost": 3311,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"330": {
+"passes": 14,
+"dry": 1,
+"last_ts": 1781686251.239466,
+"last_gain": 0.02,
+"last_cost": 4938,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"331": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225853.5604138,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"332": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781667741.310377,
+"last_gain": null,
+"last_cost": 1590,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"333": {
+"passes": 10,
+"dry": 1,
+"last_ts": 1781670125.542965,
+"last_gain": null,
+"last_cost": 9915,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"334": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781225854.356398,
+"last_gain": null,
+"last_cost": 572,
+"tags": [
+"agent",
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"335": {
+"passes": 8,
+"dry": 2,
+"last_ts": 1781667490.8836648,
+"last_gain": null,
+"last_cost": 6449.0,
+"tags": [
+"harness-llm",
+"nemotron",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"336": {
+"passes": 8,
+"dry": 3,
+"last_ts": 1781671930.849366,
+"last_gain": null,
+"last_cost": 3747,
+"tags": [
+"blend-lbcopy",
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"337": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225856.9165802,
+"last_gain": null,
+"last_cost": 10,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"338": {
+"passes": 6,
+"dry": 3,
+"last_ts": 1781625427.368006,
+"last_gain": 0.0118,
+"last_cost": 23158,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"339": {
+"passes": 2,
+"dry": 0,
+"last_ts": 1781665571.804564,
+"last_gain": 0.6752,
+"last_cost": 450,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"340": {
+"passes": 9,
+"dry": 1,
+"last_ts": 1781511789.0547578,
+"last_gain": null,
+"last_cost": 13140.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"341": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781669612.556384,
+"last_gain": null,
+"last_cost": 3435,
+"tags": [
+"harness-llm",
+"nemotron",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"342": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781484369.948246,
+"last_gain": 0.4708,
+"last_cost": 2999.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"343": {
+"passes": 15,
+"dry": 6,
+"last_ts": 1781688117.0185332,
+"last_gain": 0.0144,
+"last_cost": 5188.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"344": {
+"passes": 2,
+"dry": 2,
+"last_ts": 1781221767.0233421,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"345": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781489948.158307,
+"last_gain": 0.2347,
+"last_cost": 3818.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"346": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781666745.698455,
+"last_gain": null,
+"last_cost": 3728.0,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"347": {
+"passes": 3,
+"dry": 1,
+"last_ts": 1781225208.154356,
+"last_gain": null,
+"last_cost": 647,
+"tags": [
+"agent",
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"348": {
+"passes": 8,
+"dry": 4,
+"last_ts": 1781679100.9759429,
+"last_gain": 0.024,
+"last_cost": 4110,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"349": {
+"passes": 4,
+"dry": 3,
+"last_ts": 1781690881.5374699,
+"last_gain": null,
+"last_cost": null,
+"tags": [
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"350": {
+"passes": 6,
+"dry": 3,
+"last_ts": 1781669612.4751098,
+"last_gain": null,
+"last_cost": 14138,
+"tags": [
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"351": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781679109.371885,
+"last_gain": 0.0041,
+"last_cost": 6152,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"352": {
+"passes": 2,
+"dry": 1,
+"last_ts": 1781226100.63169,
+"last_gain": null,
+"last_cost": 910,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"353": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781692959.250438,
+"last_gain": 0.3934,
+"last_cost": 1394.0,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"354": {
+"passes": 4,
+"dry": 4,
+"last_ts": 1781423372.2555149,
+"last_gain": null,
+"last_cost": 17007,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"355": {
+"passes": 8,
+"dry": 4,
+"last_ts": 1781643690.833958,
+"last_gain": 0.0016,
+"last_cost": 5604,
+"tags": [
+"harness-llm",
+"nemotron",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"356": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781549189.273083,
+"last_gain": 0.2331,
+"last_cost": 3961.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"357": {
+"passes": 5,
+"dry": 0,
+"last_ts": 1781695469.019347,
+"last_gain": 0.1093,
+"last_cost": 3291.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"358": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781692928.398877,
+"last_gain": 0.0657,
+"last_cost": 4888.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"359": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781693761.869196,
+"last_gain": null,
+"last_cost": 6208.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"360": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781666315.8839538,
+"last_gain": null,
+"last_cost": 1612.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"361": {
+"passes": 7,
+"dry": 3,
+"last_ts": 1781687374.8003469,
+"last_gain": null,
+"last_cost": 10760,
+"tags": [
+"claude-derive",
+"team-merge",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"362": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781665572.6397078,
+"last_gain": 0.4864,
+"last_cost": 2005,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"363": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781682786.8327382,
+"last_gain": null,
+"last_cost": 15122,
+"tags": [
+"blend-lbcopy",
+"agent",
+"claude-derive",
+"team-merge",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"364": {
+"passes": 13,
+"dry": 3,
+"last_ts": 1781575330.950177,
+"last_gain": null,
+"last_cost": 42553,
+"tags": [
+"enumdag",
+"harness-llm",
+"agent",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"365": {
+"passes": 9,
+"dry": 2,
+"last_ts": 1781667490.92399,
+"last_gain": null,
+"last_cost": 6366.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"366": {
+"passes": 10,
+"dry": 2,
+"last_ts": 1781674528.5358999,
+"last_gain": null,
+"last_cost": 83847,
+"tags": [
+"blend-lbcopy",
+"golfsearch",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"367": {
+"passes": 11,
+"dry": 5,
+"last_ts": 1781697154.283633,
+"last_gain": null,
+"last_cost": 56676.0,
+"tags": [
+"blend-lbcopy",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"368": {
+"passes": 9,
+"dry": 1,
+"last_ts": 1781696128.21756,
+"last_gain": null,
+"last_cost": 4821,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"369": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781690881.577835,
+"last_gain": null,
+"last_cost": 4035,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"370": {
+"passes": 12,
+"dry": 1,
+"last_ts": 1781620878.32556,
+"last_gain": 0.0399,
+"last_cost": 24586,
+"tags": [
+"nemotron",
+"blend-lbcopy",
+"harness-search",
+"harness-llm",
+"agent",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"371": {
+"passes": 6,
+"dry": 2,
+"last_ts": 1781671930.971528,
+"last_gain": null,
+"last_cost": 3230,
+"tags": [
+"harness-llm",
+"nemotron",
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"372": {
+"passes": 10,
+"dry": 2,
+"last_ts": 1781692858.415094,
+"last_gain": null,
+"last_cost": 1813,
+"tags": [
+"harness-llm",
+"nemotron",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"373": {
+"passes": 4,
+"dry": 1,
+"last_ts": 1781680660.8624818,
+"last_gain": null,
+"last_cost": 234,
+"tags": [
+"harness-llm",
+"team-merge",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"374": {
+"passes": 10,
+"dry": 1,
+"last_ts": 1781696128.175627,
+"last_gain": null,
+"last_cost": 5019.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"375": {
+"passes": 7,
+"dry": 1,
+"last_ts": 1781693761.992996,
+"last_gain": null,
+"last_cost": 1684.0,
+"tags": [
+"enumdag",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"376": {
+"passes": 4,
+"dry": 0,
+"last_ts": 1781694997.1498811,
+"last_gain": 0.1726,
+"last_cost": 1295.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"377": {
+"passes": 8,
+"dry": 4,
+"last_ts": 1781679099.3742652,
+"last_gain": 0.0385,
+"last_cost": 5752,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"378": {
+"passes": 9,
+"dry": 4,
+"last_ts": 1781596213.74786,
+"last_gain": 0.0018,
+"last_cost": 6652,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"379": {
+"passes": 13,
+"dry": 1,
+"last_ts": 1781680340.063877,
+"last_gain": null,
+"last_cost": 20802,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"380": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781665573.528627,
+"last_gain": 1.9952,
+"last_cost": 99,
+"tags": [
+"harness-llm",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"381": {
+"passes": 6,
+"dry": 1,
+"last_ts": 1781667490.8016331,
+"last_gain": null,
+"last_cost": 3196.0,
+"tags": [
+"claude-derive",
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"382": {
+"passes": 8,
+"dry": 1,
+"last_ts": 1781690227.234472,
+"last_gain": null,
+"last_cost": 22955.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"383": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781685761.72188,
+"last_gain": 0.718,
+"last_cost": 8569.0,
+"tags": [
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"384": {
+"passes": 12,
+"dry": 1,
+"last_ts": 1781669384.269081,
+"last_gain": null,
+"last_cost": 4081,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"385": {
+"passes": 1,
+"dry": 1,
+"last_ts": 1781225914.4817228,
+"last_gain": null,
+"last_cost": 30,
+"tags": [
+"harness-llm"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"386": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781672676.9405398,
+"last_gain": 0.2567,
+"last_cost": 328.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"387": {
+"passes": 8,
+"dry": 3,
+"last_ts": 1781671150.365762,
+"last_gain": 0.0108,
+"last_cost": 14317.0,
+"tags": [
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"388": {
+"passes": 8,
+"dry": 0,
+"last_ts": 1781681798.170838,
+"last_gain": 0.3657,
+"last_cost": 2863,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"389": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781528280.372694,
+"last_gain": 0.0635,
+"last_cost": 290.0,
+"tags": [
+"blend-lbcopy",
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"390": {
+"passes": 14,
+"dry": 6,
+"last_ts": 1781688078.3219972,
+"last_gain": 0.0031,
+"last_cost": 9649.0,
+"tags": [
+"harness-llm",
+"claude-derive",
+"golfsearch",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"391": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781672725.788979,
+"last_gain": 0.2147,
+"last_cost": 284.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"392": {
+"passes": 7,
+"dry": 4,
+"last_ts": 1781679103.8453891,
+"last_gain": 0.0096,
+"last_cost": 7502,
+"tags": [
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"393": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781672726.3726778,
+"last_gain": 0.2351,
+"last_cost": 249.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"394": {
+"passes": 7,
+"dry": 4,
+"last_ts": 1781681215.871619,
+"last_gain": null,
+"last_cost": 4334,
+"tags": [
+"harness-llm",
+"claude-derive",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"395": {
+"passes": 3,
+"dry": 0,
+"last_ts": 1781672726.93629,
+"last_gain": 0.2168,
+"last_cost": 223.0,
+"tags": [
+"harness-llm",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"396": {
+"passes": 6,
+"dry": 2,
+"last_ts": 1781643677.8335848,
+"last_gain": 0.0014,
+"last_cost": 35057,
+"tags": [
+"blend-lbcopy",
+"agent",
+"claude-derive",
+"exact-compress"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"397": {
+"passes": 8,
+"dry": 3,
+"last_ts": 1781666745.257303,
+"last_gain": null,
+"last_cost": 7057.0,
+"tags": [
+"harness-llm",
+"agent",
+"claude-derive",
+"golfsearch"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"398": {
+"passes": 11,
+"dry": 1,
+"last_ts": 1781531902.9456902,
+"last_gain": null,
+"last_cost": 4048.0,
+"tags": [
+"enumdag",
+"agent",
+"harness-llm",
+"golfsearch",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"399": {
+"passes": 7,
+"dry": 0,
+"last_ts": 1781672728.0753741,
+"last_gain": 0.4032,
+"last_cost": 145.0,
+"tags": [
+"harness-llm",
+"nemotron",
+"claude-derive"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+},
+"400": {
+"passes": 6,
+"dry": 0,
+"last_ts": 1781665574.206424,
+"last_gain": 0.5808,
+"last_cost": 2730,
+"tags": [
+"harness-llm",
+"nemotron",
+"agent",
+"team-merge"
+],
+"claimed_by": null,
+"claimed_ts": 0.0
+}
+}

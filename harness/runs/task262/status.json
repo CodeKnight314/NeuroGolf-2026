@@ -1,0 +1,1 @@
+{"task": 262, "model": "opt:xiaomi/mimo-v2.5", "state": "solved", "turn": 16, "max_turns": 20, "spend": 0.057, "budget": 1.0, "best_frac": 1.0, "points": 18.66849815010631, "last_tool": null, "stream": null, "gen_tokens": 59702, "updated": 1781203474.2370949}

@@ -1,0 +1,17 @@
+# NeuroGolf 2026 — Python dependencies
+# Install: pip install -r requirements.txt
+# Tested with Python 3.10+ on macOS (anaconda3 env).
+
+# Core — solve_all, build_final, solvers, lab compiler/scorer, optimize, golf_search
+numpy>=1.24
+onnx>=1.14
+onnxruntime>=1.16
+
+# Lab GUI + score dashboard (lab/app.py → http://localhost:8000)
+flask>=3.0
+
+# Agentic harness (harness/run.py, harness/llm.py)
+httpx>=0.27
+
+# Optional — train_solver.py; harness gradient / train_net tool paths
+torch>=2.0

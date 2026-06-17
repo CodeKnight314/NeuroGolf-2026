@@ -1,0 +1,1709 @@
+{
+ "score": 6714.21,
+ "ref": "r221",
+ "tasks": [
+  {
+   "task": 1,
+   "tag": "blend-biohack44",
+   "cost": 2690
+  },
+  {
+   "task": 2,
+   "tag": "claude-derive",
+   "cost": 41348,
+   "round": "r218"
+  },
+  {
+   "task": 3,
+   "tag": "claude-derive",
+   "cost": 843,
+   "round": "r149"
+  },
+  {
+   "task": 4,
+   "tag": "claude-derive",
+   "cost": 29950,
+   "round": "r132"
+  },
+  {
+   "task": 5,
+   "tag": "claude-derive",
+   "cost": 30613,
+   "round": "r178"
+  },
+  {
+   "task": 6,
+   "tag": "blend-wguesdon",
+   "cost": 647
+  },
+  {
+   "task": 7,
+   "tag": "claude-derive",
+   "cost": 1975
+  },
+  {
+   "task": 8,
+   "tag": "claude-derive",
+   "cost": 10527,
+   "round": "r218"
+  },
+  {
+   "task": 9,
+   "cost": 35051,
+   "source": "claude-derive",
+   "round": "r129"
+  },
+  {
+   "task": 10,
+   "tag": "claude-derive",
+   "cost": 2490,
+   "round": "r157"
+  },
+  {
+   "task": 11,
+   "tag": "claude-derive",
+   "cost": 3271,
+   "round": "r148"
+  },
+  {
+   "task": 12,
+   "tag": "claude-derive",
+   "cost": 5629
+  },
+  {
+   "task": 13,
+   "tag": "claude-derive",
+   "cost": 6544,
+   "round": "r117"
+  },
+  {
+   "task": 14,
+   "tag": "claude-derive",
+   "cost": 11742,
+   "round": "r192"
+  },
+  {
+   "task": 17,
+   "tag": "claude-derive",
+   "cost": 24944,
+   "round": "r201"
+  },
+  {
+   "task": 18,
+   "cost": 86886,
+   "source": "golfsearch",
+   "round": "r179"
+  },
+  {
+   "task": 19,
+   "tag": "claude-derive",
+   "cost": 4161,
+   "round": "r143"
+  },
+  {
+   "task": 20,
+   "tag": "claude-derive",
+   "cost": 7402,
+   "round": "r221"
+  },
+  {
+   "task": 21,
+   "tag": "nemotron",
+   "cost": 4994
+  },
+  {
+   "task": 22,
+   "tag": "claude-derive",
+   "cost": 1565
+  },
+  {
+   "task": 23,
+   "cost": 28102,
+   "source": "claude-derive",
+   "round": "r218"
+  },
+  {
+   "task": 25,
+   "tag": "claude-derive",
+   "cost": 28426,
+   "round": "r213"
+  },
+  {
+   "task": 26,
+   "tag": "agent",
+   "cost": 363
+  },
+  {
+   "task": 29,
+   "tag": "claude-derive",
+   "cost": 14428,
+   "round": "r216"
+  },
+  {
+   "task": 30,
+   "tag": "blend-wguesdon",
+   "cost": 6134
+  },
+  {
+   "task": 31,
+   "tag": "claude-derive",
+   "cost": 5218,
+   "round": "r217"
+  },
+  {
+   "task": 33,
+   "tag": "claude-derive",
+   "cost": 6954
+  },
+  {
+   "task": 35,
+   "tag": "claude-derive",
+   "cost": 5429,
+   "round": "r162"
+  },
+  {
+   "task": 36,
+   "tag": "agent",
+   "cost": 4368
+  },
+  {
+   "task": 37,
+   "tag": "claude-derive",
+   "cost": 13607,
+   "round": "r218"
+  },
+  {
+   "task": 38,
+   "tag": "nemotron",
+   "cost": 1181
+  },
+  {
+   "task": 39,
+   "tag": "claude-derive",
+   "cost": 1866,
+   "round": "r216"
+  },
+  {
+   "task": 40,
+   "tag": "claude-derive",
+   "cost": 2845
+  },
+  {
+   "task": 42,
+   "tag": "blend-biohack44",
+   "cost": 8230
+  },
+  {
+   "task": 43,
+   "tag": "nemotron",
+   "cost": 1234
+  },
+  {
+   "task": 44,
+   "tag": "claude-derive",
+   "cost": 25078,
+   "round": "r184"
+  },
+  {
+   "task": 45,
+   "tag": "claude-derive",
+   "cost": 2112
+  },
+  {
+   "task": 47,
+   "tag": "claude-derive",
+   "cost": 1804,
+   "round": "r157"
+  },
+  {
+   "task": 48,
+   "tag": "agent",
+   "cost": 4603
+  },
+  {
+   "task": 49,
+   "tag": "claude-derive",
+   "cost": 5446,
+   "round": "r107"
+  },
+  {
+   "task": 50,
+   "tag": "blend-biohack44",
+   "cost": 9025
+  },
+  {
+   "task": 51,
+   "tag": "claude-derive",
+   "cost": 11732,
+   "round": "r82"
+  },
+  {
+   "task": 52,
+   "tag": "agent",
+   "cost": 501
+  },
+  {
+   "task": 55,
+   "tag": "claude-derive",
+   "cost": 4427,
+   "round": "r185"
+  },
+  {
+   "task": 57,
+   "tag": "claude-derive",
+   "cost": 2700,
+   "round": "r216"
+  },
+  {
+   "task": 58,
+   "tag": "agent",
+   "cost": 4915
+  },
+  {
+   "task": 59,
+   "tag": "claude-derive",
+   "cost": 3798,
+   "round": "r155"
+  },
+  {
+   "task": 60,
+   "tag": "claude-derive",
+   "cost": 2075
+  },
+  {
+   "task": 61,
+   "tag": "claude-derive",
+   "cost": 2961,
+   "round": "r141"
+  },
+  {
+   "task": 62,
+   "cost": 7322,
+   "source": "claude-derive",
+   "round": "r218"
+  },
+  {
+   "task": 63,
+   "tag": "claude-derive",
+   "cost": 5752,
+   "round": "r120"
+  },
+  {
+   "task": 64,
+   "tag": "agent",
+   "cost": 21368
+  },
+  {
+   "task": 65,
+   "tag": "claude-derive",
+   "cost": 6570
+  },
+  {
+   "task": 66,
+   "cost": 36530,
+   "source": "claude-derive",
+   "round": "r221",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 68,
+   "tag": "claude-derive",
+   "cost": 2688,
+   "round": "r156"
+  },
+  {
+   "task": 69,
+   "tag": "claude-derive",
+   "cost": 5343,
+   "round": "r174"
+  },
+  {
+   "task": 70,
+   "tag": "claude-derive",
+   "cost": 3461,
+   "round": "r197"
+  },
+  {
+   "task": 71,
+   "cost": 13795,
+   "source": "claude-derive",
+   "round": "r169"
+  },
+  {
+   "task": 73,
+   "tag": "blend-wguesdon",
+   "cost": 300
+  },
+  {
+   "task": 75,
+   "tag": "claude-derive",
+   "cost": 5013,
+   "round": "r115"
+  },
+  {
+   "task": 76,
+   "cost": 43661,
+   "source": "claude-derive",
+   "round": "r221",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 78,
+   "tag": "claude-derive",
+   "cost": 3842,
+   "round": "r166"
+  },
+  {
+   "task": 79,
+   "tag": "claude-derive",
+   "cost": 14709
+  },
+  {
+   "task": 82,
+   "tag": "claude-derive",
+   "cost": 5306,
+   "round": "r141"
+  },
+  {
+   "task": 84,
+   "tag": "claude-derive",
+   "cost": 4058
+  },
+  {
+   "task": 88,
+   "tag": "claude-derive",
+   "cost": 7261,
+   "round": "r216"
+  },
+  {
+   "task": 89,
+   "cost": 11891,
+   "source": "claude-derive",
+   "round": "r217"
+  },
+  {
+   "task": 91,
+   "tag": "claude-derive",
+   "cost": 9041,
+   "round": "r216"
+  },
+  {
+   "task": 92,
+   "cost": 24743,
+   "source": "claude-derive",
+   "round": "r59"
+  },
+  {
+   "task": 93,
+   "tag": "claude-derive",
+   "cost": 8119,
+   "round": "r116"
+  },
+  {
+   "task": 94,
+   "tag": "blend-biohack44",
+   "cost": 10227
+  },
+  {
+   "task": 95,
+   "tag": "blend-wguesdon",
+   "cost": 900
+  },
+  {
+   "task": 99,
+   "tag": "blend-rajathrpai",
+   "cost": 3510
+  },
+  {
+   "task": 101,
+   "cost": 56809,
+   "source": "claude-derive",
+   "round": "r218"
+  },
+  {
+   "task": 102,
+   "tag": "claude-derive",
+   "cost": 10268,
+   "round": "r123"
+  },
+  {
+   "task": 107,
+   "tag": "claude-derive",
+   "cost": 6342,
+   "round": "r215"
+  },
+  {
+   "task": 110,
+   "tag": "claude-derive",
+   "cost": 34663
+  },
+  {
+   "task": 112,
+   "tag": "claude-derive",
+   "cost": 16758,
+   "round": "r135"
+  },
+  {
+   "task": 119,
+   "tag": "claude-derive",
+   "cost": 9362,
+   "round": "r209"
+  },
+  {
+   "task": 121,
+   "tag": "agent",
+   "cost": 1909
+  },
+  {
+   "task": 123,
+   "tag": "claude-derive",
+   "cost": 1836,
+   "round": "r174"
+  },
+  {
+   "task": 124,
+   "tag": "agent",
+   "cost": 8103
+  },
+  {
+   "task": 125,
+   "tag": "claude-derive",
+   "cost": 10001,
+   "round": "r119"
+  },
+  {
+   "task": 128,
+   "tag": "claude-derive",
+   "cost": 4322,
+   "round": "r172"
+  },
+  {
+   "task": 129,
+   "tag": "blend-ds",
+   "cost": 466
+  },
+  {
+   "task": 130,
+   "tag": "claude-derive",
+   "cost": 674
+  },
+  {
+   "task": 131,
+   "tag": "claude-derive",
+   "cost": 12922,
+   "round": "r218"
+  },
+  {
+   "task": 132,
+   "tag": "claude-derive",
+   "cost": 9374,
+   "round": "r169"
+  },
+  {
+   "task": 133,
+   "tag": "golfsearch-nocrop",
+   "cost": 191415
+  },
+  {
+   "task": 134,
+   "tag": "claude-derive",
+   "cost": 11034,
+   "round": "r194"
+  },
+  {
+   "task": 137,
+   "tag": "claude-derive",
+   "cost": 11734,
+   "round": "r211"
+  },
+  {
+   "task": 138,
+   "tag": "claude-derive",
+   "cost": 22836,
+   "round": "r201"
+  },
+  {
+   "task": 139,
+   "tag": "claude-derive",
+   "cost": 1813,
+   "round": "r167"
+  },
+  {
+   "task": 141,
+   "tag": "blend-wguesdon",
+   "cost": 7757
+  },
+  {
+   "task": 142,
+   "tag": "claude-derive",
+   "cost": 649,
+   "round": "r219"
+  },
+  {
+   "task": 152,
+   "tag": "claude-derive",
+   "cost": 649,
+   "round": "r219"
+  },
+  {
+   "task": 153,
+   "tag": "agent",
+   "cost": 5331
+  },
+  {
+   "task": 154,
+   "tag": "claude-derive",
+   "cost": 10476,
+   "round": "r197"
+  },
+  {
+   "task": 156,
+   "cost": 3457,
+   "source": "claude-derive",
+   "round": "r143",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 159,
+   "tag": "claude-derive",
+   "cost": 8965,
+   "round": "r218"
+  },
+  {
+   "task": 161,
+   "tag": "claude-derive",
+   "cost": 13408,
+   "round": "r192"
+  },
+  {
+   "task": 162,
+   "tag": "agent",
+   "cost": 7136
+  },
+  {
+   "task": 163,
+   "cost": 5042,
+   "source": "claude-derive",
+   "round": "r218"
+  },
+  {
+   "task": 165,
+   "cost": 13430,
+   "source": "claude-derive",
+   "round": "r153",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 166,
+   "tag": "agent",
+   "cost": 5739
+  },
+  {
+   "task": 167,
+   "tag": "claude-derive",
+   "cost": 467,
+   "round": "r157"
+  },
+  {
+   "task": 168,
+   "tag": "claude-derive",
+   "cost": 11047,
+   "round": "r173"
+  },
+  {
+   "task": 169,
+   "tag": "claude-derive",
+   "cost": 4738,
+   "round": "r206"
+  },
+  {
+   "task": 170,
+   "tag": "claude-derive",
+   "cost": 41327,
+   "round": "r161"
+  },
+  {
+   "task": 174,
+   "tag": "claude-derive",
+   "cost": 7238,
+   "round": "r217"
+  },
+  {
+   "task": 175,
+   "tag": "claude-derive",
+   "cost": 5395
+  },
+  {
+   "task": 177,
+   "tag": "claude-derive",
+   "cost": 6881,
+   "round": "r216"
+  },
+  {
+   "task": 178,
+   "tag": "claude-derive",
+   "cost": 5106,
+   "round": "r114"
+  },
+  {
+   "task": 183,
+   "tag": "claude-derive",
+   "cost": 4774,
+   "round": "r156"
+  },
+  {
+   "task": 184,
+   "tag": "agent",
+   "cost": 3733
+  },
+  {
+   "task": 185,
+   "tag": "claude-derive",
+   "cost": 12008,
+   "round": "r126"
+  },
+  {
+   "task": 186,
+   "tag": "blend-biohack44",
+   "cost": 360
+  },
+  {
+   "task": 187,
+   "cost": 44846
+  },
+  {
+   "task": 188,
+   "tag": "claude-derive",
+   "cost": 3706,
+   "round": "r124"
+  },
+  {
+   "task": 189,
+   "tag": "claude-derive",
+   "cost": 2354
+  },
+  {
+   "task": 190,
+   "tag": "claude-derive",
+   "cost": 4324
+  },
+  {
+   "task": 191,
+   "tag": "blend-ds",
+   "cost": 34512
+  },
+  {
+   "task": 192,
+   "tag": "claude-derive",
+   "cost": 9169,
+   "round": "r200"
+  },
+  {
+   "task": 194,
+   "tag": "claude-derive",
+   "cost": 665,
+   "round": "r219"
+  },
+  {
+   "task": 195,
+   "tag": "claude-derive",
+   "cost": 3493
+  },
+  {
+   "task": 196,
+   "tag": "claude-derive",
+   "cost": 14229,
+   "round": "r210"
+  },
+  {
+   "task": 197,
+   "tag": "claude-derive",
+   "cost": 9369,
+   "round": "r163"
+  },
+  {
+   "task": 198,
+   "tag": "claude-derive",
+   "cost": 21393,
+   "round": "r180"
+  },
+  {
+   "task": 199,
+   "tag": "claude-derive",
+   "cost": 3319
+  },
+  {
+   "task": 200,
+   "tag": "agent",
+   "cost": 2539
+  },
+  {
+   "task": 201,
+   "tag": "claude-derive",
+   "cost": 9993,
+   "round": "r193"
+  },
+  {
+   "task": 202,
+   "tag": "claude-derive",
+   "cost": 25848,
+   "round": "r140"
+  },
+  {
+   "task": 203,
+   "tag": "claude-derive",
+   "cost": 1664,
+   "round": "r137"
+  },
+  {
+   "task": 204,
+   "tag": "claude-derive",
+   "cost": 21789,
+   "round": "r218"
+  },
+  {
+   "task": 205,
+   "cost": 29897,
+   "source": "claude-derive",
+   "round": "r173",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 206,
+   "tag": "claude-derive",
+   "cost": 6535,
+   "round": "r221"
+  },
+  {
+   "task": 207,
+   "tag": "nemotron",
+   "cost": 1811
+  },
+  {
+   "task": 209,
+   "cost": 32984,
+   "source": "claude-derive",
+   "round": "r218"
+  },
+  {
+   "task": 211,
+   "tag": "blend-wguesdon",
+   "cost": 1521
+  },
+  {
+   "task": 212,
+   "tag": "claude-derive",
+   "cost": 6932,
+   "round": "r150"
+  },
+  {
+   "task": 213,
+   "tag": "claude-derive",
+   "cost": 6466,
+   "round": "r127"
+  },
+  {
+   "task": 214,
+   "tag": "blend-wguesdon",
+   "cost": 1395
+  },
+  {
+   "task": 217,
+   "tag": "claude-derive",
+   "cost": 2122,
+   "round": "r84"
+  },
+  {
+   "task": 218,
+   "tag": "claude-derive",
+   "cost": 7656,
+   "round": "r198"
+  },
+  {
+   "task": 221,
+   "tag": "claude-derive",
+   "cost": 2626,
+   "round": "r160"
+  },
+  {
+   "task": 222,
+   "tag": "claude-derive",
+   "cost": 10279,
+   "round": "r128"
+  },
+  {
+   "task": 223,
+   "tag": "blend-wguesdon",
+   "cost": 90
+  },
+  {
+   "task": 225,
+   "tag": "claude-derive",
+   "cost": 1949
+  },
+  {
+   "task": 226,
+   "tag": "claude-derive",
+   "cost": 3330,
+   "round": "r150"
+  },
+  {
+   "task": 227,
+   "tag": "nemotron",
+   "cost": 510
+  },
+  {
+   "task": 228,
+   "tag": "claude-derive",
+   "cost": 4931,
+   "round": "r209"
+  },
+  {
+   "task": 229,
+   "tag": "claude-derive",
+   "cost": 547,
+   "round": "r219"
+  },
+  {
+   "task": 231,
+   "tag": "agent",
+   "cost": 2002
+  },
+  {
+   "task": 232,
+   "tag": "claude-derive",
+   "cost": 9374,
+   "round": "r203"
+  },
+  {
+   "task": 233,
+   "tag": "golfsearch-nocrop",
+   "cost": 125323
+  },
+  {
+   "task": 234,
+   "tag": "claude-derive",
+   "cost": 11495,
+   "round": "r82"
+  },
+  {
+   "task": 235,
+   "tag": "claude-derive",
+   "cost": 223,
+   "round": "r173"
+  },
+  {
+   "task": 236,
+   "tag": "agent",
+   "cost": 449
+  },
+  {
+   "task": 237,
+   "tag": "agent",
+   "cost": 3792
+  },
+  {
+   "task": 238,
+   "tag": "claude-derive",
+   "cost": 6024,
+   "round": "r209"
+  },
+  {
+   "task": 239,
+   "tag": "claude-derive",
+   "cost": 7084,
+   "round": "r160"
+  },
+  {
+   "task": 240,
+   "tag": "claude-derive",
+   "cost": 6235,
+   "round": "r204"
+  },
+  {
+   "task": 242,
+   "tag": "agent",
+   "cost": 1882
+  },
+  {
+   "task": 244,
+   "tag": "agent",
+   "cost": 5398
+  },
+  {
+   "task": 245,
+   "tag": "claude-derive",
+   "cost": 4684,
+   "round": "r149"
+  },
+  {
+   "task": 247,
+   "tag": "agent",
+   "cost": 2302
+  },
+  {
+   "task": 248,
+   "tag": "claude-derive",
+   "cost": 4093,
+   "round": "r194"
+  },
+  {
+   "task": 249,
+   "tag": "nemotron",
+   "cost": 664
+  },
+  {
+   "task": 250,
+   "tag": "claude-derive",
+   "cost": 4571,
+   "round": "r123"
+  },
+  {
+   "task": 251,
+   "tag": "claude-derive",
+   "cost": 9173,
+   "round": "r196"
+  },
+  {
+   "task": 253,
+   "tag": "claude-derive",
+   "cost": 2976,
+   "round": "r173"
+  },
+  {
+   "task": 254,
+   "tag": "claude-derive",
+   "cost": 2479,
+   "round": "r160"
+  },
+  {
+   "task": 255,
+   "cost": 65091,
+   "source": "claude-derive",
+   "round": "r45"
+  },
+  {
+   "task": 256,
+   "tag": "claude-derive",
+   "cost": 5567,
+   "round": "r192"
+  },
+  {
+   "task": 259,
+   "tag": "agent",
+   "cost": 2124
+  },
+  {
+   "task": 260,
+   "tag": "claude-derive",
+   "cost": 3346
+  },
+  {
+   "task": 262,
+   "tag": "nemotron",
+   "cost": 562
+  },
+  {
+   "task": 263,
+   "tag": "claude-derive",
+   "cost": 1956
+  },
+  {
+   "task": 264,
+   "tag": "agent",
+   "cost": 9999
+  },
+  {
+   "task": 268,
+   "tag": "claude-derive",
+   "cost": 9057,
+   "round": "r82"
+  },
+  {
+   "task": 269,
+   "tag": "claude-derive",
+   "cost": 2292,
+   "round": "r219"
+  },
+  {
+   "task": 270,
+   "tag": "claude-derive",
+   "cost": 10875,
+   "round": "r112"
+  },
+  {
+   "task": 274,
+   "tag": "nemotron",
+   "cost": 2267
+  },
+  {
+   "task": 278,
+   "cost": 7315,
+   "source": "claude-derive",
+   "round": "r154",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 279,
+   "tag": "claude-derive",
+   "cost": 16046,
+   "round": "r132"
+  },
+  {
+   "task": 281,
+   "cost": 3628,
+   "round": "r193",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 284,
+   "cost": 27435,
+   "source": "claude-derive",
+   "round": "r208"
+  },
+  {
+   "task": 285,
+   "tag": "golfsearch-nocrop",
+   "cost": 113228
+  },
+  {
+   "task": 288,
+   "tag": "claude-derive",
+   "cost": 3244,
+   "round": "r159"
+  },
+  {
+   "task": 289,
+   "tag": "agent",
+   "cost": 3515
+  },
+  {
+   "task": 290,
+   "tag": "claude-derive",
+   "cost": 4298,
+   "round": "r216"
+  },
+  {
+   "task": 291,
+   "tag": "agent",
+   "cost": 2691
+  },
+  {
+   "task": 292,
+   "tag": "claude-derive",
+   "cost": 3059,
+   "round": "r192"
+  },
+  {
+   "task": 293,
+   "tag": "claude-derive",
+   "cost": 8885,
+   "round": "r82"
+  },
+  {
+   "task": 295,
+   "tag": "agent",
+   "cost": 1643
+  },
+  {
+   "task": 296,
+   "tag": "claude-derive",
+   "cost": 891,
+   "round": "r219"
+  },
+  {
+   "task": 297,
+   "tag": "claude-derive",
+   "cost": 3490,
+   "round": "r194"
+  },
+  {
+   "task": 298,
+   "tag": "claude-derive",
+   "cost": 1024,
+   "round": "r125"
+  },
+  {
+   "task": 299,
+   "tag": "blend-biohack44",
+   "cost": 1706
+  },
+  {
+   "task": 300,
+   "tag": "claude-derive",
+   "cost": 4146,
+   "round": "r216"
+  },
+  {
+   "task": 301,
+   "tag": "claude-derive",
+   "cost": 6326,
+   "round": "r163"
+  },
+  {
+   "task": 302,
+   "tag": "claude-derive",
+   "cost": 6758,
+   "round": "r166"
+  },
+  {
+   "task": 303,
+   "tag": "nemotron",
+   "cost": 4571
+  },
+  {
+   "task": 304,
+   "tag": "claude-derive",
+   "cost": 1805,
+   "round": "r158"
+  },
+  {
+   "task": 306,
+   "cost": 8524,
+   "round": "r208",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 307,
+   "tag": "blend-wguesdon",
+   "cost": 40
+  },
+  {
+   "task": 308,
+   "cost": 14685,
+   "round": "r142",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 310,
+   "tag": "claude-derive",
+   "cost": 13699,
+   "round": "r216"
+  },
+  {
+   "task": 312,
+   "tag": "claude-derive",
+   "cost": 2455
+  },
+  {
+   "task": 313,
+   "tag": "claude-derive",
+   "cost": 2062,
+   "round": "r69"
+  },
+  {
+   "task": 314,
+   "tag": "blend-wguesdon",
+   "cost": 500
+  },
+  {
+   "task": 315,
+   "tag": "claude-derive",
+   "cost": 1247,
+   "round": "r219"
+  },
+  {
+   "task": 316,
+   "tag": "claude-derive",
+   "cost": 1352,
+   "round": "r210"
+  },
+  {
+   "task": 318,
+   "tag": "agent",
+   "cost": 385
+  },
+  {
+   "task": 320,
+   "tag": "blend-wguesdon",
+   "cost": 3013
+  },
+  {
+   "task": 321,
+   "tag": "claude-derive",
+   "cost": 1850
+  },
+  {
+   "task": 322,
+   "tag": "blend-lbcopy",
+   "cost": 510
+  },
+  {
+   "task": 323,
+   "tag": "claude-derive",
+   "cost": 4093,
+   "round": "r163"
+  },
+  {
+   "task": 324,
+   "cost": 16030,
+   "source": "claude-derive",
+   "round": "r180"
+  },
+  {
+   "task": 327,
+   "tag": "claude-derive",
+   "cost": 807,
+   "round": "r219"
+  },
+  {
+   "task": 328,
+   "tag": "agent",
+   "cost": 17949,
+   "round": "r218"
+  },
+  {
+   "task": 329,
+   "tag": "claude-derive",
+   "cost": 3408
+  },
+  {
+   "task": 330,
+   "tag": "claude-derive",
+   "cost": 5038,
+   "round": "r207"
+  },
+  {
+   "task": 332,
+   "tag": "exact-compress",
+   "cost": 7288,
+   "round": "r124"
+  },
+  {
+   "task": 333,
+   "cost": 9915,
+   "source": "claude-derive",
+   "round": "r218"
+  },
+  {
+   "task": 334,
+   "tag": "agent",
+   "cost": 226
+  },
+  {
+   "task": 335,
+   "tag": "agent",
+   "cost": 6449
+  },
+  {
+   "task": 336,
+   "tag": "blend-lbcopy",
+   "cost": 4746
+  },
+  {
+   "task": 338,
+   "tag": "agent",
+   "cost": 23158,
+   "round": "r218"
+  },
+  {
+   "task": 340,
+   "cost": 13140,
+   "source": "claude-derive",
+   "round": "r143",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 341,
+   "tag": "claude-derive",
+   "cost": 3435,
+   "round": "r167"
+  },
+  {
+   "task": 342,
+   "tag": "claude-derive",
+   "cost": 2999
+  },
+  {
+   "task": 343,
+   "tag": "claude-derive",
+   "cost": 5456,
+   "round": "r185"
+  },
+  {
+   "task": 345,
+   "tag": "claude-derive",
+   "cost": 3698,
+   "round": "r149"
+  },
+  {
+   "task": 346,
+   "cost": 3728,
+   "round": "r184",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 347,
+   "tag": "agent",
+   "cost": 231
+  },
+  {
+   "task": 348,
+   "tag": "claude-derive",
+   "cost": 4207
+  },
+  {
+   "task": 350,
+   "tag": "agent",
+   "cost": 14762
+  },
+  {
+   "task": 351,
+   "tag": "claude-derive",
+   "cost": 6827,
+   "round": "r119"
+  },
+  {
+   "task": 352,
+   "tag": "blend-wguesdon",
+   "cost": 910
+  },
+  {
+   "task": 353,
+   "tag": "agent",
+   "cost": 2066
+  },
+  {
+   "task": 355,
+   "tag": "claude-derive",
+   "cost": 5613,
+   "round": "r184"
+  },
+  {
+   "task": 358,
+   "tag": "claude-derive",
+   "cost": 12419,
+   "round": "r82"
+  },
+  {
+   "task": 359,
+   "tag": "claude-derive",
+   "cost": 6208,
+   "round": "r154"
+  },
+  {
+   "task": 360,
+   "tag": "claude-derive",
+   "cost": 1612,
+   "round": "r171"
+  },
+  {
+   "task": 362,
+   "tag": "claude-derive",
+   "cost": 3261,
+   "round": "r148"
+  },
+  {
+   "task": 363,
+   "cost": 17991,
+   "source": "claude-derive",
+   "round": "r180"
+  },
+  {
+   "task": 364,
+   "tag": "claude-derive",
+   "cost": 42553,
+   "round": "r162"
+  },
+  {
+   "task": 365,
+   "tag": "agent",
+   "cost": 6366
+  },
+  {
+   "task": 366,
+   "tag": "claude-derive",
+   "cost": 83870,
+   "round": "r208"
+  },
+  {
+   "task": 367,
+   "cost": 56676,
+   "source": "claude-derive",
+   "round": "r209",
+   "tag": "claude-derive"
+  },
+  {
+   "task": 368,
+   "tag": "agent",
+   "cost": 4821,
+   "round": "r218"
+  },
+  {
+   "task": 369,
+   "tag": "blend-galaxy2025",
+   "cost": 7329
+  },
+  {
+   "task": 370,
+   "cost": 24586,
+   "source": "claude-derive",
+   "round": "r217"
+  },
+  {
+   "task": 371,
+   "tag": "nemotron",
+   "cost": 4472
+  },
+  {
+   "task": 372,
+   "tag": "claude-derive",
+   "cost": 1868,
+   "round": "r173"
+  },
+  {
+   "task": 373,
+   "tag": "blend-wguesdon",
+   "cost": 513
+  },
+  {
+   "task": 374,
+   "tag": "claude-derive",
+   "cost": 4919,
+   "round": "r151"
+  },
+  {
+   "task": 375,
+   "tag": "agent",
+   "cost": 1684
+  },
+  {
+   "task": 377,
+   "tag": "claude-derive",
+   "cost": 5978,
+   "round": "r163"
+  },
+  {
+   "task": 378,
+   "tag": "claude-derive",
+   "cost": 6652,
+   "round": "r209"
+  },
+  {
+   "task": 379,
+   "tag": "claude-derive",
+   "cost": 32356,
+   "round": "r199"
+  },
+  {
+   "task": 381,
+   "tag": "claude-derive",
+   "cost": 3196,
+   "round": "r193"
+  },
+  {
+   "task": 382,
+   "tag": "claude-derive",
+   "cost": 22955,
+   "round": "r153"
+  },
+  {
+   "task": 384,
+   "tag": "claude-derive",
+   "cost": 4353,
+   "round": "r216"
+  },
+  {
+   "task": 387,
+   "tag": "claude-derive",
+   "cost": 14473,
+   "round": "r110"
+  },
+  {
+   "task": 389,
+   "tag": "claude-derive",
+   "cost": 290,
+   "round": "r173"
+  },
+  {
+   "task": 390,
+   "tag": "claude-derive",
+   "cost": 9724,
+   "round": "r151"
+  },
+  {
+   "task": 396,
+   "cost": 35107,
+   "source": "claude-derive",
+   "round": "r209"
+  },
+  {
+   "task": 397,
+   "tag": "claude-derive",
+   "cost": 7057
+  },
+  {
+   "task": 398,
+   "tag": "claude-derive",
+   "cost": 4048,
+   "round": "r143"
+  },
+  {
+   "task": 399,
+   "tag": "nemotron",
+   "cost": 217
+  },
+  {
+   "task": 400,
+   "tag": "agent",
+   "cost": 4880
+  },
+  {
+   "task": 46,
+   "tag": "claude-derive",
+   "cost": 25049,
+   "round": "r168"
+  },
+  {
+   "task": 114,
+   "tag": "claude-derive",
+   "cost": 765,
+   "round": "r180"
+  },
+  {
+   "task": 106,
+   "tag": "claude-derive",
+   "cost": 873,
+   "round": "r170"
+  },
+  {
+   "task": 32,
+   "tag": "claude-derive",
+   "cost": 1693,
+   "round": "r202"
+  },
+  {
+   "task": 41,
+   "tag": "claude-derive",
+   "cost": 11140,
+   "round": "r171"
+  },
+  {
+   "task": 388,
+   "tag": "claude-derive",
+   "cost": 5352,
+   "round": "r171"
+  },
+  {
+   "task": 271,
+   "tag": "claude-derive",
+   "cost": 6934,
+   "round": "r186"
+  },
+  {
+   "task": 392,
+   "tag": "claude-derive",
+   "cost": 7630,
+   "round": "r175"
+  },
+  {
+   "task": 219,
+   "tag": "claude-derive",
+   "cost": 29179,
+   "round": "r196"
+  },
+  {
+   "task": 34,
+   "tag": "claude-derive",
+   "cost": 15306,
+   "round": "r214"
+  },
+  {
+   "task": 265,
+   "tag": "claude-derive",
+   "cost": 34311,
+   "round": "r177"
+  },
+  {
+   "task": 208,
+   "tag": "claude-derive",
+   "cost": 82311,
+   "round": "r177"
+  },
+  {
+   "task": 273,
+   "tag": "claude-derive",
+   "cost": 4337,
+   "round": "r181"
+  },
+  {
+   "task": 356,
+   "tag": "claude-derive",
+   "cost": 3961,
+   "round": "r181"
+  },
+  {
+   "task": 361,
+   "tag": "claude-derive",
+   "cost": 11337,
+   "round": "r182"
+  },
+  {
+   "task": 277,
+   "tag": "claude-derive",
+   "cost": 10690,
+   "round": "r183"
+  },
+  {
+   "task": 24,
+   "tag": "claude-derive",
+   "cost": 4354,
+   "round": "r217"
+  },
+  {
+   "task": 27,
+   "tag": "claude-derive",
+   "cost": 3641,
+   "round": "r220"
+  },
+  {
+   "task": 243,
+   "tag": "claude-derive",
+   "cost": 71059,
+   "round": "r192"
+  },
+  {
+   "task": 383,
+   "tag": "claude-derive",
+   "cost": 17569,
+   "round": "r192"
+  },
+  {
+   "task": 275,
+   "tag": "claude-derive",
+   "cost": 30485,
+   "round": "r209"
+  },
+  {
+   "task": 145,
+   "tag": "claude-derive",
+   "cost": 49302,
+   "round": "r196"
+  },
+  {
+   "task": 216,
+   "tag": "claude-derive",
+   "cost": 84642,
+   "round": "r221"
+  },
+  {
+   "task": 357,
+   "tag": "claude-derive",
+   "cost": 3671,
+   "round": "r203"
+  },
+  {
+   "task": 280,
+   "tag": "claude-derive",
+   "cost": 60700,
+   "round": "r220"
+  },
+  {
+   "task": 144,
+   "tag": "claude-derive",
+   "cost": 302,
+   "round": "r218"
+  }
+ ],
+ "zip_md5": "f9664d61a820dd412570625a3925f77c"
+}

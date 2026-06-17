@@ -1,0 +1,1058 @@
+{
+ "1": {
+  "cost": 2690,
+  "points": 17.102703527404117,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task001.onnx",
+  "src": "biohack44",
+  "gain": 0.055,
+  "wall": false
+ },
+ "6": {
+  "cost": 647,
+  "points": 18.527653705499098,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task006.onnx",
+  "src": "wguesdon",
+  "gain": 0.925,
+  "wall": false
+ },
+ "17": {
+  "cost": 33807,
+  "points": 14.57157683937954,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/galaxy2025__neurogolf-public-artifact-v1/_x_dcafe222/task017.onnx",
+  "src": "galaxy2025",
+  "gain": 0.014,
+  "wall": false
+ },
+ "18": {
+  "cost": 114578,
+  "points": 13.35098890724301,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task018.onnx",
+  "src": "svanikkolli",
+  "gain": 1.425,
+  "wall": true
+ },
+ "23": {
+  "cost": 21433,
+  "points": 15.027312930662868,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task023.onnx",
+  "src": "svanikkolli",
+  "gain": 1.22,
+  "wall": true
+ },
+ "25": {
+  "cost": 89286,
+  "points": 13.600400020341894,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/ds__konbu17__neurogolf-2026-blend-source-v3-6-0/task025.onnx",
+  "src": "ds",
+  "gain": 0.097,
+  "wall": false
+ },
+ "30": {
+  "cost": 6134,
+  "points": 16.278397655325804,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task030.onnx",
+  "src": "wguesdon",
+  "gain": 0.584,
+  "wall": false
+ },
+ "42": {
+  "cost": 8230,
+  "points": 15.984458706328885,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task042.onnx",
+  "src": "biohack44",
+  "gain": 0.034,
+  "wall": false
+ },
+ "44": {
+  "cost": 31805,
+  "points": 14.632621210887095,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/ds__konbu17__neurogolf-2026-blend-source-v3-6-0/task044.onnx",
+  "src": "ds",
+  "gain": 0.323,
+  "wall": true
+ },
+ "46": {
+  "cost": 31506,
+  "points": 14.642066717134085,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task046.onnx",
+  "src": "biohack44",
+  "gain": 0.059,
+  "wall": true
+ },
+ "48": {
+  "cost": 5349,
+  "points": 16.415335093468748,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task048.onnx",
+  "src": "biohack44",
+  "gain": 0.047,
+  "wall": false
+ },
+ "49": {
+  "cost": 8704,
+  "points": 15.928462030904276,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task049.onnx",
+  "src": "wguesdon",
+  "gain": 0.431,
+  "wall": false
+ },
+ "50": {
+  "cost": 9025,
+  "points": 15.892246216798918,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task050.onnx",
+  "src": "biohack44",
+  "gain": 0.049,
+  "wall": false
+ },
+ "51": {
+  "cost": 22066,
+  "points": 14.998206758679748,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task051.onnx",
+  "src": "wguesdon",
+  "gain": 0.676,
+  "wall": false
+ },
+ "55": {
+  "cost": 26225,
+  "points": 14.825531566735503,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task055.onnx",
+  "src": "wguesdon",
+  "gain": 0.006,
+  "wall": false
+ },
+ "58": {
+  "cost": 16078,
+  "points": 15.314792843112095,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task058.onnx",
+  "src": "biohack44",
+  "gain": 0.0,
+  "wall": false
+ },
+ "62": {
+  "cost": 26096,
+  "points": 14.830462675139206,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task062.onnx",
+  "src": "wguesdon",
+  "gain": 0.02,
+  "wall": false
+ },
+ "64": {
+  "cost": 89767,
+  "points": 13.595027296544457,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task064.onnx",
+  "src": "wguesdon",
+  "gain": 0.24,
+  "wall": false
+ },
+ "66": {
+  "cost": 21408,
+  "points": 15.028480037072045,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/ds__konbu17__neurogolf-2026-blend-source-v3-6-0/task066.onnx",
+  "src": "ds",
+  "gain": 1.539,
+  "wall": true
+ },
+ "69": {
+  "cost": 70246,
+  "points": 13.840241353926903,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task069.onnx",
+  "src": "wguesdon",
+  "gain": 0.182,
+  "wall": false
+ },
+ "71": {
+  "cost": 106813,
+  "points": 13.421165079052951,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task071.onnx",
+  "src": "wguesdon",
+  "gain": 0.195,
+  "wall": true
+ },
+ "73": {
+  "cost": 300,
+  "points": 19.2962175253438,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task073.onnx",
+  "src": "wguesdon",
+  "gain": 1.11,
+  "wall": false
+ },
+ "76": {
+  "cost": 36184,
+  "points": 14.503627688842322,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/ds__konbu17__neurogolf-2026-blend-source-v3-6-0/task076.onnx",
+  "src": "ds",
+  "gain": 2.215,
+  "wall": true
+ },
+ "77": {
+  "cost": 155896,
+  "points": 13.043055602756029,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/yutodennou__neurogolf-public-artifact-v1/_x_054564c3/task077.onnx",
+  "src": "yutodennou",
+  "gain": 0.01,
+  "wall": true
+ },
+ "80": {
+  "cost": 41855,
+  "points": 14.358033456905844,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task080.onnx",
+  "src": "biohack44",
+  "gain": 0.005,
+  "wall": true
+ },
+ "86": {
+  "cost": 24705,
+  "points": 14.88523906872015,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task086.onnx",
+  "src": "biohack44",
+  "gain": 0.046,
+  "wall": true
+ },
+ "89": {
+  "cost": 46154,
+  "points": 14.260261089935476,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task089.onnx",
+  "src": "wguesdon",
+  "gain": 0.074,
+  "wall": false
+ },
+ "90": {
+  "cost": 61418,
+  "points": 13.974541769218527,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task090.onnx",
+  "src": "wguesdon",
+  "gain": 0.031,
+  "wall": true
+ },
+ "92": {
+  "cost": 46141,
+  "points": 14.260542795338498,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/ds__thbdh5765__neurogolf-6285-35-probe-verified-bundle/submission/task092.onnx",
+  "src": "ds",
+  "gain": 0.003,
+  "wall": false
+ },
+ "94": {
+  "cost": 10227,
+  "points": 15.767213439193988,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task094.onnx",
+  "src": "biohack44",
+  "gain": 0.022,
+  "wall": false
+ },
+ "95": {
+  "cost": 900,
+  "points": 18.197605236675688,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task095.onnx",
+  "src": "wguesdon",
+  "gain": 0.011,
+  "wall": false
+ },
+ "99": {
+  "cost": 3510,
+  "points": 16.836628683540088,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/rajathrpai__neurogolf-2026-6276-41-hybrid-submission/_x_b0ecf7bc/overrides/task099.onnx",
+  "src": "rajathrpai",
+  "gain": 0.336,
+  "wall": false
+ },
+ "101": {
+  "cost": 65875,
+  "points": 13.904485714156337,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task101.onnx",
+  "src": "svanikkolli",
+  "gain": 1.738,
+  "wall": true
+ },
+ "102": {
+  "cost": 11239,
+  "points": 15.672854848481732,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task102.onnx",
+  "src": "biohack44",
+  "gain": 0.115,
+  "wall": false
+ },
+ "107": {
+  "cost": 72651,
+  "points": 13.806577566471388,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task107.onnx",
+  "src": "biohack44",
+  "gain": 0.007,
+  "wall": false
+ },
+ "110": {
+  "cost": 100383,
+  "points": 13.483251850806106,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task110.onnx",
+  "src": "wguesdon",
+  "gain": 0.072,
+  "wall": false
+ },
+ "119": {
+  "cost": 15195,
+  "points": 15.371278294649107,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task119.onnx",
+  "src": "wguesdon",
+  "gain": 0.073,
+  "wall": false
+ },
+ "124": {
+  "cost": 10873,
+  "points": 15.70596206900225,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task124.onnx",
+  "src": "biohack44",
+  "gain": 0.071,
+  "wall": false
+ },
+ "129": {
+  "cost": 466,
+  "points": 18.855814365874355,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/ds__thbdh5765__neurogolf-6285-35-probe-verified-bundle/submission/task129.onnx",
+  "src": "ds",
+  "gain": 0.549,
+  "wall": false
+ },
+ "133": {
+  "cost": 191455,
+  "points": 12.83759192695609,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/ds__thbdh5765__neurogolf-6285-35-probe-verified-bundle/submission/task133.onnx",
+  "src": "ds",
+  "gain": 0.027,
+  "wall": true
+ },
+ "138": {
+  "cost": 47895,
+  "points": 14.223233606183008,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task138.onnx",
+  "src": "biohack44",
+  "gain": 0.01,
+  "wall": false
+ },
+ "141": {
+  "cost": 7757,
+  "points": 16.04364905950913,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task141.onnx",
+  "src": "wguesdon",
+  "gain": 0.374,
+  "wall": false
+ },
+ "142": {
+  "cost": 1521,
+  "points": 17.672876707740706,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task142.onnx",
+  "src": "wguesdon",
+  "gain": 0.168,
+  "wall": false
+ },
+ "145": {
+  "cost": 66159,
+  "points": 13.900183785289693,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task145.onnx",
+  "src": "wguesdon",
+  "gain": 0.053,
+  "wall": true
+ },
+ "152": {
+  "cost": 1521,
+  "points": 17.672876707740706,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task152.onnx",
+  "src": "wguesdon",
+  "gain": 0.168,
+  "wall": false
+ },
+ "153": {
+  "cost": 11212,
+  "points": 15.675260087715321,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task153.onnx",
+  "src": "svanikkolli",
+  "gain": 1.658,
+  "wall": false
+ },
+ "154": {
+  "cost": 30542,
+  "points": 14.673141935486873,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task154.onnx",
+  "src": "biohack44",
+  "gain": 0.077,
+  "wall": false
+ },
+ "156": {
+  "cost": 23303,
+  "points": 14.943662613369662,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task156.onnx",
+  "src": "wguesdon",
+  "gain": 0.119,
+  "wall": false
+ },
+ "157": {
+  "cost": 74528,
+  "points": 13.781069827315932,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task157.onnx",
+  "src": "biohack44",
+  "gain": 3.463,
+  "wall": true
+ },
+ "158": {
+  "cost": 182776,
+  "points": 12.883983361645681,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/ds__konbu17__neurogolf-2026-blend-source-v3-6-0/task158.onnx",
+  "src": "ds",
+  "gain": 0.047,
+  "wall": true
+ },
+ "163": {
+  "cost": 23949,
+  "points": 14.916318151686092,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task163.onnx",
+  "src": "biohack44",
+  "gain": 0.005,
+  "wall": false
+ },
+ "165": {
+  "cost": 66654,
+  "points": 13.892729661190222,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/rajathrpai__neurogolf-2026-6276-41-hybrid-submission/_x_b0ecf7bc/overrides/task165.onnx",
+  "src": "rajathrpai",
+  "gain": 0.013,
+  "wall": false
+ },
+ "167": {
+  "cost": 683,
+  "points": 18.47350514042921,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task167.onnx",
+  "src": "wguesdon",
+  "gain": 0.003,
+  "wall": false
+ },
+ "169": {
+  "cost": 18816,
+  "points": 15.157537149301646,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task169.onnx",
+  "src": "wguesdon",
+  "gain": 0.228,
+  "wall": false
+ },
+ "170": {
+  "cost": 61055,
+  "points": 13.980469623732878,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task170.onnx",
+  "src": "wguesdon",
+  "gain": 0.297,
+  "wall": true
+ },
+ "174": {
+  "cost": 32868,
+  "points": 14.599745180948922,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task174.onnx",
+  "src": "wguesdon",
+  "gain": 0.459,
+  "wall": false
+ },
+ "175": {
+  "cost": 23859,
+  "points": 14.920083216374755,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task175.onnx",
+  "src": "svanikkolli",
+  "gain": 1.389,
+  "wall": false
+ },
+ "183": {
+  "cost": 24854,
+  "points": 14.87922601563406,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task183.onnx",
+  "src": "biohack44",
+  "gain": 0.001,
+  "wall": false
+ },
+ "186": {
+  "cost": 360,
+  "points": 19.113895968549844,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task186.onnx",
+  "src": "biohack44",
+  "gain": 0.011,
+  "wall": false
+ },
+ "191": {
+  "cost": 67994,
+  "points": 13.872825255028836,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/ds__thbdh5765__neurogolf-6285-35-probe-verified-bundle/submission/task191.onnx",
+  "src": "ds",
+  "gain": 0.959,
+  "wall": false
+ },
+ "194": {
+  "cost": 1521,
+  "points": 17.672876707740706,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task194.onnx",
+  "src": "wguesdon",
+  "gain": 0.168,
+  "wall": false
+ },
+ "198": {
+  "cost": 87631,
+  "points": 13.61910990439819,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task198.onnx",
+  "src": "biohack44",
+  "gain": 0.17,
+  "wall": false
+ },
+ "200": {
+  "cost": 3255,
+  "points": 16.912052445357332,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/galaxy2025__neurogolf-public-artifact-v1/_x_dcafe222/task200.onnx",
+  "src": "galaxy2025",
+  "gain": 0.003,
+  "wall": false
+ },
+ "201": {
+  "cost": 79310,
+  "points": 13.718880496922635,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task201.onnx",
+  "src": "wguesdon",
+  "gain": 0.156,
+  "wall": false
+ },
+ "203": {
+  "cost": 53188,
+  "points": 14.118411914023403,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task203.onnx",
+  "src": "biohack44",
+  "gain": 0.41,
+  "wall": false
+ },
+ "204": {
+  "cost": 47250,
+  "points": 14.236792067078111,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task204.onnx",
+  "src": "wguesdon",
+  "gain": 0.929,
+  "wall": false
+ },
+ "205": {
+  "cost": 88450,
+  "points": 13.609807300412069,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task205.onnx",
+  "src": "wguesdon",
+  "gain": 0.795,
+  "wall": true
+ },
+ "208": {
+  "cost": 88044,
+  "points": 13.614408031498005,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task208.onnx",
+  "src": "biohack44",
+  "gain": 0.047,
+  "wall": true
+ },
+ "209": {
+  "cost": 67337,
+  "points": 13.882534858321867,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task209.onnx",
+  "src": "svanikkolli",
+  "gain": 0.597,
+  "wall": true
+ },
+ "211": {
+  "cost": 1521,
+  "points": 17.672876707740706,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task211.onnx",
+  "src": "wguesdon",
+  "gain": 0.168,
+  "wall": false
+ },
+ "212": {
+  "cost": 8330,
+  "points": 15.972381264839111,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/rajathrpai__neurogolf-2026-6276-41-hybrid-submission/_x_b0ecf7bc/overrides/task212.onnx",
+  "src": "rajathrpai",
+  "gain": 0.096,
+  "wall": false
+ },
+ "214": {
+  "cost": 1395,
+  "points": 17.759350305744533,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task214.onnx",
+  "src": "wguesdon",
+  "gain": 0.255,
+  "wall": false
+ },
+ "216": {
+  "cost": 92713,
+  "points": 13.562736020953684,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task216.onnx",
+  "src": "wguesdon",
+  "gain": 0.111,
+  "wall": true
+ },
+ "219": {
+  "cost": 47688,
+  "points": 14.227564927100238,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task219.onnx",
+  "src": "svanikkolli",
+  "gain": 0.503,
+  "wall": true
+ },
+ "218": {
+  "cost": 16484,
+  "points": 15.289854507541293,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task218.onnx",
+  "src": "wguesdon",
+  "gain": 0.342,
+  "wall": false
+ },
+ "223": {
+  "cost": 90,
+  "points": 20.500190329669735,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task223.onnx",
+  "src": "wguesdon",
+  "gain": 2.996,
+  "wall": false
+ },
+ "227": {
+  "cost": 1139,
+  "points": 17.96209403655282,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task227.onnx",
+  "src": "wguesdon",
+  "gain": 0.944,
+  "wall": false
+ },
+ "231": {
+  "cost": 33214,
+  "points": 14.5892732472333,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task231.onnx",
+  "src": "biohack44",
+  "gain": 0.144,
+  "wall": false
+ },
+ "233": {
+  "cost": 63540,
+  "points": 13.940575092176493,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task233.onnx",
+  "src": "svanikkolli",
+  "gain": 3.139,
+  "wall": true
+ },
+ "235": {
+  "cost": 1230,
+  "points": 17.885230551633537,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task235.onnx",
+  "src": "biohack44",
+  "gain": 0.038,
+  "wall": false
+ },
+ "236": {
+  "cost": 641,
+  "points": 18.53697054307933,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/galaxy2025__neurogolf-public-artifact-v1/_x_dcafe222/task236.onnx",
+  "src": "galaxy2025",
+  "gain": 0.003,
+  "wall": false
+ },
+ "240": {
+  "cost": 24607,
+  "points": 14.8892137657115,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task240.onnx",
+  "src": "biohack44",
+  "gain": 0.124,
+  "wall": false
+ },
+ "243": {
+  "cost": 67878,
+  "points": 13.874532744845478,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/ds__konbu17__neurogolf-2026-blend-source-v3-6-0/task243.onnx",
+  "src": "ds",
+  "gain": 0.473,
+  "wall": true
+ },
+ "244": {
+  "cost": 31770,
+  "points": 14.633722272736438,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task244.onnx",
+  "src": "biohack44",
+  "gain": 0.0,
+  "wall": false
+ },
+ "249": {
+  "cost": 792,
+  "points": 18.325438608185575,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task249.onnx",
+  "src": "biohack44",
+  "gain": 2.43,
+  "wall": false
+ },
+ "250": {
+  "cost": 11940,
+  "points": 15.612350613053406,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task250.onnx",
+  "src": "biohack44",
+  "gain": 0.017,
+  "wall": false
+ },
+ "255": {
+  "cost": 74403,
+  "points": 13.782748457411104,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task255.onnx",
+  "src": "svanikkolli",
+  "gain": 3.064,
+  "wall": true
+ },
+ "260": {
+  "cost": 12273,
+  "points": 15.584842993402491,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task260.onnx",
+  "src": "biohack44",
+  "gain": 0.016,
+  "wall": false
+ },
+ "263": {
+  "cost": 7233,
+  "points": 16.113590833150717,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task263.onnx",
+  "src": "wguesdon",
+  "gain": 0.107,
+  "wall": false
+ },
+ "264": {
+  "cost": 79212,
+  "points": 13.720116918523228,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/yutodennou__neurogolf-public-artifact-v1/_x_054564c3/task264.onnx",
+  "src": "yutodennou",
+  "gain": 0.004,
+  "wall": true
+ },
+ "268": {
+  "cost": 18865,
+  "points": 15.15493636760159,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task268.onnx",
+  "src": "wguesdon",
+  "gain": 0.171,
+  "wall": false
+ },
+ "275": {
+  "cost": 51231,
+  "points": 14.15589990344465,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task275.onnx",
+  "src": "wguesdon",
+  "gain": 0.493,
+  "wall": true
+ },
+ "277": {
+  "cost": 12913,
+  "points": 15.534010165153349,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task277.onnx",
+  "src": "biohack44",
+  "gain": 0.124,
+  "wall": true
+ },
+ "280": {
+  "cost": 66507,
+  "points": 13.894937515737936,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task280.onnx",
+  "src": "wguesdon",
+  "gain": 0.308,
+  "wall": true
+ },
+ "281": {
+  "cost": 70655,
+  "points": 13.834435842983153,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task281.onnx",
+  "src": "biohack44",
+  "gain": 0.227,
+  "wall": false
+ },
+ "284": {
+  "cost": 62853,
+  "points": 13.951446054423878,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/yutodennou__neurogolf-public-artifact-v1/_x_054564c3/task284.onnx",
+  "src": "yutodennou",
+  "gain": 0.476,
+  "wall": false
+ },
+ "285": {
+  "cost": 151996,
+  "points": 13.068390516307327,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task285.onnx",
+  "src": "svanikkolli",
+  "gain": 1.029,
+  "wall": true
+ },
+ "293": {
+  "cost": 23931,
+  "points": 14.91707003142076,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/yutodennou__neurogolf-public-artifact-v1/_x_054564c3/task293.onnx",
+  "src": "yutodennou",
+  "gain": 0.034,
+  "wall": false
+ },
+ "299": {
+  "cost": 1706,
+  "points": 17.558093271948376,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task299.onnx",
+  "src": "biohack44",
+  "gain": 0.007,
+  "wall": false
+ },
+ "307": {
+  "cost": 40,
+  "points": 21.311120545886062,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task307.onnx",
+  "src": "wguesdon",
+  "gain": 3.807,
+  "wall": false
+ },
+ "314": {
+  "cost": 500,
+  "points": 18.78539190157781,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task314.onnx",
+  "src": "wguesdon",
+  "gain": 2.284,
+  "wall": false
+ },
+ "318": {
+  "cost": 737,
+  "points": 18.397412107810663,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/galaxy2025__neurogolf-public-artifact-v1/_x_dcafe222/task318.onnx",
+  "src": "galaxy2025",
+  "gain": 0.003,
+  "wall": false
+ },
+ "319": {
+  "cost": 18368,
+  "points": 15.181634700880707,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task319.onnx",
+  "src": "svanikkolli",
+  "gain": 0.601,
+  "wall": true
+ },
+ "320": {
+  "cost": 3013,
+  "points": 16.9893084608697,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task320.onnx",
+  "src": "wguesdon",
+  "gain": 0.544,
+  "wall": false
+ },
+ "322": {
+  "cost": 865,
+  "points": 18.23727049306812,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/galaxy2025__neurogolf-public-artifact-v1/_x_dcafe222/task322.onnx",
+  "src": "galaxy2025",
+  "gain": 0.002,
+  "wall": false
+ },
+ "324": {
+  "cost": 48670,
+  "points": 14.2071818971725,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task324.onnx",
+  "src": "biohack44",
+  "gain": 0.004,
+  "wall": false
+ },
+ "332": {
+  "cost": 7842,
+  "points": 16.032750817147722,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task332.onnx",
+  "src": "biohack44",
+  "gain": 0.137,
+  "wall": false
+ },
+ "333": {
+  "cost": 24585,
+  "points": 14.89010822015396,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task333.onnx",
+  "src": "wguesdon",
+  "gain": 0.012,
+  "wall": false
+ },
+ "336": {
+  "cost": 4827,
+  "points": 16.518019564339507,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task336.onnx",
+  "src": "wguesdon",
+  "gain": 0.224,
+  "wall": false
+ },
+ "340": {
+  "cost": 49142,
+  "points": 14.197530654712354,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task340.onnx",
+  "src": "biohack44",
+  "gain": 0.359,
+  "wall": false
+ },
+ "343": {
+  "cost": 27456,
+  "points": 14.779659997712312,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task343.onnx",
+  "src": "biohack44",
+  "gain": 0.043,
+  "wall": false
+ },
+ "342": {
+  "cost": 11613,
+  "points": 15.640119560754242,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/yutodennou__neurogolf-public-artifact-v1/_x_054564c3/task342.onnx",
+  "src": "yutodennou",
+  "gain": 0.045,
+  "wall": false
+ },
+ "347": {
+  "cost": 647,
+  "points": 18.527653705499098,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task347.onnx",
+  "src": "wguesdon",
+  "gain": 0.897,
+  "wall": false
+ },
+ "349": {
+  "cost": 44079,
+  "points": 14.306261242455944,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/yutodennou__neurogolf-public-artifact-v1/_x_054564c3/task349.onnx",
+  "src": "yutodennou",
+  "gain": 1.191,
+  "wall": true
+ },
+ "352": {
+  "cost": 910,
+  "points": 18.186555400489105,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task352.onnx",
+  "src": "wguesdon",
+  "gain": 1.985,
+  "wall": false
+ },
+ "360": {
+  "cost": 8426,
+  "points": 15.960922557461037,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task360.onnx",
+  "src": "biohack44",
+  "gain": 0.28,
+  "wall": false
+ },
+ "361": {
+  "cost": 15493,
+  "points": 15.351856412003707,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task361.onnx",
+  "src": "biohack44",
+  "gain": 0.027,
+  "wall": true
+ },
+ "363": {
+  "cost": 54241,
+  "points": 14.098807640977503,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/ds__konbu17__neurogolf-2026-blend-source-v3-6-0/task363.onnx",
+  "src": "ds",
+  "gain": 0.474,
+  "wall": true
+ },
+ "366": {
+  "cost": 800140,
+  "points": 11.40745800866065,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task366.onnx",
+  "src": "wguesdon",
+  "gain": 0.036,
+  "wall": true
+ },
+ "365": {
+  "cost": 26278,
+  "points": 14.823512633798233,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task365.onnx",
+  "src": "wguesdon",
+  "gain": 0.806,
+  "wall": false
+ },
+ "367": {
+  "cost": 49772,
+  "points": 14.184792144104478,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task367.onnx",
+  "src": "svanikkolli",
+  "gain": 1.06,
+  "wall": true
+ },
+ "368": {
+  "cost": 30032,
+  "points": 14.68998124117371,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task368.onnx",
+  "src": "wguesdon",
+  "gain": 0.074,
+  "wall": false
+ },
+ "369": {
+  "cost": 7329,
+  "points": 16.10040564007415,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/galaxy2025__neurogolf-public-artifact-v1/_x_dcafe222/task369.onnx",
+  "src": "galaxy2025",
+  "gain": 0.027,
+  "wall": false
+ },
+ "372": {
+  "cost": 7878,
+  "points": 16.02817065646915,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/galaxy2025__neurogolf-public-artifact-v1/_x_dcafe222/task372.onnx",
+  "src": "galaxy2025",
+  "gain": 0.0,
+  "wall": false
+ },
+ "370": {
+  "cost": 81742,
+  "points": 13.688676775356253,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/svanikkolli__arc-nano-engine/bundle_notebooks_afr1ste_neurogolf_5689_51_current_rules_open_solution_submission/task370.onnx",
+  "src": "svanikkolli",
+  "gain": 0.281,
+  "wall": false
+ },
+ "373": {
+  "cost": 513,
+  "points": 18.75972415482923,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task373.onnx",
+  "src": "wguesdon",
+  "gain": 0.021,
+  "wall": false
+ },
+ "374": {
+  "cost": 13041,
+  "points": 15.524146480343099,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/galaxy2025__neurogolf-public-artifact-v1/_x_dcafe222/task374.onnx",
+  "src": "galaxy2025",
+  "gain": 0.023,
+  "wall": false
+ },
+ "377": {
+  "cost": 33600,
+  "points": 14.577718654048704,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task377.onnx",
+  "src": "wguesdon",
+  "gain": 0.567,
+  "wall": false
+ },
+ "381": {
+  "cost": 3496,
+  "points": 16.840625263224574,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/rajathrpai__neurogolf-2026-6276-41-hybrid-submission/_x_b0ecf7bc/overrides/task381.onnx",
+  "src": "rajathrpai",
+  "gain": 0.01,
+  "wall": false
+ },
+ "383": {
+  "cost": 127223,
+  "points": 13.246303268847312,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task383.onnx",
+  "src": "biohack44",
+  "gain": 0.0,
+  "wall": true
+ },
+ "392": {
+  "cost": 30794,
+  "points": 14.664924855210137,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/biohack44__surgical-onnx-new-version-with-best-public/_x_5147cd91/submission/task392.onnx",
+  "src": "biohack44",
+  "gain": 0.002,
+  "wall": true
+ },
+ "399": {
+  "cost": 1184,
+  "points": 17.92334618455605,
+  "path": "/Users/richardtang/Desktop/Projects/NeuroGolf-2026-main/tmp/watcher/wguesdon__6315-04-lb-neurogolf-audited-base-grafts/_x_f794efa6/task399.onnx",
+  "src": "wguesdon",
+  "gain": 0.44,
+  "wall": false
+ }
+}

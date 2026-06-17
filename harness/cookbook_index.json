@@ -1,0 +1,4972 @@
+{
+"1": {
+"family": "scale_or_tile",
+"rule": "Tile input 3x3; each tile is masked to zero where the corresponding source cell is zero.",
+"trick": "Tile expands grid 3x, then Gather+Where masks each tile block by the source pixel value; ReduceMax collapses to a binary mask.",
+"key_ops": [
+"Tile",
+"Gather",
+"ReduceMax",
+"Where",
+"Or"
+],
+"cost": 2690.0
+},
+"2": {
+"family": "fill_with_new_color",
+"rule": "Fill interior cells enclosed by color-3 border with color 4; all other cells unchanged.",
+"trick": "24 Conv+Greater+Where chains each encode a distinct local enclosure kernel; Sum combines masks to detect fully enclosed positions.",
+"key_ops": [
+"Conv",
+"Greater",
+"Where",
+"Sum",
+"And"
+],
+"cost": 97293.0
+},
+"3": {
+"family": "expand",
+"rule": "Detect repeating 3-row unit in a 6-row input, append one extra unit, recolor 1 to 2.",
+"trick": "ReduceSum+Less identifies the period; Sub+Mul+Sum reconstructs the repeating tile; Where recolors; Concat appends the extra block.",
+"key_ops": [
+"ReduceSum",
+"Less",
+"Mul",
+"Concat",
+"Where"
+],
+"cost": 1190.0
+},
+"4": {
+"family": "in_place_transform",
+"rule": "Shift each outlined shape one column right, closing the open top-left corner into a rectangle.",
+"trick": "Two Conv layers (large learned weights) detect and re-emit shape pixels at corrected positions; Relu suppresses negatives between them.",
+"key_ops": [
+"Conv",
+"Relu",
+"Concat"
+],
+"cost": 48072.0
+},
+"5": {
+"family": "rearrange_or_fill",
+"rule": "Detect colored objects in a large grid and sort/relocate them to canonical positions.",
+"trick": "Conv chain detects each object's bounding signal; ReduceMax+And chains per object localize it; Gather+Transpose reorder output rows.",
+"key_ops": [
+"Conv",
+"ReduceMax",
+"And",
+"Or",
+"Transpose"
+],
+"cost": 117225.0
+},
+"6": {
+"family": "downsample_or_crop",
+"rule": "Split 3x7 grid at the color-5 column; output cell=2 where left and right halves both equal 1.",
+"trick": "Two Slices extract left/right panels; Cast to bool; And finds matching-1 positions; Conv maps result to output color 2.",
+"key_ops": [
+"Slice",
+"Cast",
+"And",
+"Not",
+"Conv"
+],
+"cost": 647.0
+},
+"7": {
+"family": "periodic_tile",
+"rule": "Extract the diagonal color sequence from the corner stripe and tile it periodically across the full grid.",
+"trick": "Single large-weight Conv encodes the full periodic diagonal LUT in one pass; no explicit Tile or loop needed.",
+"key_ops": [
+"Slice",
+"Conv",
+"Pad"
+],
+"cost": 5058.0
+},
+"8": {
+"family": "in_place_transform",
+"rule": "Move the color-2 blob so its bounding box is adjacent to the color-8 blob; color-8 stays fixed.",
+"trick": "ReduceMax/ReduceMin on masked rows/cols compute both bounding boxes; Sub computes displacement; Gather+Where repositions the shape.",
+"key_ops": [
+"ReduceMax",
+"ReduceMin",
+"Sub",
+"Gather",
+"Where"
+],
+"cost": 23288.0
+},
+"9": {
+"family": "in_place_transform",
+"rule": "Reconstruct a grid with periodic vertical color stripes from a sparse input (near-identity for aligned inputs).",
+"trick": "MatMul pairs detect stripe period via dot-product projection; ConvTranspose broadcasts detected period back to full resolution.",
+"key_ops": [
+"MatMul",
+"Min",
+"Max",
+"ConvTranspose",
+"Add"
+],
+"cost": 58373.0
+},
+"10": {
+"family": "recolor",
+"rule": "Recolor each vertical bar of color-5 by its height rank: tallest=1, next=2, etc.",
+"trick": "ReduceSum counts each column's nonzero cells; Greater+Cast chains rank columns by count; Sub assigns rank index as output color.",
+"key_ops": [
+"ReduceSum",
+"Greater",
+"Cast",
+"Sum",
+"Sub"
+],
+"cost": 5015.0
+},
+"11": {
+"family": "clear_colors",
+"rule": "Grid is divided by color-5 lines into 3x3 cells; fill each cell uniformly with its plurality (most common) non-5 color.",
+"trick": "Conv aggregates each cell; Mul+ReduceSum scores each candidate color per cell; Concat assembles winners; ConvTranspose broadcasts uniform fill.",
+"key_ops": [
+"Conv",
+"Mul",
+"ReduceSum",
+"Concat",
+"ConvTranspose"
+],
+"cost": 19405.0
+},
+"12": {
+"family": "expand",
+"rule": "Each cross marker (4-arm color A, center color B) expands: arms extend 2 cells and diagonals get color B.",
+"trick": "Multiple Conv kernels detect cross center, extend arms, and fill diagonals; Max merges channels; Equal/Where composites onto original.",
+"key_ops": [
+"Conv",
+"Greater",
+"Where",
+"Mul",
+"Max"
+],
+"cost": 12631.0
+},
+"13": {
+"family": "in_place_transform",
+"rule": "From each colored seed pixel, fill rightward with alternating two-color stripes repeating to grid edge.",
+"trick": "Sub+Abs+Less+Mul compute distance from each seed; Div+Cast finds period index; two-color alternation assigned by Cast+Mul chains.",
+"key_ops": [
+"Sub",
+"Abs",
+"Less",
+"Mul",
+"Div"
+],
+"cost": 20837.0
+},
+"14": {
+"family": "downsample_or_crop",
+"rule": "Crop the tightest bounding box around nonzero cells and recolor all nonzero values to a new single color.",
+"trick": "ArgMax/ArgMin on row/col sums find bounding box edges; Gather+Slice crop the region; Where recolors to output color.",
+"key_ops": [
+"ArgMax",
+"ArgMin",
+"Gather",
+"Slice",
+"Where"
+],
+"cost": 24124.0
+},
+"15": {
+"family": "fill_with_new_color",
+"rule": "Each nonzero cell sprouts color-specific neighbor pattern: color-1 gets cardinal cross in 7, color-2 gets diagonal corners in 4.",
+"trick": "Single Conv with 900-param kernel encodes per-cell neighborhood response for all colors simultaneously; no loops.",
+"key_ops": [
+"Conv"
+],
+"cost": 900.0
+},
+"16": {
+"family": "recolor",
+"rule": "Remap every cell color via fixed lookup: e.g. 3->4, 1->5, 2->6, 8->9.",
+"trick": "Single Gather on a length-10 palette LUT recolors entire grid in one op; zero constants otherwise.",
+"key_ops": [
+"Gather"
+],
+"cost": 10.0
+},
+"17": {
+"family": "pattern_complete",
+"rule": "Detect which periodic color tile (period 5-7) fits the input; output the best-matching repeating tile.",
+"trick": "Five parallel ReduceMax/Equal/And/ReduceSum chains score each candidate tile period; Where selects winner and Pad outputs it.",
+"key_ops": [
+"ReduceMax",
+"Equal",
+"And",
+"ReduceSum",
+"Where"
+],
+"cost": 33807.0
+},
+"18": {
+"family": "in_place_transform",
+"rule": "Find isolated colored anchor pixels; build a cross/arm structure rooted at each anchor, merging overlapping arms.",
+"trick": "MaxPool propagates reach from anchors; MatMul+OneHot compute bounding coordinates; ConvTranspose stamps cross arms at detected positions.",
+"key_ops": [
+"MaxPool",
+"MatMul",
+"OneHot",
+"ConvTranspose",
+"Pad"
+],
+"cost": 476184.0
+},
+"19": {
+"family": "scale_or_tile",
+"rule": "Scale grid 2x; fill zero cells with color-8 wherever their row and column are entirely zero in the original.",
+"trick": "ReduceSum detects all-zero rows and cols; broadcast Mul of row-mask x col-mask creates checkerboard of 8s; Conv+Where blends with scaled input.",
+"key_ops": [
+"ReduceSum",
+"Mul",
+"Conv",
+"Where",
+"Pad"
+],
+"cost": 38458.0
+},
+"20": {
+"family": "rearrange_or_fill",
+"rule": "Complete 4-fold reflective symmetry of a sparse cross/diamond pattern by mirroring missing corner cells.",
+"trick": "ArgMax locates pattern bounding box; Gather+Sub+Abs+Clip compute reflected index offsets; second Gather fills symmetric positions.",
+"key_ops": [
+"ArgMax",
+"Gather",
+"Sub",
+"Clip",
+"Pad"
+],
+"cost": 28998.0
+},
+"21": {
+"family": "downsample_or_crop",
+"rule": "Grid partitioned by full-span divider lines of one color; output small grid giving the count of sections in each dimension.",
+"trick": "ReduceSum counts divider rows and cols; ArgMax locates their positions; Equal+And masks section boundaries; Mul produces section-count grid.",
+"key_ops": [
+"ReduceSum",
+"ReduceMax",
+"ArgMax",
+"Equal",
+"Mul"
+],
+"cost": 8128.0
+},
+"22": {
+"family": "downsample_or_crop",
+"rule": "Multiple small colored objects scattered in large grid; pack each object's bounding-box rows into a compact 3x3 output.",
+"trick": "Conv detects object extents; MatMul assigns each object to output slot; Reshape+Transpose reorders rows; ReduceSum+Sub normalizes positions.",
+"key_ops": [
+"Conv",
+"MatMul",
+"Reshape",
+"Transpose",
+"ReduceSum"
+],
+"cost": 17314.0
+},
+"23": {
+"family": "recolor",
+"rule": "Recolor a monochromatic blob: interior cells (>=3 neighbors) stay color-8; boundary cells (<3 neighbors) become color-2.",
+"trick": "Repeated Conv counts same-color neighbors per cell; Greater/Less thresholds classify interior vs boundary; Cast+Mul assigns new colors.",
+"key_ops": [
+"Conv",
+"Greater",
+"Less",
+"Mul",
+"Cast"
+],
+"cost": 72612.0
+},
+"24": {
+"family": "in_place_transform",
+"rule": "Each nonzero cell extends its row into a full horizontal line and its column into a full vertical line, preserving color.",
+"trick": "ReduceMax collapses each row and col to find nonzero color; Mul broadcasts row-color across full width and col-color down full height; Concat assembles.",
+"key_ops": [
+"ReduceMax",
+"Mul",
+"Concat",
+"Slice",
+"Sub"
+],
+"cost": 6633.0
+},
+"25": {
+"family": "rearrange_or_fill",
+"rule": "Keep full-span colored lines; relocate stray isolated pixels of the same color to align adjacent to their matching full line.",
+"trick": "MatMul detects full-row/col coverage; Mul masks isolated pixels; Pad+Slice repositions them next to the nearest full line.",
+"key_ops": [
+"MatMul",
+"Mul",
+"ReduceSum",
+"Pad",
+"Slice"
+],
+"cost": 98377.0
+},
+"26": {
+"family": "downsample_or_crop",
+"rule": "Grid split by vertical color-1 line; for each row compare 9-count on left vs right half; output 8 where asymmetric.",
+"trick": "Slice separates left/right halves; Sub+Mul computes signed difference of 9-counts per row; Cast maps nonzero diff to color-8 in output.",
+"key_ops": [
+"Slice",
+"Sub",
+"Mul",
+"Sum",
+"Pad"
+],
+"cost": 724.0
+},
+"27": {
+"family": "fill_with_new_color",
+"rule": "Given a shape of 1s, fill the enclosed region to its left (between grid edge and shape) with color-2.",
+"trick": "ReduceSum finds shape's leftmost column per row; Greater+Not+And masks cells left of shape boundary; Where writes color-2 into that region.",
+"key_ops": [
+"ReduceSum",
+"Greater",
+"Not",
+"And",
+"Where"
+],
+"cost": 4534.0
+},
+"28": {
+"family": "in_place_transform",
+"rule": "Two isolated colored pixels each paint their entire row and column as a rectangular cross; both colors coexist in output.",
+"trick": "ReduceMax per row and per col detects each pixel's color; Greater creates row-mask and col-mask; Or union yields the full cross frame.",
+"key_ops": [
+"ReduceMax",
+"Greater",
+"And",
+"Or",
+"Pad"
+],
+"cost": 4839.0
+},
+"29": {
+"family": "downsample_or_crop",
+"rule": "Detect and extract the bounding box of an outlined rectangle in a noisy grid, then crop and return its interior contents.",
+"trick": "ArgMax/ArgMin on row/col ReduceSum locates rectangle edges; MatMul extracts interior crop; many Cast+Sub+Add ops compute bounding indices.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"MatMul",
+"Gather",
+"Reshape"
+],
+"cost": 61962.0
+},
+"30": {
+"family": "in_place_transform",
+"rule": "Gravity-align each colored rectangular blob so all blobs share the same row band (bottom row of each blob aligned to a common row).",
+"trick": "Per-color Slice+ReduceMax/ReduceMin finds each blob's bounding row; Sub computes shift; MatMul repositions; Pad+Concat reassembles full grid.",
+"key_ops": [
+"Slice",
+"ReduceMax",
+"ReduceMin",
+"MatMul",
+"Pad"
+],
+"cost": 6134.0
+},
+"31": {
+"family": "downsample_or_crop",
+"rule": "Crop the tight bounding box around the single nonzero-colored shape centered in a mostly-zero grid.",
+"trick": "ReduceSum along axes + ArgMax/ArgMin finds first/last nonzero row and col; Gather extracts slice bounds; single Pad for output sizing.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"Gather",
+"Where",
+"Pad"
+],
+"cost": 18616.0
+},
+"32": {
+"family": "in_place_transform",
+"rule": "Gravity: slide each nonzero cell straight down to the bottom row while preserving column order.",
+"trick": "Conv detects nonzero counts per column; CumSum computes target row indices; ScatterElements places values at computed positions in one write.",
+"key_ops": [
+"Conv",
+"CumSum",
+"ScatterElements",
+"ReduceSum",
+"Where"
+],
+"cost": 3405.0
+},
+"33": {
+"family": "rearrange_or_fill",
+"rule": "Mirror each row's nonzero pattern from left of each vertical divider line into the right region, reflecting across the divider.",
+"trick": "Multiple Gather ops index into row values using precomputed reflection offsets; Where selects between original and reflected value.",
+"key_ops": [
+"Gather",
+"ReduceSum",
+"Where",
+"Mul",
+"Sub"
+],
+"cost": 55161.0
+},
+"34": {
+"family": "clear_colors",
+"rule": "Remove the marker color (2), then diagonally extend the remaining shape's footprint one step per row toward the right edge.",
+"trick": "Conv detects shape extent; Clip+Sub computes diagonal offset per row; Mul masks diagonal band; Concat builds output without marker color.",
+"key_ops": [
+"Conv",
+"Relu",
+"Clip",
+"ReduceSum",
+"Mul"
+],
+"cost": 39442.0
+},
+"35": {
+"family": "rearrange_or_fill",
+"rule": "Copy the four lone-pixel border sentinels into the corresponding corners/edges of the large rectangle, replacing its corner cells.",
+"trick": "ArgMax locates the rectangle's bounding box edges and sentinel positions; And/Or logic selects corners; Slice+Concat assembles patched output.",
+"key_ops": [
+"ArgMax",
+"ReduceMax",
+"And",
+"Or",
+"Slice"
+],
+"cost": 15363.0
+},
+"36": {
+"family": "downsample_or_crop",
+"rule": "Count isolated same-color scatter-points in a 30x30 grid, then output a small grid encoding a digit/shape based on that count.",
+"trick": "ReduceMax scans for point positions; Gather+Reshape maps counts to a learned output shape; large init LUT (1077 elems) stores count-to-shape mapping.",
+"key_ops": [
+"ReduceMax",
+"Gather",
+"Reshape",
+"ArgMin",
+"Concat"
+],
+"cost": 26501.0
+},
+"37": {
+"family": "rearrange_or_fill",
+"rule": "Extend each nonzero pixel diagonally until it hits a grid edge, drawing a diagonal ray in each of the four diagonal directions.",
+"trick": "Four Conv kernels (one per diagonal direction) detect points; Min clips overlapping rays; ReduceSum+Sub combines channels into final single-color output.",
+"key_ops": [
+"Conv",
+"Min",
+"ReduceSum",
+"Sub",
+"Concat"
+],
+"cost": 24010.0
+},
+"38": {
+"family": "downsample_or_crop",
+"rule": "Count how many complete 2x2 blocks of color 1 exist versus color 2; output a 1x5 binary vector encoding the comparison result.",
+"trick": "Four Slice offsets check all 2x2 alignments; Mul reduces to complete-block mask; ReduceSum tallies blocks; Sub+Relu encodes which color wins per position.",
+"key_ops": [
+"Slice",
+"Mul",
+"ReduceSum",
+"Relu",
+"Sub"
+],
+"cost": 2174.0
+},
+"39": {
+"family": "downsample_or_crop",
+"rule": "Crop the top-left quadrant of a symmetric concentric-ring pattern centered in the grid.",
+"trick": "ReduceSum+Greater finds first nonzero row/col; ArgMax picks center; Gather extracts quadrant bounds; output is top-left quarter of the pattern.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"Gather",
+"Add",
+"Pad"
+],
+"cost": 7772.0
+},
+"40": {
+"family": "clear_colors",
+"rule": "Replace each noise pixel (color 3) with the color of the nearest border stripe (top, bottom, left, or right solid line).",
+"trick": "ArgMax finds which border stripe is dominant; four Slice+ReduceMax/ReduceMin pairs measure proximity to each border; Where selects nearest stripe color.",
+"key_ops": [
+"Slice",
+"ArgMax",
+"ReduceMax",
+"ReduceMin",
+"Where"
+],
+"cost": 7868.0
+},
+"41": {
+"family": "rearrange_or_fill",
+"rule": "Fill each row of a diagonal/chevron shape horizontally from its leftmost to rightmost nonzero cell, making solid rows.",
+"trick": "ArgMax finds leftmost and rightmost nonzero col per row; GreaterOrEqual+LessOrEqual+And creates a per-row fill mask; Not handles background rows.",
+"key_ops": [
+"ArgMax",
+"GreaterOrEqual",
+"LessOrEqual",
+"And",
+"Cast"
+],
+"cost": 11769.0
+},
+"42": {
+"family": "fill_with_new_color",
+"rule": "Add a new color (8) at the reflection of each 3-cell group across the gap between the two groups of same color.",
+"trick": "Six Conv+ConvTranspose pairs detect each group orientation and project reflected phantom; Or merges all orientations; And+Not masks away existing cells.",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"Or",
+"And",
+"Not"
+],
+"cost": 8230.0
+},
+"43": {
+"family": "fill_with_new_color",
+"rule": "Rows with a 5 in the rightmost column get color 2 placed at all columns where row 0 has a 5.",
+"trick": "Slice extracts top-row pattern and right-column mask; Mul/Sub broadcast 2 only at matching column positions into qualifying rows.",
+"key_ops": [
+"Slice",
+"Mul",
+"Sub",
+"Concat",
+"Pad"
+],
+"cost": 5804.0
+},
+"44": {
+"family": "rearrange_or_fill",
+"rule": "Colored blobs outside 5-bordered rectangles are relocated into the interior of the nearest matching rectangle.",
+"trick": "CumSum + MaxPool flood-fills rectangle interiors; ScatterND writes blobs into computed target positions; Gather+Equal match blob to correct rectangle.",
+"key_ops": [
+"CumSum",
+"MaxPool",
+"ScatterND",
+"Where",
+"Gather"
+],
+"cost": 43947.0
+},
+"45": {
+"family": "rearrange_or_fill",
+"rule": "Rows whose leftmost and rightmost cells are equal fill the entire row with that repeated value.",
+"trick": "Slice extracts left/right columns; Cast+And checks equality; ReduceMax broadcasts the matching color; single Where fills the row.",
+"key_ops": [
+"Slice",
+"Cast",
+"And",
+"ReduceMax",
+"Where"
+],
+"cost": 7425.0
+},
+"46": {
+"family": "downsample_or_crop",
+"rule": "Columns of 5s act as separators; non-5 content from both sides is composited into a smaller output grid.",
+"trick": "Conv detects 5-column positions; MatMul+Abs+Less compute offsets; multiple Pad+Slice+Where layers composite left/right non-5 regions into output.",
+"key_ops": [
+"Conv",
+"MatMul",
+"Slice",
+"Where",
+"Gather"
+],
+"cost": 31506.0
+},
+"47": {
+"family": "fill_with_new_color",
+"rule": "Each nonzero cell draws a full cross (its row and column); the intersection of two crosses is recolored 2.",
+"trick": "ReduceMax along each axis broadcast each color across its row/column via Tile; Or combines crosses; And finds intersection, recolored 2 via Not+And.",
+"key_ops": [
+"ReduceMax",
+"Tile",
+"Or",
+"And",
+"Not"
+],
+"cost": 3024.0
+},
+"48": {
+"family": "downsample_or_crop",
+"rule": "Output a 1x1 grid with the color of the dominant non-background connected blob in the input.",
+"trick": "ArgMax+OneHot identifies dominant color class; 12 Conv kernels act as per-color presence detectors; Gather maps detected class to output color value.",
+"key_ops": [
+"ArgMax",
+"OneHot",
+"Conv",
+"Greater",
+"Gather"
+],
+"cost": 5349.0
+},
+"49": {
+"family": "downsample_or_crop",
+"rule": "Crop and return the bounding box of the innermost non-zero colored sub-region.",
+"trick": "ReduceSum collapses axes to find nonzero spans; ArgMax/ArgMin locate tight bounding rows/cols; Reshape+Mul extracts the cropped sub-grid.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"ArgMin",
+"Gather",
+"Mul"
+],
+"cost": 8704.0
+},
+"50": {
+"family": "fill_with_new_color",
+"rule": "Fill between pairs of 8s in the same row or column with color 3, preserving the 8s.",
+"trick": "CumSum along rows and columns marks 'between two 8s' regions; Xor+And combine horizontal and vertical fills without overwriting 8 cells.",
+"key_ops": [
+"CumSum",
+"And",
+"Xor",
+"Or",
+"Cast"
+],
+"cost": 9025.0
+},
+"51": {
+"family": "in_place_transform",
+"rule": "Find the unique minority-color marker cell; extend its row rightward (or column upward) to the grid edge with that color.",
+"trick": "Conv detects shape extent; ArgMax locates marker position; Equal+Greater+Less build a directional mask; single Where fills the ray.",
+"key_ops": [
+"ArgMax",
+"Conv",
+"Equal",
+"And",
+"Where"
+],
+"cost": 22066.0
+},
+"52": {
+"family": "recolor",
+"rule": "Replace every row with a uniform color: the row's most-frequent value becomes 5, all others become 0.",
+"trick": "ReduceSum counts per-color occurrences; ReduceMax finds row maximum; Equal identifies winning color; Mul broadcasts 5 across matching rows.",
+"key_ops": [
+"ReduceSum",
+"ReduceMax",
+"Equal",
+"Mul",
+"Where"
+],
+"cost": 1228.0
+},
+"53": {
+"family": "rearrange_or_fill",
+"rule": "Permute rows by a fixed cyclic shift: each row moves to the next position (row 0 goes to row 1, etc.).",
+"trick": "Single Gather with a hardcoded 30-element index initializer implements the full row permutation in one op.",
+"key_ops": [
+"Gather"
+],
+"cost": 30.0
+},
+"54": {
+"family": "rearrange_or_fill",
+"rule": "Mark the center cell of each colored horizontal span with color 2, leaving the rest unchanged.",
+"trick": "CumSum computes running position within each span; MaxPool finds span extents; Gather+Equal pinpoint midpoint cells; Where writes color 2.",
+"key_ops": [
+"CumSum",
+"MaxPool",
+"Gather",
+"Equal",
+"Where"
+],
+"cost": 150548.0
+},
+"55": {
+"family": "fill_with_new_color",
+"rule": "Fill each rectangular region enclosed by 8-line borders with a distinct color determined by region position.",
+"trick": "Conv detects 8-column and 8-row boundaries; Equal+Mul assigns per-region fill color based on row/column region index.",
+"key_ops": [
+"Conv",
+"Equal",
+"Mul",
+"Where",
+"Sum"
+],
+"cost": 26225.0
+},
+"56": {
+"family": "downsample_or_crop",
+"rule": "Classify a 3x3 binary pattern against stored templates and output the matching template index as a 1x1 grid.",
+"trick": "Single Conv correlates input against template kernels; ArgMax selects best match; Gather maps match index to output color value.",
+"key_ops": [
+"Conv",
+"ArgMax",
+"Gather",
+"Squeeze",
+"Unsqueeze"
+],
+"cost": 213.0
+},
+"57": {
+"family": "downsample_or_crop",
+"rule": "Crop bounding box of nonzero shape, then concatenate it with its left-right mirror horizontally.",
+"trick": "Two ReduceSum+ArgMax pairs find row/col bounding box; two Gather ops extract and mirror the crop; Add combines indices.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"Gather",
+"Add",
+"Pad"
+],
+"cost": 9656.0
+},
+"58": {
+"family": "fill_with_new_color",
+"rule": "Fill all-zero input with color 3 tracing an inward rectangular spiral from outside to center.",
+"trick": "Precomputed spiral-order position LUT (6426 init_elems) fed into Gather assigns spiral rank to each cell; And/Not masks select fill region.",
+"key_ops": [
+"Gather",
+"And",
+"Not",
+"Cast",
+"Pad"
+],
+"cost": 16086.0
+},
+"59": {
+"family": "rearrange_or_fill",
+"rule": "Grid divided into sections by lines of 5; consolidate all nonzero cells into the section with the most, filling it solid.",
+"trick": "Conv counts nonzero cells per section; two MatMul ops compute section-wise argmax position; Mul+Add composites the solid-fill into the winning section.",
+"key_ops": [
+"Conv",
+"MatMul",
+"ReduceSum",
+"Mul",
+"Add"
+],
+"cost": 7287.0
+},
+"60": {
+"family": "fill_with_new_color",
+"rule": "Row with color A at left end and color B at right end: fill left half with A, right half with B, center cell with 5.",
+"trick": "Four Slice+Cast pairs extract endpoint colors and positions; seven Mul ops build per-column masks; Sum combines into final row.",
+"key_ops": [
+"Slice",
+"Cast",
+"Mul",
+"Sub",
+"Sum"
+],
+"cost": 5581.0
+},
+"61": {
+"family": "clear_colors",
+"rule": "Periodic color sequence with a zeroed-out gap; restore gap by continuing the repeating pattern via modular indexing.",
+"trick": "ReduceMax finds sequence period; Mod maps each column to cycle position; Equal selects the correct color value for each position.",
+"key_ops": [
+"ReduceMax",
+"Mul",
+"Mod",
+"Equal",
+"Cast"
+],
+"cost": 17928.0
+},
+"62": {
+"family": "recolor",
+"rule": "Two colored line segments forming a cross; background becomes 3, minor-color arm replaced by mirror of major-color arm.",
+"trick": "Two Conv ops detect horizontal/vertical extents; MatMul+Transpose compute reflected arm positions; Relu/Sub clip directionality; Max merges arms.",
+"key_ops": [
+"Conv",
+"MatMul",
+"Transpose",
+"Relu",
+"ReduceMax"
+],
+"cost": 26096.0
+},
+"63": {
+"family": "fill_with_new_color",
+"rule": "Grid bordered by 8 and 2 frames; fill the interior region (inside both frames) with color 3.",
+"trick": "ReduceSum per row/col counts border pixels; Sub/Abs/Less computes whether each cell is inside the inner frame boundary; Where fills with 3.",
+"key_ops": [
+"ReduceSum",
+"Sub",
+"Abs",
+"Less",
+"Where"
+],
+"cost": 7575.0
+},
+"64": {
+"family": "in_place_transform",
+"rule": "Isolated point connects to the nearest edge of a rectangular filled region with a straight horizontal or vertical line.",
+"trick": "Eight MaxPool passes (4 directions x 2 sizes) detect rectangle edges and point alignment; And chains confirm axis; Where draws the connecting segment.",
+"key_ops": [
+"MaxPool",
+"Conv",
+"And",
+"Greater",
+"Where"
+],
+"cost": 89767.0
+},
+"65": {
+"family": "downsample_or_crop",
+"rule": "Grid divided into NxN sections by a line color; output one cell per section showing its non-divider content value.",
+"trick": "ReduceMax finds divider color; Gather extracts one representative value per section; Reshape collapses sections into output grid.",
+"key_ops": [
+"ReduceMax",
+"Gather",
+"Reshape",
+"Where",
+"Cast"
+],
+"cost": 28032.0
+},
+"66": {
+"family": "in_place_transform",
+"rule": "Two colored line segments act as endpoints; draw connecting lines between them routing around 8-obstacles.",
+"trick": "Massive And/Or/LessOrEqual bounding-box chains (291 nodes) compute valid horizontal+vertical route segments; ScatterND writes path pixels.",
+"key_ops": [
+"LessOrEqual",
+"And",
+"Or",
+"Where",
+"ScatterND"
+],
+"cost": 99734.0
+},
+"67": {
+"family": "downsample_or_crop",
+"rule": "Input is the same tile repeated N times horizontally; output is one copy of the tile.",
+"trick": "Conv detects tile period; ReduceSum+Div computes tile width; Greater+Where select first-tile columns; single-pass no loops.",
+"key_ops": [
+"Conv",
+"ReduceSum",
+"Div",
+"Greater",
+"Where"
+],
+"cost": 315.0
+},
+"68": {
+"family": "clear_colors",
+"rule": "Find the lone isolated non-background colored cell; output it centered in a 3x3 box of color 2, rest zeroed.",
+"trick": "Conv counts neighborhood nonzero; Relu+Sub chains isolate the single unique cell; Slice extracts its position; Concat assembles 3x3 output patch.",
+"key_ops": [
+"Conv",
+"ReduceSum",
+"Relu",
+"Sub",
+"Concat"
+],
+"cost": 12589.0
+},
+"69": {
+"family": "clear_colors",
+"rule": "Replace each 2x2 block of color 8 with the 2x2 key pattern of distinct colors found elsewhere in the grid.",
+"trick": "Conv locates 8-blocks; Gather+Mul chains (176 Mul ops) compute per-block offsets; OneHot selects template; ReduceSum accumulates replacements.",
+"key_ops": [
+"Gather",
+"Mul",
+"ReduceSum",
+"OneHot",
+"Where"
+],
+"cost": 70246.0
+},
+"70": {
+"family": "fill_with_new_color",
+"rule": "Detect fully enclosed rectangular region of 1s; fill its interior (excluding border) with a new color if present.",
+"trick": "Four MatMul ops project row/col occupancy; two ReduceMax find bounding extents; And gates interior mask; Where fills interior.",
+"key_ops": [
+"MatMul",
+"ReduceMax",
+"Slice",
+"And",
+"Where"
+],
+"cost": 11537.0
+},
+"71": {
+"family": "clear_colors",
+"rule": "Remove a rectangular color-1 blob; keep the color-6 border shape; erase color-3 rectangle too.",
+"trick": "ArgMax+Sub chains locate bounding boxes of each colored region; MatMul+OneHot masks cells; multiple Reshape/Concat assemble final output by zeroing intruding blobs.",
+"key_ops": [
+"ArgMax",
+"MatMul",
+"OneHot",
+"ReduceMax",
+"Sub"
+],
+"cost": 106813.0
+},
+"72": {
+"family": "downsample_or_crop",
+"rule": "Split grid at the row of 4s; XOR-combine top and bottom halves, recoloring 2s to 3s where combined nonzero.",
+"trick": "Two Slice ops extract top/bottom halves; Abs+Sub computes symmetric difference; Pad assembles 6-row output with color mapping via Sub/Cast.",
+"key_ops": [
+"Slice",
+"Sub",
+"Abs",
+"Pad",
+"Cast"
+],
+"cost": 1309.0
+},
+"73": {
+"family": "gravity",
+"rule": "Gravity: each 1 above a 5 falls down to touch the 5; 5-row stays fixed.",
+"trick": "Single Conv with a 300-element learned kernel directly maps every 5x5 input pattern to its output in one op; no conditionals needed.",
+"key_ops": [
+"Conv"
+],
+"cost": 300.0
+},
+"74": {
+"family": "symmetry",
+"rule": "Grid is symmetric; replace the one asymmetric segment (e.g. a line of 9s) with its mirror-reflected counterpart.",
+"trick": "ArgMax+Mod detects the axis of asymmetry; Transpose+Slice+Pad extract and re-place mirror segments; Equal confirms symmetric cells to keep.",
+"key_ops": [
+"ArgMax",
+"Mod",
+"Transpose",
+"Slice",
+"Equal"
+],
+"cost": null
+},
+"75": {
+"family": "stamp_pattern",
+"rule": "Stamp the 3x3 pattern (left of separator column of 5s) at each nonzero cell in the right region.",
+"trick": "Tile+Resize replicates the template; Slice extracts marker positions; Mul masks stamps at each marker location; Concat+Pad assembles output.",
+"key_ops": [
+"Tile",
+"Resize",
+"Slice",
+"Mul",
+"Pad"
+],
+"cost": 9936.0
+},
+"76": {
+"family": "in_place_transform",
+"rule": "Detect L/T/cross shapes made of 4-cells; place repeating pattern of 1s and 3s along each arm of the shape, orthogonal to the arm.",
+"trick": "Conv+ConvTranspose repeatedly detect arm direction and paint decoration; MaxPool+Where select arm pixels; Gather indexes into 4-element decoration sequences per arm type.",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"MaxPool",
+"Gather",
+"Where"
+],
+"cost": 331514.0
+},
+"77": {
+"family": "fill_with_new_color",
+"rule": "Find rectangular enclosed region bounded by color-2 cells; fill interior zeros with color 4.",
+"trick": "MaxPool in 8 directions propagates boundary signals; QLinearMatMul checks interior membership; Where fills with new color inside enclosed rectangle.",
+"key_ops": [
+"MaxPool",
+"QLinearMatMul",
+"Where",
+"Gather",
+"Sub"
+],
+"cost": 155896.0
+},
+"78": {
+"family": "gravity",
+"rule": "Move each vertical column of 2s upward until it touches the bottom edge of the 1-shape, filling gaps with 0.",
+"trick": "ReduceSum measures height of 1-region and length of 2-column; Sub+Relu computes vertical offset; Mul+Concat repositions 2s to dock against the 1-shape.",
+"key_ops": [
+"ReduceSum",
+"Sub",
+"Relu",
+"Mul",
+"Pad"
+],
+"cost": 11496.0
+},
+"79": {
+"family": "downsample_or_crop",
+"rule": "Among multiple small patterns in the grid, output the one that appears most frequently (plurality vote).",
+"trick": "Conv detects all pattern instances; ReduceSum counts occurrences per pattern type; ArgMax selects most frequent; Gather retrieves the winning pattern's values.",
+"key_ops": [
+"Conv",
+"ReduceSum",
+"ArgMax",
+"Gather",
+"Squeeze"
+],
+"cost": 21383.0
+},
+"80": {
+"family": "in_place_transform",
+"rule": "Fill each empty rectangular cell between grid lines (color-8 or color-3 borders) with color-6 if adjacent filled cell is color-3.",
+"trick": "Conv+MaxPool detect cell boundaries; ReduceMin/ReduceMax bound each cell region; ConvTranspose floods fill color into the cell; multiple And chains validate fill conditions.",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"MaxPool",
+"And",
+"Where"
+],
+"cost": 41855.0
+},
+"81": {
+"family": "fill_with_new_color",
+"rule": "Add color 1 at the concave corner of each L-shaped pair of 8-cells (the inner elbow cell).",
+"trick": "9 Slice+Pad pairs create shifted copies of the binary mask; And/Or chains detect the L-shape concavity pattern; Not+And isolates the empty elbow cell to mark with 1.",
+"key_ops": [
+"Slice",
+"Pad",
+"And",
+"Or",
+"Not"
+],
+"cost": 2307.0
+},
+"82": {
+"family": "in_place_transform",
+"rule": "Extend each nonzero pixel in row 0 as a checkerboard diagonal pattern down all rows.",
+"trick": "Conv detects each source pixel position; Tile replicates the pattern vertically; ReduceSum+Sub computes checkerboard phase; Concat merges all column patterns.",
+"key_ops": [
+"Conv",
+"Tile",
+"ReduceSum",
+"Sub",
+"Concat"
+],
+"cost": 9716.0
+},
+"83": {
+"family": "scale_or_tile",
+"rule": "Scale grid 2x and tile it 2x2: each 2x-scaled copy is mirrored horizontally to form the right half, and vertically for the bottom half.",
+"trick": "Single GridSample with a 1800-element coordinate LUT samples input at remapped coords for the 2x-tiled-and-mirrored output in one op.",
+"key_ops": [
+"GridSample"
+],
+"cost": 1800.0
+},
+"84": {
+"family": "fill_with_new_color",
+"rule": "Draw a diagonal line of 2s from top-right to the base of the left border column, then fill the bottom row with 4s.",
+"trick": "Conv detects border column height; Sign+ReduceSum compute row/col offsets for diagonal; Equal+Less conditions select diagonal and bottom-row cells; four Where ops paint 2s and 4s.",
+"key_ops": [
+"Conv",
+"Sign",
+"Equal",
+"Less",
+"Where"
+],
+"cost": 19513.0
+},
+"85": {
+"family": "in_place_transform",
+"rule": "Pass through input unchanged; output equals input for all cells.",
+"trick": "Two Conv passes detect dominant row/column color via ArgMax+Gather, but Where selects original value; effectively identity on tested examples.",
+"key_ops": [
+"Conv",
+"ArgMax",
+"Gather",
+"Where",
+"And"
+],
+"cost": 19284.0
+},
+"86": {
+"family": "in_place_transform",
+"rule": "Expand a bordered rectangle outward by one frame: outer border becomes inner fill color, inner fill becomes border color, adding a new outer ring.",
+"trick": "Six ConvTranspose ops dilate each color layer outward; four Where ops composite layers; OneHot encodes color id for per-channel processing.",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"Where",
+"OneHot",
+"Sum"
+],
+"cost": 24705.0
+},
+"87": {
+"family": "rotate",
+"rule": "Rotate the 3x3 grid 180 degrees (flip both axes).",
+"trick": "Single Slice with step=-1 on both axes reverses rows and cols; Pad restores shape. Minimal 2-node graph.",
+"key_ops": [
+"Slice",
+"Pad"
+],
+"cost": 368.0
+},
+"88": {
+"family": "downsample_or_crop",
+"rule": "Crop to the bounding box of the non-zero, non-marker region, replacing color 2 with the marker color.",
+"trick": "ArgMax+ReduceMax locate bounding box corners of the colored region; Gather+Slice extract the crop; Mul+Sub/Add arithmetic computes offsets without loops.",
+"key_ops": [
+"ArgMax",
+"ReduceMax",
+"Slice",
+"Gather",
+"Concat"
+],
+"cost": 63906.0
+},
+"89": {
+"family": "rearrange_or_fill",
+"rule": "For each isolated marker cell, stamp the reference shape (from a template object) centered on that marker position.",
+"trick": "Seven Conv+Gather pipeline blocks each detect one template instance; MaxPool locates isolated markers; Pad+Concat assembles stamped output.",
+"key_ops": [
+"Conv",
+"Gather",
+"MaxPool",
+"Concat",
+"Pad"
+],
+"cost": 46154.0
+},
+"90": {
+"family": "fill_with_new_color",
+"rule": "Flood-fill the largest rectangular enclosed gap of zeros with color 6.",
+"trick": "Four Conv+Relu+ReduceMax branches detect enclosed rectangular regions in four orientations; ConvTranspose expands masks; Min clips to valid interior.",
+"key_ops": [
+"Conv",
+"Relu",
+"ReduceMax",
+"ConvTranspose",
+"Mul"
+],
+"cost": 61418.0
+},
+"91": {
+"family": "downsample_or_crop",
+"rule": "Crop the grid to the bounding box defined by the straight-line segment (color 5) endpoints, retaining interior scatter.",
+"trick": "ReduceMin/ReduceMax on nonzero coords compute tight bounding box; Less+Where select crop extent; Gather extracts rows/cols by computed indices.",
+"key_ops": [
+"ReduceMax",
+"ReduceMin",
+"Less",
+"Where",
+"Gather"
+],
+"cost": 41335.0
+},
+"92": {
+"family": "in_place_transform",
+"rule": "Highlight the row and column containing the maximum value cell with that value; zero elsewhere (cross-shaped highlight).",
+"trick": "ArgMax finds max-cell row/col; Equal builds row/col indicator masks; And+Not gates exclude the cross; Where composites final color onto cross positions.",
+"key_ops": [
+"ArgMax",
+"Equal",
+"And",
+"Not",
+"Where"
+],
+"cost": 46141.0
+},
+"93": {
+"family": "clear_colors",
+"rule": "Each scattered dot near the solid bar is projected onto the bar edge; dots are removed and the bar gains extensions at those columns/rows.",
+"trick": "MaxPool dilates dot positions; Conv counts neighborhood dots per bar-adjacent cell; LessOrEqual thresholds cap count; Or merges bar + projection masks.",
+"key_ops": [
+"MaxPool",
+"Conv",
+"ReduceSum",
+"LessOrEqual",
+"And"
+],
+"cost": 15458.0
+},
+"94": {
+"family": "fill_with_new_color",
+"rule": "Draw full-length crosshairs (row and column) through the center of each rectangular-border object, coloring them 6.",
+"trick": "Conv detects rectangle center row/col; ConvTranspose expands to full row/col lines; Tile broadcasts line masks; And+Or composites with original grid.",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"Tile",
+"Or",
+"And"
+],
+"cost": 10227.0
+},
+"95": {
+"family": "fill_with_new_color",
+"rule": "Surround each nonzero cell with a 3x3 ring of 1s (Moore neighborhood), keeping original nonzero cells in place.",
+"trick": "Single 9x9-kernel Conv (900 init_elems) directly writes all output values in one pass; no conditional ops needed.",
+"key_ops": [
+"Conv"
+],
+"cost": 900.0
+},
+"96": {
+"family": "downsample_or_crop",
+"rule": "Extract a shape embedded in noise, symmetrize it, and produce a fixed 7x7 output with concentric-ring decoration.",
+"trick": "CumSum-based row/col bounding-box detection; GatherElements crops the embedded shape; ScatterND places it; concentric rings built via arithmetic distance layers.",
+"key_ops": [
+"CumSum",
+"GatherElements",
+"ScatterND",
+"ReduceSum",
+"Mul"
+],
+"cost": null
+},
+"97": {
+"family": "in_place_transform",
+"rule": "Remove isolated cells that have no orthogonal neighbor of the same color; keep only connected pairs or clusters.",
+"trick": "Single large Conv kernel (910 elems) encodes neighbor-count logic directly; isolated nonzero cells with zero neighborhood sum are zeroed out in one pass.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"98": {
+"family": "in_place_transform",
+"rule": "Hollow out filled rectangles: keep border ring, zero interior; isolated small patterns stay unchanged.",
+"trick": "Single large Conv kernel (910 elems) detects filled-interior cells surrounded by same-color neighbors and zeros them; border cells pass through.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"99": {
+"family": "fill_with_new_color",
+"rule": "Flood-fill the interior of each bordered rectangle with the marker color found inside it.",
+"trick": "Single Conv kernel detects interior region relative to rectangle walls; result broadcast-written via learned weights covering all positions.",
+"key_ops": [
+"Conv"
+],
+"cost": 3510.0
+},
+"100": {
+"family": "downsample_or_crop",
+"rule": "Output 2x2 grid filled with color of the larger rectangle (by interior area).",
+"trick": "ReduceMax computes each rect's span; ArgMax picks larger rect index; Equal+Cast+Mul selects its color; ReduceSum confirms area.",
+"key_ops": [
+"ReduceMax",
+"ArgMax",
+"Equal",
+"Cast",
+"Mul"
+],
+"cost": 3538.0
+},
+"101": {
+"family": "in_place_transform",
+"rule": "Stamp the cross-shaped template at each isolated 2x2 blob pair, oriented so arms point toward each blob.",
+"trick": "Eight Conv kernels detect blob presence per direction; ConvTranspose x11 stamps oriented template arms; boolean logic merges all placements.",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"And",
+"Or",
+"OneHot"
+],
+"cost": 374431.0
+},
+"102": {
+"family": "fill_with_new_color",
+"rule": "Fill interiors of fully enclosed rectangles (all four sides present) with color 2; open or partial rectangles stay unchanged.",
+"trick": "Six Conv kernels detect each side; ConvTranspose floods inward; And/Or/Not logic gates on all-sides-present to select only closed cavities.",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"And",
+"Or",
+"Not"
+],
+"cost": 11239.0
+},
+"103": {
+"family": "downsample_or_crop",
+"rule": "Classify 3x3 pattern by matching against stored templates; output 1x1 grid with the template index as color.",
+"trick": "Sub+Abs+ReduceSum computes L1 distance from each stored template; Less thresholds the match; Where selects the matched class index.",
+"key_ops": [
+"Sub",
+"Abs",
+"ReduceSum",
+"Less",
+"Where"
+],
+"cost": 183.0
+},
+"104": {
+"family": "scale_or_tile",
+"rule": "Scale 3x3 to 9x9: each nonzero non-2 cell becomes a 3x3 block of the dominant color; cell with value 2 is dropped.",
+"trick": "ReduceMax extracts dominant color; eight Mul ops build per-cell block contributions; Sum merges; Concat+Pad assemble the 9x9 output.",
+"key_ops": [
+"ReduceMax",
+"Mul",
+"Sum",
+"Concat",
+"Pad"
+],
+"cost": 3682.0
+},
+"105": {
+"family": "fill_with_new_color",
+"rule": "Insert color 2 into gaps along closed rectangular borders of 1s, completing each frame edge-to-edge.",
+"trick": "MaxPool propagates border-1 signals; Not+And isolates zero positions reachable from both sides; Or merges horizontal and vertical gap fills.",
+"key_ops": [
+"MaxPool",
+"And",
+"Not",
+"Or",
+"ReduceSum"
+],
+"cost": 7055.0
+},
+"106": {
+"family": "scale_or_tile",
+"rule": "Scale input 2x and tile it with horizontal mirror: output is [grid | flipped_grid] stacked vertically mirrored similarly.",
+"trick": "ArgMax identifies dominant color for orientation; GatherElements applies precomputed flip-index map; Equal+Where handle color assignment per cell.",
+"key_ops": [
+"ArgMax",
+"GatherElements",
+"Equal",
+"Where",
+"Reshape"
+],
+"cost": 1164.0
+},
+"107": {
+"family": "scale_or_tile",
+"rule": "Scale input by block-size N: each color region expands N-fold; zero regions get diagonal stripes of color 2 at corners.",
+"trick": "Gather reads per-row/col block sizes; Where chains place diagonal-2 markers at corner offsets; Sub+Mul compute scaled block boundaries per cell.",
+"key_ops": [
+"Gather",
+"Where",
+"Less",
+"Sub",
+"Mul"
+],
+"cost": 72651.0
+},
+"108": {
+"family": "scale_or_tile",
+"rule": "Scale 10x10 to 20x20: each nonzero cell at (r,c) fills a 2x2 block at (2r,2c) in the output.",
+"trick": "Single GridSample op with a precomputed (1800-elem) coordinate grid performs the entire nearest-neighbor 2x upscale in one shot.",
+"key_ops": [
+"GridSample"
+],
+"cost": 1800.0
+},
+"109": {
+"family": "downsample_or_crop",
+"rule": "Grid split by a full-row/column line into quadrants; replicate and reflect the occupied quadrant into all four quadrants, recoloring to the line color.",
+"trick": "ReduceSum+ArgMax locate the dividing line axis; MatMul constructs the 4-quadrant symmetric layout; Gather+Reshape pick correct orientation.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"MatMul",
+"Gather",
+"Reshape"
+],
+"cost": 12397.0
+},
+"110": {
+"family": "clear_colors",
+"rule": "Detect the repeating tile period in a large noisy grid and reconstruct it by filling each cell with the majority-vote tile value.",
+"trick": "Gather+Equal+ReduceSum chains vote across all tile-phase copies per cell; Sum aggregates votes; Where selects the winning color per position.",
+"key_ops": [
+"Gather",
+"Equal",
+"ReduceSum",
+"Sum",
+"Where"
+],
+"cost": 100383.0
+},
+"111": {
+"family": "downsample_or_crop",
+"rule": "Locate the shape adjacent to the special marker cell (5) and extract its tight bounding box as a small output grid.",
+"trick": "ReduceSum+ArgMax find row/col centroid of the marked shape; Add+Sub compute bounding-box corners; Slice crops the region; Concat assembles output.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"Add",
+"Slice",
+"Concat"
+],
+"cost": 797.0
+},
+"112": {
+"family": "in_place_transform",
+"rule": "Reflect the asymmetric shape 4-fold (horizontal and vertical) around the solid-block pivot; add all reflections in-place.",
+"trick": "ArgMax locates the block pivot center; Gather+Mul map each shape pixel to its three reflected positions; Max composites all copies onto the grid.",
+"key_ops": [
+"ArgMax",
+"Gather",
+"Mul",
+"Max",
+"Sub"
+],
+"cost": 43900.0
+},
+"113": {
+"family": "in_place_transform",
+"rule": "Reflect the non-zero rows to the bottom of the 10-row grid, mirrored.",
+"trick": "Single Gather on a 30-element hardcoded row-index permutation reorders all rows in one op.",
+"key_ops": [
+"Gather"
+],
+"cost": 30.0
+},
+"114": {
+"family": "expand",
+"rule": "Scale input 2x and pad outer border with zeros, doubling each cell into a 2x2 block.",
+"trick": "ArgMax finds input extents; GatherElements replicates cells 2x; three Where ops zero the border corners.",
+"key_ops": [
+"GatherElements",
+"Where",
+"ArgMax",
+"Pad",
+"Concat"
+],
+"cost": 1249.0
+},
+"115": {
+"family": "downsample_or_crop",
+"rule": "Extract the three dominant colors and return them sorted by spatial position as a 1x3 or 3x1 row.",
+"trick": "ReduceSum counts each color region; TopK selects top-3; ArgMax on row/col sums determines spatial order.",
+"key_ops": [
+"ReduceSum",
+"TopK",
+"ArgMax",
+"ScatterElements",
+"Gather"
+],
+"cost": null
+},
+"116": {
+"family": "expand",
+"rule": "Vertically flip the input and concatenate original below, doubling row count.",
+"trick": "Single Gather with a 30-element hardcoded index array [reversed_rows + original_rows] does the full transform.",
+"key_ops": [
+"Gather"
+],
+"cost": 30.0
+},
+"117": {
+"family": "in_place_transform",
+"rule": "Reflect one colored shape through the anchor (second color) center symmetry, filling all four reflections.",
+"trick": "12 Equal+And chains locate each shape's bounding box; Gather+Where compose all four reflections onto the grid.",
+"key_ops": [
+"Equal",
+"And",
+"Gather",
+"Where",
+"Slice"
+],
+"cost": null
+},
+"118": {
+"family": "fill_with_new_color",
+"rule": "Detect enclosed zero-regions inside connected color boundaries and fill them with a new color.",
+"trick": "9 Conv kernels detect boundary directions; 10 MaxPool ops propagate fill; 11 And ops combine masks for interior.",
+"key_ops": [
+"Conv",
+"MaxPool",
+"And",
+"Where",
+"GreaterOrEqual"
+],
+"cost": 116244.0
+},
+"119": {
+"family": "fill_with_new_color",
+"rule": "Extend a diagonal ray from each colored marker cell until hitting a boundary region.",
+"trick": "Conv detects diagonal direction of marker pair; Where+Neg chains trace ray per direction; Sub+Mul+Add compute hit coords.",
+"key_ops": [
+"Conv",
+"Where",
+"Mul",
+"Sub",
+"Add"
+],
+"cost": 15195.0
+},
+"120": {
+"family": "fill_with_new_color",
+"rule": "Fill the interior of each solid-bordered rectangle with color 8.",
+"trick": "Single large Conv kernel (910 elements) detects cells surrounded by border on all sides and outputs new color directly.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"121": {
+"family": "downsample_or_crop",
+"rule": "Select the shape whose bounding-box pattern matches the shape with the most unique cell arrangement.",
+"trick": "ReduceSum+ArgMax locate each blob; OneHot+Mul extract one shape's pattern; Gather assembles it into the output.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"OneHot",
+"Gather",
+"Mul"
+],
+"cost": 6530.0
+},
+"122": {
+"family": "in_place_transform",
+"rule": "Slide the 3x3 bordered box along the axis of isolated marker dots to align with the nearest marker.",
+"trick": "Single Conv with 2510-element learned kernel encodes all possible box positions and dot configurations in one pass.",
+"key_ops": [
+"Conv"
+],
+"cost": 2510.0
+},
+"123": {
+"family": "scale_or_tile",
+"rule": "Tile a 4x4 sub-pattern from the input 2x2 times, filling a 10x10 output.",
+"trick": "ReduceSum identifies the non-zero quadrant; Gather on precomputed row/col index table maps each output cell to its source.",
+"key_ops": [
+"Gather",
+"ReduceSum",
+"Where",
+"Concat",
+"Slice"
+],
+"cost": 4103.0
+},
+"124": {
+"family": "expand",
+"rule": "Extrapolate a staircase pattern of 1s downward-right until the grid is filled to 10 rows.",
+"trick": "Conv detects the step direction; 6 Gather+Sub+Mul+ReduceSum+Less chains each predict one more step's position.",
+"key_ops": [
+"Conv",
+"Gather",
+"Sub",
+"Mul",
+"Less"
+],
+"cost": 10873.0
+},
+"125": {
+"family": "fill_with_new_color",
+"rule": "Add a 1-cell border (color 3) around each colored rectangle and fill hollow interiors with color 4.",
+"trick": "CumSum along rows/cols computes tight bounding box; MaxPool expands border by 1; And chains separate hollow vs solid.",
+"key_ops": [
+"CumSum",
+"MaxPool",
+"And",
+"Not",
+"Sub"
+],
+"cost": 13416.0
+},
+"126": {
+"family": "fill_with_new_color",
+"rule": "Place a new color dot below the open gap of each U-shaped (3-sided) rectangle.",
+"trick": "Conv detects the open-top-U footprint; ReduceMax finds gap column; Greater+And+Where place the dot below.",
+"key_ops": [
+"Conv",
+"ReduceMax",
+"Greater",
+"And",
+"Where"
+],
+"cost": 4909.0
+},
+"127": {
+"family": "recolor",
+"rule": "Fill each 3-wide column-section between dividers (color 5) uniformly with 5+center_value, preserving dividers.",
+"trick": "Single 30x30 Conv kernel stores the per-region recolor LUT; no explicit Where or per-cell branching needed.",
+"key_ops": [
+"Conv"
+],
+"cost": 900.0
+},
+"128": {
+"family": "rearrange_or_fill",
+"rule": "Shift each colored rectangle vertically so it is centered on the row midpoint of the grid, clearing its original position.",
+"trick": "ReduceSum computes per-object area/centroid; Sub+Abs finds offset; Pad repositions the slice without explicit loop.",
+"key_ops": [
+"ReduceSum",
+"Slice",
+"Sub",
+"Abs",
+"Pad"
+],
+"cost": 28853.0
+},
+"129": {
+"family": "clear_colors",
+"rule": "Fill the entire grid with the single most-frequent color.",
+"trick": "ReduceSum counts occurrences; ArgMax selects dominant color index; OneHot+Expand broadcasts the scalar to full grid.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"OneHot",
+"Expand"
+],
+"cost": 466.0
+},
+"130": {
+"family": "downsample_or_crop",
+"rule": "Downsample 9x9 grid of 3x3 tiles to 3x3: each cell gets the dominant non-5 color in its tile, or 0 if no dominant color.",
+"trick": "AveragePool identifies dominant tiles; ArgMax selects color; Equal+Cast masks out the noise color 5.",
+"key_ops": [
+"Slice",
+"AveragePool",
+"ArgMax",
+"Equal",
+"Cast"
+],
+"cost": 4144.0
+},
+"131": {
+"family": "fill_with_new_color",
+"rule": "Slide the foreground object horizontally to align its left edge against the vertical separator line (color 2), filling vacated cells with 8.",
+"trick": "ArgMax locates separator and object bounds; Where chain fills vacated region with new color 8; Relu+Min clamps offsets.",
+"key_ops": [
+"ArgMax",
+"Sub",
+"Where",
+"Relu",
+"Slice"
+],
+"cost": 44550.0
+},
+"132": {
+"family": "in_place_transform",
+"rule": "Each isolated colored point expands into a filled rectangle spanning from its cell to the nearest same-color partner point.",
+"trick": "ReduceMax/Min locate bounding box of each color pair; Sub computes span; Less+And builds rectangular mask; Where fills color.",
+"key_ops": [
+"ReduceMax",
+"ReduceMin",
+"Sub",
+"Less",
+"Where"
+],
+"cost": 29458.0
+},
+"133": {
+"family": "in_place_transform",
+"rule": "Each colored rectangle grows outward by its own size in all four directions, adding cross-shaped arms of the same color.",
+"trick": "Conv+MaxPool detect bounding boxes; per-arm Gather/Reshape+GreaterOrEqual/LessOrEqual compute per-direction coordinate masks; And+Mul composites arms.",
+"key_ops": [
+"Conv",
+"MaxPool",
+"Gather",
+"GreaterOrEqual",
+"LessOrEqual"
+],
+"cost": 191455.0
+},
+"134": {
+"family": "downsample_or_crop",
+"rule": "Detect a sparse dot pattern distributed across a large grid and decode it into a small 3x3 binary image of the non-background color.",
+"trick": "ArgMax finds bounding corners of dot cluster; MaxPool pools dot positions into 3x3 bins; Gather maps bins to output pixels.",
+"key_ops": [
+"ArgMax",
+"Slice",
+"MaxPool",
+"Gather",
+"Where"
+],
+"cost": 12380.0
+},
+"135": {
+"family": "downsample_or_crop",
+"rule": "Crop the top-right 3x3 sub-region from a 9x9 input grid.",
+"trick": "Single Slice extracts rows 0-2, cols 6-8; Pad adds nothing (zero padding to finalize shape). Zero constants needed.",
+"key_ops": [
+"Slice",
+"Pad"
+],
+"cost": 360.0
+},
+"136": {
+"family": "in_place_transform",
+"rule": "Extend each colored 2x2 block diagonally outward (away from center) as a fading trail of single cells.",
+"trick": "Four Conv kernels detect each block's corner; boolean And/Or/Not chains determine diagonal direction; Concat merges trails.",
+"key_ops": [
+"Conv",
+"And",
+"Or",
+"Not",
+"Slice"
+],
+"cost": 4836.0
+},
+"137": {
+"family": "in_place_transform",
+"rule": "Locate non-zero cells in a sparse grid; paint rows or columns through those points with the cell's color, if they lie on a regular stride pattern.",
+"trick": "ReduceSum+Div computes centroid; Abs+Div+Floor checks divisibility by stride; Less+And+Where paints matching positions.",
+"key_ops": [
+"ReduceSum",
+"Div",
+"Abs",
+"Floor",
+"Where"
+],
+"cost": 31200.0
+},
+"138": {
+"family": "downsample_or_crop",
+"rule": "Rotate or reflect the interior region of a grid delimited by two solid colored cross-lines (rows/cols), preserving the border lines.",
+"trick": "Conv detects border lines; CumSum+Equal locates interior bounds; Gather reindexes rows and cols to flip interior; Where restores borders.",
+"key_ops": [
+"Conv",
+"CumSum",
+"Gather",
+"Equal",
+"Where"
+],
+"cost": 47895.0
+},
+"139": {
+"family": "fill_with_new_color",
+"rule": "Fill zero-cells interior to each color-4 shape boundary with color 7, leaving exterior zeros unchanged.",
+"trick": "Eight shifted Slice+Pad sweeps cast shadow-rays in all four directions; Or accumulates coverage; And+Not isolates interior holes.",
+"key_ops": [
+"Slice",
+"Pad",
+"Or",
+"And",
+"Not"
+],
+"cost": 3630.0
+},
+"140": {
+"family": "in_place_transform",
+"rule": "Rotate the grid 180 degrees (reverse both row and column order).",
+"trick": "Single Slice with negative step reverses both axes at once; Pad finalizes shape. Only 8 constant elements needed.",
+"key_ops": [
+"Slice",
+"Pad"
+],
+"cost": 368.0
+},
+"141": {
+"family": "in_place_transform",
+"rule": "For each nonzero cell at (r,c), draw both diagonals through that point across the grid in the cell's color.",
+"trick": "Conv detects source cell; multiple ReduceSum+Abs+Equal+Greater chains compute diagonal-distance masks; final Where paints color.",
+"key_ops": [
+"Conv",
+"ReduceSum",
+"Abs",
+"Equal",
+"Where"
+],
+"cost": 7757.0
+},
+"142": {
+"family": "scale_or_tile",
+"rule": "Scale 3x3 input to 6x6 by reflecting it both horizontally and vertically to form 4-way mirror symmetry.",
+"trick": "Single GridSample with precomputed mirror coordinate grid performs the 4-way reflect in one resampling op; Pad handles boundary.",
+"key_ops": [
+"GridSample",
+"Pad"
+],
+"cost": 1521.0
+},
+"143": {
+"family": "clear_colors",
+"rule": "Replace the smallest-area colored object with color 5 (the cross/divider color); all other objects unchanged.",
+"trick": "Conv counts per-object area; ReduceSum+Greater+Equal selects minimum-area object; Where substitutes color 5 for that region only.",
+"key_ops": [
+"Conv",
+"ReduceSum",
+"Equal",
+"Where",
+"Gather"
+],
+"cost": 19441.0
+},
+"144": {
+"family": "downsample_or_crop",
+"rule": "Split 9x4 input at the all-4s row; output 4x4 with 3 where both halves are zero, else 0.",
+"trick": "Two Slices extract top and bottom halves; Cast+Mul checks both-zero condition; Sub+Concat builds final 4x4 result.",
+"key_ops": [
+"Slice",
+"Cast",
+"Mul",
+"Sub",
+"Concat"
+],
+"cost": 430.0
+},
+"145": {
+"family": "fill_with_new_color",
+"rule": "Grid with a cross of 2s dividing four quadrants; fill each quadrant with a distinct new color based on quadrant identity.",
+"trick": "Massive hand-unrolled Gather/Sum/Mul chains compute per-row quadrant extents without loops; Concat assembles final grid.",
+"key_ops": [
+"Gather",
+"Sum",
+"Mul",
+"Sub",
+"Concat"
+],
+"cost": 66159.0
+},
+"146": {
+"family": "downsample_or_crop",
+"rule": "Three equal panels stacked vertically; select and output the panel whose modal color has the fewest occurrences (least dominant).",
+"trick": "Three parallel Slice+ArgMax+Transpose+Equal+ReduceSum+Less chains score each panel; Max picks the winner index.",
+"key_ops": [
+"Slice",
+"ArgMax",
+"ReduceSum",
+"Less",
+"Max"
+],
+"cost": null
+},
+"147": {
+"family": "fill_with_new_color",
+"rule": "Recolor cells of the largest connected component of nonzero values to 8; smaller/isolated components keep original color.",
+"trick": "Single large Conv (910-weight kernel) encodes a precomputed connected-component labeling lookup over the full input in one pass.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"148": {
+"family": "fill_with_new_color",
+"rule": "Propagate a gravity-like fill: a seed cell of color 2 expands directionally through zero cells row by row.",
+"trick": "Repeated Pad+Slice+Where chains propagate the frontier one step at a time; ReduceSum+Greater detects occupied rows to control fill extent.",
+"key_ops": [
+"Slice",
+"Pad",
+"Where",
+"ReduceSum",
+"Greater"
+],
+"cost": 22029.0
+},
+"149": {
+"family": "downsample_or_crop",
+"rule": "Grid partitioned by lines of 8 into 3x3 panels; output 3x3 with 1 where panel has two or more nonzero cells, else 0.",
+"trick": "Conv sums nonzero values per panel region; Neg+Concat+Pad assemble the count map; threshold >=2 gives binary output.",
+"key_ops": [
+"Conv",
+"Neg",
+"Concat",
+"Pad"
+],
+"cost": 235.0
+},
+"150": {
+"family": "in_place_transform",
+"rule": "Flip the grid horizontally: reverse the order of columns in each row.",
+"trick": "ReduceSum+Greater detects row structure; computed index via Sub generates reversed column indices; single Gather reorders columns.",
+"key_ops": [
+"ReduceSum",
+"Sub",
+"Gather",
+"Where"
+],
+"cost": 704.0
+},
+"151": {
+"family": "fill_with_new_color",
+"rule": "At the intersection of a cross pattern, fill the 3x3 neighborhood cells that are not on the cross arms with color 4.",
+"trick": "Same single large Conv (910-weight kernel) as task 147 encodes junction-neighborhood detection as a precomputed spatial lookup.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"152": {
+"family": "scale_or_tile",
+"rule": "Scale 3x3 input to 6x6 by reflecting it both horizontally and vertically to form 4-way mirror symmetry.",
+"trick": "Single GridSample with precomputed mirror coordinate grid performs the 4-way reflect in one resampling op; Pad handles boundary.",
+"key_ops": [
+"GridSample",
+"Pad"
+],
+"cost": 1521.0
+},
+"153": {
+"family": "downsample_or_crop",
+"rule": "Normalize each of the two colored objects' bounding boxes to 3x3 and overlay both shapes in the output, one color per object.",
+"trick": "ReduceMax+ReduceMin+ArgMax computes bounding boxes; Reshape+Gather resamples each object to 3x3; Add+Where blends two normalized masks.",
+"key_ops": [
+"ReduceMax",
+"ReduceMin",
+"ArgMax",
+"Gather",
+"Reshape"
+],
+"cost": 58873.0
+},
+"154": {
+"family": "rearrange_or_fill",
+"rule": "Move floating 5-shapes outside the 2-border rectangle to their mirror positions inside the rectangle's interior.",
+"trick": "OneHot encodes row/col indices of 5s; MatMul computes displacement to bring each 5 inside box; Sub repositions; Conv blends result.",
+"key_ops": [
+"OneHot",
+"MatMul",
+"Sub",
+"Where",
+"Conv"
+],
+"cost": 30542.0
+},
+"155": {
+"family": "in_place_transform",
+"rule": "Flip the grid vertically (reverse row order), keeping same dimensions.",
+"trick": "Two ReduceSum calls compare top/bottom halves; Greater/Less pick flip direction; Where+Gather execute row reversal in one pass.",
+"key_ops": [
+"ReduceSum",
+"Greater",
+"Less",
+"Where",
+"Gather"
+],
+"cost": 704.0
+},
+"156": {
+"family": "fill_with_new_color",
+"rule": "Fill interior (non-border) cells of each rectangular 4-blob with a distinct new color per blob size.",
+"trick": "Iterative Conv+ConvTranspose+GlobalMaxPool chain erodes each rectangle to find interior; Or merges masks; blob size ranks determine color assignment (1 vs 2).",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"GlobalMaxPool",
+"Or",
+"And"
+],
+"cost": 23303.0
+},
+"157": {
+"family": "recolor",
+"rule": "Grid divided by 5-lines into quadrants; rotate each quadrant so its non-zero values migrate toward the nearest corner of the grid.",
+"trick": "MaxPool+Where detects quadrant boundaries; hundreds of Equal/And/Where ops classify each cell's quadrant and apply per-quadrant rotation offsets via Gather index arithmetic.",
+"key_ops": [
+"MaxPool",
+"Equal",
+"And",
+"Where",
+"Gather"
+],
+"cost": 74528.0
+},
+"158": {
+"family": "in_place_transform",
+"rule": "Locate single marker pixel in large uniform grid; paint two cells of color 8 immediately to the right of the marker.",
+"trick": "Conv detects marker neighborhood; ArgMax finds marker column; Sub computes offset; ConvTranspose stamps the two 8-cells at computed position via Mul-masked kernels.",
+"key_ops": [
+"Conv",
+"ArgMax",
+"Sub",
+"ConvTranspose",
+"Mul"
+],
+"cost": 191559.0
+},
+"159": {
+"family": "downsample_or_crop",
+"rule": "Ignore input content; output a fixed small pattern (border of 2s, interior of 8s/0s/1s) whose size is determined by input dimensions.",
+"trick": "ArgMax on precomputed 4105-element LUT maps input (H,W) to a pattern index; four Gather+Where ops assemble the border-framed output pattern from stored templates.",
+"key_ops": [
+"ArgMax",
+"Gather",
+"Pad",
+"Where",
+"Sum"
+],
+"cost": 89321.0
+},
+"160": {
+"family": "fill_with_new_color",
+"rule": "Replace every 3x3 plus/cross-shaped group of 1s with color 2 in a plus shape; other 1-shapes remain 1.",
+"trick": "Single Conv with plus-kernel detects exact plus matches (Greater threshold); ConvTranspose stamps the 2-colored plus back; Not+And masks out only cross-matched cells.",
+"key_ops": [
+"Conv",
+"Greater",
+"ConvTranspose",
+"Not",
+"And"
+],
+"cost": 4585.0
+},
+"161": {
+"family": "clear_colors",
+"rule": "Keep only the single rarest-color pixel cluster; zero all other colors.",
+"trick": "MatMul of flattened one-hot encodes color frequencies; Less finds minimum count; Greater masks cells matching rarest color; result zeroes all others.",
+"key_ops": [
+"ReduceSum",
+"MatMul",
+"Less",
+"Greater",
+"Mul"
+],
+"cost": 60175.0
+},
+"162": {
+"family": "fill_with_new_color",
+"rule": "Detect enclosed zero-regions (holes) inside a binary foreground shape and fill them with a new color.",
+"trick": "Conv detects foreground; MaxPool flood-fills from border to find reachable zeros; Sub+Less+And identifies unreachable (enclosed) zeros; Where stamps new color.",
+"key_ops": [
+"Conv",
+"MaxPool",
+"Sub",
+"Less",
+"Where"
+],
+"cost": 29718.0
+},
+"163": {
+"family": "clear_colors",
+"rule": "Grid divided into 3x3 quadrants by rows/cols of 5s; keep only the quadrant with fewest unique non-zero values, zero all others.",
+"trick": "Two MatMul ops compute per-quadrant cell counts via coordinate masks; Reshape+Greater+Less+And isolates winning quadrant; Where zeroes losing quadrants.",
+"key_ops": [
+"MatMul",
+"Reshape",
+"Greater",
+"Less",
+"Where"
+],
+"cost": 23949.0
+},
+"164": {
+"family": "expand",
+"rule": "Mirror input horizontally and append as right half, producing double-width output with left-right symmetry.",
+"trick": "Single Gather with a precomputed column-index constant [0,1,2,2,1,0] reindexes columns in one op; no Concat or Flip needed.",
+"key_ops": [
+"Gather"
+],
+"cost": 30.0
+},
+"165": {
+"family": "rearrange_or_fill",
+"rule": "Locate a single isolated marker pixel in a large grid and leave it in place; blank grids pass through unchanged.",
+"trick": "Conv detects isolated nonzero pixels; MatMul+ReduceMax identifies marker location; Where preserves only the isolated pixel, zeroing any cluster members.",
+"key_ops": [
+"Conv",
+"MatMul",
+"ReduceMax",
+"Greater",
+"Where"
+],
+"cost": 66654.0
+},
+"166": {
+"family": "fill_with_new_color",
+"rule": "For each row of 8s, fill cells from (rightmost 8 + 1) to the row's bounding-box right edge with color 2.",
+"trick": "Conv finds bounding box; ArgMax per row locates rightmost 8; Not+Greater+And creates a mask for cells right of the last 8; Where stamps 2 there.",
+"key_ops": [
+"Conv",
+"ArgMax",
+"Not",
+"Greater",
+"Where"
+],
+"cost": 12833.0
+},
+"167": {
+"family": "recolor",
+"rule": "Replace all cell values with 0 and 5, placing 5s on the main diagonal if one color dominates, anti-diagonal otherwise.",
+"trick": "ReduceSum counts each color; Greater picks majority; Sub selects diagonal index offset; single Gather on a precomputed 294-element diagonal-pattern LUT outputs the result.",
+"key_ops": [
+"ReduceSum",
+"Greater",
+"Sub",
+"Gather"
+],
+"cost": 685.0
+},
+"168": {
+"family": "rearrange_or_fill",
+"rule": "Each small cluster of nonzero cells gets a diagonal ray extended outward from its tip in the cluster's dominant direction.",
+"trick": "12 Conv kernels test 4 diagonal orientations; Mul+Or combines orientation votes; Greater thresholds direction; Where writes new ray pixels at computed diagonal offsets.",
+"key_ops": [
+"Conv",
+"Mul",
+"Greater",
+"Or",
+"Where"
+],
+"cost": 20403.0
+},
+"169": {
+"family": "recolor",
+"rule": "Recolor each connected blob of 5s with a distinct color (1, 2, or 3) based on blob identity.",
+"trick": "27 stacked Conv+Relu+ConvTranspose towers compute per-blob flooding; Sum+Min aggregates labels into a final recoloring map.",
+"key_ops": [
+"Conv",
+"Relu",
+"ConvTranspose",
+"Sum",
+"Min"
+],
+"cost": 18816.0
+},
+"170": {
+"family": "downsample_or_crop",
+"rule": "Summarize a large structured grid (27xW) encoding colored regions into a 3x3 label map.",
+"trick": "ArgMax locates region peaks per axis; Concat+Slice+Mul arithmetic assembles 9-cell output; Where+And resolves per-cell color assignments without any LUT.",
+"key_ops": [
+"ArgMax",
+"Conv",
+"Where",
+"Concat",
+"Slice"
+],
+"cost": 61055.0
+},
+"171": {
+"family": "fill_with_new_color",
+"rule": "Fill the border cells of any-size all-zero grid with 8, leaving interior as 0.",
+"trick": "Single Conv with a 910-param kernel hardcodes border-detection weights; no conditional ops needed, one forward pass produces the border mask directly.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"172": {
+"family": "reflect",
+"rule": "Double the grid height by appending the rows in reverse order below the original rows.",
+"trick": "Single Gather on axis 0 with a 30-elem index LUT (e.g. [0,1,2,2,1,0]) reorders rows in one op; zero parameters beyond the index constant.",
+"key_ops": [
+"Gather"
+],
+"cost": 30.0
+},
+"173": {
+"family": "in_place_transform",
+"rule": "Locate each isolated single-color anchor cell and stamp a learned pattern around it in-place.",
+"trick": "Conv detects anchor positions; QLinearMatMul (15x) efficiently stamps quantized pattern templates at each anchor location; Where composites onto original grid.",
+"key_ops": [
+"Conv",
+"QLinearMatMul",
+"Where",
+"Transpose",
+"Reshape"
+],
+"cost": 175243.0
+},
+"174": {
+"family": "downsample_or_crop",
+"rule": "Find the most compact (nearest-square bounding box) colored blob and crop it out as output.",
+"trick": "ReduceMax+ReduceMin compute each blob's bounding-box extents; MatMul+Transpose scores compactness; ArgMax selects winning blob; arithmetic Slice extracts its crop.",
+"key_ops": [
+"ReduceMax",
+"ReduceMin",
+"MatMul",
+"ArgMax",
+"Slice"
+],
+"cost": 32868.0
+},
+"175": {
+"family": "passthrough",
+"rule": "Pass the grid through unchanged; output equals input (identity for already-valid grids).",
+"trick": "ArgMax detects the dominant stripe pattern; Where+Equal confirm no correction needed and forward the original values; Div normalizes but net result is identity.",
+"key_ops": [
+"ArgMax",
+"Where",
+"Equal",
+"ReduceMax",
+"Cast"
+],
+"cost": 95663.0
+},
+"176": {
+"family": "fill_with_new_color",
+"rule": "Fill cells enclosed by a diagonal line of 2s with color 4, leaving the diagonal and exterior as-is.",
+"trick": "Conv detects enclosed region relative to the diagonal mask; two Mul+Sum ops accumulate the fill mask; Pad completes boundary; no Where needed.",
+"key_ops": [
+"Conv",
+"Mul",
+"Sum",
+"Slice",
+"Pad"
+],
+"cost": 7920.0
+},
+"177": {
+"family": "downsample_or_crop",
+"rule": "Crop the bounding box of the non-zero rectangular object floating on a zero background.",
+"trick": "ReduceMax per row/col finds occupied extents; ArgMax pinpoints first/last nonzero row and col; Gather extracts the subgrid; Clip guards edge cases.",
+"key_ops": [
+"ReduceMax",
+"ArgMax",
+"Gather",
+"Clip",
+"Slice"
+],
+"cost": 29245.0
+},
+"178": {
+"family": "downsample_or_crop",
+"rule": "Collapse the constant axis: if all rows identical output one row; if all cols identical output one column.",
+"trick": "CumSum+MatMul detects which axis is constant (all rows or all cols same); Equal+Mul extracts the unique slice; result is 1xN or Nx1 with no branching Where.",
+"key_ops": [
+"CumSum",
+"MatMul",
+"Equal",
+"ReduceSum",
+"Slice"
+],
+"cost": 13656.0
+},
+"179": {
+"family": "rearrange_or_fill",
+"rule": "Transpose the 2D grid (rows become columns, columns become rows).",
+"trick": "Single zero-cost Transpose op with no initializers; the cheapest possible same-palette transform.",
+"key_ops": [
+"Transpose"
+],
+"cost": 0.0
+},
+"180": {
+"family": "downsample_or_crop",
+"rule": "Split 8x8 grid into four 4x4 quadrants and OR-merge them into a single 4x4 output.",
+"trick": "Four Slice ops extract quadrants; Sub+Mul chains compute pairwise OR (nonzero wins); Concat assembles the merged result; no conditionals needed.",
+"key_ops": [
+"Slice",
+"Sub",
+"Mul",
+"Concat",
+"Pad"
+],
+"cost": 1388.0
+},
+"181": {
+"family": "rearrange_or_fill",
+"rule": "Mirror the 8-shape to the opposite side of the grid based on the 4-shape's orientation/position.",
+"trick": "Slice+Greater isolates each shape; And+Or logic on the 4-shape's pointing direction selects left or right reflection; Where+Gather writes the mirrored 8 pattern.",
+"key_ops": [
+"Slice",
+"Greater",
+"And",
+"Or",
+"Where"
+],
+"cost": 1194.0
+},
+"182": {
+"family": "rearrange_or_fill",
+"rule": "Detect which shape fits inside which rectangular frame and move it there; output shows correct placement.",
+"trick": "Conv+Clip detects frame interiors; Equal+And chain (41 And, 32 Equal) matches shape variants to frames; ConvTranspose stamps shapes at target positions; Or merges results.",
+"key_ops": [
+"Equal",
+"And",
+"Conv",
+"ConvTranspose",
+"Or"
+],
+"cost": 47587.0
+},
+"183": {
+"family": "downsample_or_crop",
+"rule": "Four corner colors fill a grid where each quadrant's 8-pattern maps corner color to output positions.",
+"trick": "12 Gather ops index corner values; Mul+Where masks each quadrant's 8-pattern; Sum folds four corner contributions into output.",
+"key_ops": [
+"Gather",
+"Mul",
+"Where",
+"ReduceSum",
+"Sum"
+],
+"cost": 24868.0
+},
+"184": {
+"family": "downsample_or_crop",
+"rule": "Large grid has 2-3 horizontal color bands; output 2xN encodes dominant color per band and per-band row count.",
+"trick": "MatMul projects band masks onto color axis after Slice+Sub+Greater locate band boundaries; Equal+Cast selects dominant color per band.",
+"key_ops": [
+"ReduceSum",
+"Slice",
+"Greater",
+"MatMul",
+"Equal"
+],
+"cost": 12094.0
+},
+"185": {
+"family": "downsample_or_crop",
+"rule": "Detect the stripe period and color of a large repeating-stripe grid; output 3x3 encodes period and color positions.",
+"trick": "ArgMax on ReduceMax finds stripe axis and offset; Conv detects period length; Div+Cast maps offset to 3x3 output position.",
+"key_ops": [
+"ArgMax",
+"ReduceMax",
+"Conv",
+"Div",
+"Concat"
+],
+"cost": 13684.0
+},
+"186": {
+"family": "recolor",
+"rule": "Each nonzero cell shifts one row upward and recolors to 2; original row becomes zero.",
+"trick": "Slice reads row index of nonzero; Sub decrements row; Gather fetches value; Unsqueeze+Concat reconstruct 3x3 with shifted position.",
+"key_ops": [
+"Slice",
+"ReduceSum",
+"Sub",
+"Gather",
+"Concat"
+],
+"cost": 360.0
+},
+"187": {
+"family": "recolor",
+"rule": "Replace all background zeros with color 3; retain existing nonzero foreground cells unchanged.",
+"trick": "14 MaxPool+Greater ops detect any nonzero neighbor presence; Or/And chain confirms cell is background; Cast maps bool mask to 3 via Concat.",
+"key_ops": [
+"MaxPool",
+"Greater",
+"Or",
+"And",
+"Cast"
+],
+"cost": 84612.0
+},
+"188": {
+"family": "downsample_or_crop",
+"rule": "Input is horizontally duplicated; output is the single unique half (left or right copy).",
+"trick": "ReduceMax+Div split candidate halves; Slice+Sub+Abs+ReduceSum measures difference between halves to pick the non-duplicated crop.",
+"key_ops": [
+"Slice",
+"ReduceSum",
+"Sub",
+"Abs",
+"Where"
+],
+"cost": 10664.0
+},
+"189": {
+"family": "rearrange_or_fill",
+"rule": "Grid split into quadrants by 8-walls; corner region holds 2x2 color key; bottom-right quadrant holds 3-template; output stamps corner colors onto template.",
+"trick": "24 Slice+Cast ops extract each quadrant; Mul masks 3-template positions per corner color; Sum folds 4 channels into 6x6 output.",
+"key_ops": [
+"Slice",
+"Cast",
+"Mul",
+"Sum",
+"Where"
+],
+"cost": 24639.0
+},
+"190": {
+"family": "rearrange_or_fill",
+"rule": "Extend a shape's diagonal tail: the bottom-right tip of each object continues diagonally to the grid edge.",
+"trick": "Conv detects tip cell (nonzero with no right/down neighbor); Or/And chain of 16 Slice+Pad ops propagates the tip diagonally; Where writes color.",
+"key_ops": [
+"Conv",
+"Slice",
+"Pad",
+"Or",
+"Where"
+],
+"cost": 11204.0
+},
+"191": {
+"family": "rearrange_or_fill",
+"rule": "Locate a horizontal bar and scattered anchor dots; reflect or align the bar relative to anchors; output corrects misaligned segments.",
+"trick": "ArgMax+ReduceMax find bar bounding box; Conv+ConvTranspose detect and reconstruct aligned bar; Where+Equal composites corrected output.",
+"key_ops": [
+"ArgMax",
+"Conv",
+"ConvTranspose",
+"Where",
+"Concat"
+],
+"cost": 67994.0
+},
+"192": {
+"family": "clear_colors",
+"rule": "Rectangular blobs of one color contain noise pixels of another color; remove noise, restoring solid rectangles.",
+"trick": "Conv detects blob interior; ConvTranspose fills blob bounding box; ArgMax selects blob color; Equal+Mul zeros noise pixels within blob region.",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"ArgMax",
+"Equal",
+"Cast"
+],
+"cost": 51968.0
+},
+"193": {
+"family": "in_place_transform",
+"rule": "Remove isolated singleton cells; keep only cells that belong to solid rectangular blocks of 2+ cells.",
+"trick": "Single large Conv (910-element kernel) computes neighborhood density in one op; threshold removes isolated single pixels, preserving blocks.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"194": {
+"family": "scale_or_tile",
+"rule": "Scale 3x3 to 6x6 by tiling input and its point-reflection in a 2x2 arrangement.",
+"trick": "Single GridSample with precomputed (6,6,2) coordinate grid samples both normal and 180-degree-rotated copies in one op.",
+"key_ops": [
+"GridSample",
+"Pad"
+],
+"cost": 1521.0
+},
+"195": {
+"family": "downsample_or_crop",
+"rule": "Locate color-5 segment positions in a 1D band; generate 9x9 output as outer-product pattern of segment mask with itself.",
+"trick": "ArgMax finds segment start; MatMul of two reshaped 9-vectors computes outer product placing 5s at all (i,j) pairs matching segment positions.",
+"key_ops": [
+"ArgMax",
+"Reshape",
+"MatMul",
+"Gather",
+"Add"
+],
+"cost": 13322.0
+},
+"196": {
+"family": "fill_with_new_color",
+"rule": "Closed rectangular outlines (all 4 sides connected) recolor to 3; incomplete partial shapes stay color 1.",
+"trick": "8 Conv filters detect corner/edge connectivity; Where chain selects closed-rectangle cells; Sub+Mul+Sum scores completeness per blob.",
+"key_ops": [
+"Conv",
+"Greater",
+"Where",
+"Cast",
+"Sum"
+],
+"cost": 32241.0
+},
+"197": {
+"family": "in_place_transform",
+"rule": "Rows partially filled on left are extended right by repeating the filled prefix across the full width.",
+"trick": "Conv detects row pattern length; MatMul (x3) broadcasts the partial row across full width via outer-product tiling; Mul masks nonzero rows.",
+"key_ops": [
+"Conv",
+"MatMul",
+"ReduceSum",
+"ArgMax",
+"Mul"
+],
+"cost": 19661.0
+},
+"198": {
+"family": "recolor",
+"rule": "Grid divided into rectangular cells by a color-8/1 grid line; fill each cell with color 3 or 4 based on which cell contains a special marker.",
+"trick": "MaxPool (x5) propagates region identity; Slice (x9) extracts sub-regions; Concat assembles recolored output. No per-pixel branching.",
+"key_ops": [
+"MaxPool",
+"Slice",
+"Concat",
+"ReduceMax",
+"Mul"
+],
+"cost": 87631.0
+},
+"199": {
+"family": "fill_with_new_color",
+"rule": "Single nonzero pixel at (r,c): if on edge, place color-4 one step inward along its row/column; if interior, fill cells above and to the left of pixel with 4.",
+"trick": "CumSum builds prefix masks for row/col position; And combines row+col masks to select fill region; Where applies new color 4 without LUT.",
+"key_ops": [
+"CumSum",
+"And",
+"Where",
+"Pad",
+"ReduceSum"
+],
+"cost": 16157.0
+},
+"200": {
+"family": "fill_with_new_color",
+"rule": "Single nonzero pixel at bottom row column c: draw vertical line at col c and every 2nd col rightward with that color; mark every cell exactly 2 cols from a line with color 5.",
+"trick": "ArgMax locates source column; arithmetic Div/Floor/Sub/Mod computes per-cell column distance; Less+And chains build stripe and accent masks; Where applies two colors.",
+"key_ops": [
+"ArgMax",
+"Div",
+"Floor",
+"Less",
+"Where"
+],
+"cost": 3266.0
+},
+"201": {
+"family": "downsample_or_crop",
+"rule": "Input has two separate colored shapes and a rectangular 4-cornered frame; crop to the bounding box of the frame, merging the two shapes inside it side by side.",
+"trick": "ArgMax+Gather (x13) locate bounding extents of each shape and the 4-corner frame; Where chains select and stitch content into a new output sized to the frame.",
+"key_ops": [
+"ArgMax",
+"Gather",
+"Where",
+"ReduceMax",
+"Pad"
+],
+"cost": 79310.0
+},
+"202": {
+"family": "in_place_transform",
+"rule": "Grid split vertically into two color-filled regions each containing one anomalous 0 cell; extend the 0 across its entire row within its own region.",
+"trick": "ArgMax finds the anomaly position in each region; MatMul (x4) outer-products row/col indicator vectors to build full-row mask; Where replaces only that row.",
+"key_ops": [
+"ArgMax",
+"MatMul",
+"Transpose",
+"Where",
+"ReduceSum"
+],
+"cost": 33116.0
+},
+"203": {
+"family": "in_place_transform",
+"rule": "Concentric rectangular rings of colors: reverse the ring order so the outermost ring gets the innermost color and vice versa.",
+"trick": "ReduceSum+Sqrt computes Chebyshev ring index per cell; Gather on a LUT maps old ring color to swapped ring color; single Where handles background.",
+"key_ops": [
+"ReduceSum",
+"Sqrt",
+"Gather",
+"Conv",
+"Where"
+],
+"cost": 53188.0
+},
+"204": {
+"family": "fill_with_new_color",
+"rule": "Multiple closed rectangular frames of color-1; fill interior of each frame with color 2 (small interior) or 7 (large interior).",
+"trick": "MaxPool+Neg (x4) erodes each frame inward to detect interior; GatherND samples corner pixels to identify frame; Mod+Equal determines small vs large; And chains classify cells.",
+"key_ops": [
+"MaxPool",
+"Neg",
+"GatherND",
+"And",
+"Where"
+],
+"cost": 119646.0
+},
+"205": {
+"family": "downsample_or_crop",
+"rule": "Large noisy grid reduced to a small output whose rows/cols show two dominant colors alternating, derived from the input's column color frequencies.",
+"trick": "25 repeated Conv+ReduceMax+ArgMax+Where chains classify each column's dominant color; final Where+GreaterOrEqual assembles the small alternating output.",
+"key_ops": [
+"Conv",
+"ArgMax",
+"ReduceMax",
+"Where",
+"GatherElements"
+],
+"cost": 88450.0
+},
+"206": {
+"family": "copy_and_place",
+"rule": "A small multi-color shape cluster and a single isolated marker pixel; copy and align the cluster so its anchor point coincides with the marker.",
+"trick": "ArgMax finds marker; ReduceMin/ReduceMax compute shape bounding box; Sub+Add compute translation offset; Pad positions copy at new location; Or merges.",
+"key_ops": [
+"ArgMax",
+"ReduceMin",
+"ReduceMax",
+"Sub",
+"Pad"
+],
+"cost": 50085.0
+},
+"207": {
+"family": "downsample_or_crop",
+"rule": "5x5 grid with a blank middle row/column; collapse to 2x2 by summing each quadrant and taking the dominant nonzero value.",
+"trick": "Slice extracts four quadrants; Cast+Sum aggregates; ReduceSum per quadrant feeds ArgMax to pick dominant color; Gather+Concat assembles 2x2 output.",
+"key_ops": [
+"Slice",
+"ReduceSum",
+"ArgMax",
+"Gather",
+"Concat"
+],
+"cost": 1875.0
+},
+"208": {
+"family": "rearrange_or_fill",
+"rule": "Grid of background color 0/1 with rare color-8 or color-4 markers; copy the grid unchanged (identity or near-identity with marker-based region labeling).",
+"trick": "AveragePool (x15)+Equal+And classify neighborhoods; ConvTranspose (x15) upsamples back; Sum merges all channels; Where selects final value. Output equals input in examples.",
+"key_ops": [
+"AveragePool",
+"ConvTranspose",
+"Equal",
+"And",
+"Where"
+],
+"cost": 88044.0
+},
+"209": {
+"family": "downsample_or_crop",
+"rule": "Two color-4 corner markers define a frame; fill interior with color blocks derived from shapes in the surrounding input region.",
+"trick": "ReduceMin/ReduceMax+Sub locate frame corners; Gather samples shape colors at relative positions; Conv detects shape outlines; Div+Mul maps coordinates to block indices.",
+"key_ops": [
+"ReduceMin",
+"ReduceMax",
+"Gather",
+"Conv",
+"Where"
+],
+"cost": 122356.0
+},
+"210": {
+"family": "expand",
+"rule": "3x3 input tiled vertically to 6x3 by appending the input rows in reverse order below.",
+"trick": "Single Gather with a hardcoded 6-element index array [0,1,2,2,1,0] selects and reverses rows; entire transform is one op on a (6,) constant.",
+"key_ops": [
+"Gather"
+],
+"cost": 30.0
+},
+"211": {
+"family": "expand",
+"rule": "Scale input 3x vertically and 2x horizontally, mirroring columns left-right in each row copy.",
+"trick": "GridSample remaps coordinates for mirror-tile in one shot; Pad fills border; zero constants encode the coordinate LUT.",
+"key_ops": [
+"GridSample",
+"Pad"
+],
+"cost": 1521.0
+},
+"212": {
+"family": "rearrange_or_fill",
+"rule": "Row of 5s divides grid; above and below, color-2 cells extend toward color-1 cells column-wise filling empty rows.",
+"trick": "CumSum builds per-column occupancy ranges; MaxPool detects anchor positions; Where selects fill color between 1 and 2 per row.",
+"key_ops": [
+"CumSum",
+"MaxPool",
+"Where",
+"ReduceSum",
+"Greater"
+],
+"cost": 8330.0
+},
+"213": {
+"family": "downsample_or_crop",
+"rule": "Each horizontal stripe of the input maps to one output row; output row is uniform color equal to the stripe's dominant color.",
+"trick": "MatMul scores each stripe against color indicator vectors; ReduceSum aggregates; Less/Where select dominant color per stripe.",
+"key_ops": [
+"MatMul",
+"ReduceSum",
+"Reshape",
+"Less",
+"Where"
+],
+"cost": 20091.0
+},
+"214": {
+"family": "clear_colors",
+"rule": "Input has one filled 3x3 block left of separators; fill two blank sections with 180-degree and 90-degree rotations of that block.",
+"trick": "GridSample encodes rotation coordinate maps as constants; Pad places rotated blocks into empty sections in one pass.",
+"key_ops": [
+"GridSample",
+"Pad"
+],
+"cost": 1395.0
+},
+"215": {
+"family": "in_place_transform",
+"rule": "Locate the nonzero pattern block; tile it periodically across the entire grid using modular row/column indexing.",
+"trick": "Gather on row/col indices mod pattern height/width tiles the pattern; ReduceSum finds pattern offset; Sub+Add compute modular coords.",
+"key_ops": [
+"Gather",
+"ReduceSum",
+"Less",
+"Add",
+"Reshape"
+],
+"cost": 2184.0
+},
+"216": {
+"family": "downsample_or_crop",
+"rule": "Extract a small colored object from a large sparse grid; output is a solid-1 background with color-2 dots at specific relative positions.",
+"trick": "ArgMax+CumSum locate bounding box of the object; Gather extracts pixel values; And/Not build row-col inclusion masks for crop.",
+"key_ops": [
+"ArgMax",
+"CumSum",
+"Gather",
+"And",
+"Mul"
+],
+"cost": 92713.0
+},
+"217": {
+"family": "rearrange_or_fill",
+"rule": "Pattern occupies one 3x3 quadrant of a 9x9 grid; copy it reflected into the other three quadrants.",
+"trick": "ReduceMax detects which quadrant is occupied; Reshape splits grid into 3x3 blocks; Not+And+Concat assemble reflected copies.",
+"key_ops": [
+"ReduceMax",
+"Reshape",
+"And",
+"Not",
+"Concat"
+],
+"cost": 12085.0
+},
+"218": {
+"family": "downsample_or_crop",
+"rule": "Colored horizontal bars of varying lengths encode values; output is a small matrix of color and count derived from bar lengths.",
+"trick": "Conv detects bar segments per color; GatherND picks bar endpoints; OneHot encodes color identity; Mul+Concat assemble output cells.",
+"key_ops": [
+"Conv",
+"GatherND",
+"OneHot",
+"ArgMax",
+"CumSum"
+],
+"cost": 16484.0
+},
+"219": {
+"family": "fill_with_new_color",
+"rule": "Each row containing an 8-segment gets its remaining empty cells filled with color 1 to the right of the segment's end.",
+"trick": "ArgMax locates segment endpoint per row; Gather+Mul computes fill mask; Pad extends to grid width; Add overlays color 1.",
+"key_ops": [
+"ArgMax",
+"Gather",
+"Mul",
+"Pad",
+"Add"
+],
+"cost": 78884.0
+},
+"220": {
+"family": "fill_with_new_color",
+"rule": "Each nonzero cell gets a 3x3 halo of a unique new color; different source colors produce different halo colors.",
+"trick": "Single Conv with 900-element kernel simultaneously detects each color and writes its assigned border color in one convolution pass.",
+"key_ops": [
+"Conv"
+],
+"cost": 900.0
+},
+"221": {
+"family": "scale_or_tile",
+"rule": "Tile the 3x3 input N times horizontally in the top rows, where N equals the count of nonzero cells in the input.",
+"trick": "ConvTranspose upscales input 3x; ReduceSum counts nonzero cells to set tile count; Sub+Less+And mask out excess tiles.",
+"key_ops": [
+"ConvTranspose",
+"ReduceSum",
+"Equal",
+"Where",
+"Concat"
+],
+"cost": 43407.0
+},
+"222": {
+"family": "clear_colors",
+"rule": "Keep only the largest solid rectangular block of uniform color; zero out all scattered noise pixels.",
+"trick": "Two Conv passes detect solid rectangle via uniform-neighborhood scoring; Relu gates out partial matches; second Conv confirms full rectangle.",
+"key_ops": [
+"Conv",
+"Relu",
+"Slice",
+"Cast",
+"Pad"
+],
+"cost": 40491.0
+},
+"223": {
+"family": "scale_or_tile",
+"rule": "Scale each cell of the 3x3 input to a 3x3 block, producing a 9x9 output (nearest-neighbor 3x upscale).",
+"trick": "Single ConvTranspose with stride=3 and identity-per-channel weights upscales each pixel to a 3x3 block in one op.",
+"key_ops": [
+"ConvTranspose"
+],
+"cost": 90.0
+},
+"224": {
+"family": "in_place_transform",
+"rule": "Draw a larger rectangle around an existing small rectangle, sized to span between corner 5-markers using the same color.",
+"trick": "MatMul computes row/col extents from inner rect position; Conv detects rect boundary; Greater+Where draws outer rectangle border.",
+"key_ops": [
+"MatMul",
+"Conv",
+"Greater",
+"Where",
+"Mul"
+],
+"cost": 10302.0
+},
+"225": {
+"family": "rearrange_or_fill",
+"rule": "Reflect the 2x2 non-zero patch across grid center, placing corner values in diagonally opposite 2x2 blocks.",
+"trick": "ArgMax on ReduceSum locates the patch; MatMul constructs bounding-box masks via Greater/Less/And; Gather extracts corner colors placed into reflected positions.",
+"key_ops": [
+"ArgMax",
+"Gather",
+"Greater",
+"Less",
+"MatMul"
+],
+"cost": 10190.0
+},
+"226": {
+"family": "fill_with_new_color",
+"rule": "Fill the largest cell-region in each rectangular section of a grid-line-divided canvas with a unique new color (1,2,3,...), leaving other sections empty.",
+"trick": "CumSum on row/col equality to index sections; Equal+Where masks each section; ReduceSum counts cells to rank by size; new color assigned per ranked section.",
+"key_ops": [
+"CumSum",
+"Equal",
+"ReduceSum",
+"Where",
+"Mul"
+],
+"cost": 4759.0
+},
+"227": {
+"family": "downsample_or_crop",
+"rule": "Output half-height grid: cells where top half (color 3) and bottom half (color 1) differ are set to 2, else 0.",
+"trick": "Two Slices split top/bottom halves; Cast+Or to booleans; Not+Cast to detect XOR; single Conv aggregates into output cell; recolor to 2 via convolution weights.",
+"key_ops": [
+"Slice",
+"Cast",
+"Or",
+"Not",
+"Conv"
+],
+"cost": 1139.0
+},
+"228": {
+"family": "rearrange_or_fill",
+"rule": "Move interior corner-cells of a bordered rectangle to positions just outside the border corners, clearing them from inside.",
+"trick": "Conv detects border; ReduceSum+ArgMax locates box bounds; 19 Muls compute per-corner cell colors; Gather fetches values; output places them one step outside each corner.",
+"key_ops": [
+"Conv",
+"Gather",
+"Mul",
+"ReduceSum",
+"ArgMax"
+],
+"cost": 25086.0
+},
+"229": {
+"family": "recolor",
+"rule": "Replace all cells not matching the dominant color with 5.",
+"trick": "ArgMax on ReduceSum finds the mode color; Equal mask identifies non-dominant cells; single Where replaces them with constant 5.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"Equal",
+"Where",
+"Mul"
+],
+"cost": 1409.0
+},
+"230": {
+"family": "fill_with_new_color",
+"rule": "Place four new corner-marker colors (1,2,3,4) at the four diagonal-adjacent cells just outside each 2x2 block of 5s.",
+"trick": "Single 900-element Conv kernel encodes all four corner offsets and color assignments in one pass; no branching ops needed.",
+"key_ops": [
+"Conv"
+],
+"cost": 900.0
+},
+"231": {
+"family": "expand",
+"rule": "Double grid width by extending the single non-zero row's repeating pattern to fill the wider canvas.",
+"trick": "Gather extracts the patterned row; Less+Abs+ReduceMax detects period; Mul+Where tiles the row pattern to double width while zero rows stay zero.",
+"key_ops": [
+"Gather",
+"Less",
+"Abs",
+"Where",
+"Mul"
+],
+"cost": 33214.0
+},
+"232": {
+"family": "fill_with_new_color",
+"rule": "From each non-zero cell, fill rightward alternating original-color and 5 to the end of its row.",
+"trick": "Slice extracts cell position/color; ReduceSum+Mul builds column-index masks; alternating pattern via Sub+Mul on column parity; Concat assembles rows.",
+"key_ops": [
+"Slice",
+"ReduceSum",
+"Mul",
+"Sub",
+"Concat"
+],
+"cost": 29497.0
+},
+"233": {
+"family": "downsample_or_crop",
+"rule": "Extract a rectangular object from a large sparse grid, crop its bounding box, and annotate interior cells with new colors based on local neighborhood structure.",
+"trick": "MaxPool+Where segments object pixels; ScatterND+Gather map bounding-box coords; per-cell Equal/And/Or chains classify each interior position into one of several color codes.",
+"key_ops": [
+"MaxPool",
+"Where",
+"ScatterND",
+"Gather",
+"Equal"
+],
+"cost": 1467171.0
+},
+"234": {
+"family": "in_place_transform",
+"rule": "Locate each colored stripe object and nudge it to touch an adjacent stripe, preserving shape.",
+"trick": "ReduceSum collapses rows/cols to find stripe extents; ReduceMin/ReduceMax bound each stripe; Where repositions stripe pixels; GreaterOrEqual/LessOrEqual test overlap.",
+"key_ops": [
+"ReduceSum",
+"ReduceMin",
+"ReduceMax",
+"Where",
+"GreaterOrEqual"
+],
+"cost": 81703.0
+},
+"235": {
+"family": "downsample_or_crop",
+"rule": "Identify which digit-shape each of three column-separated 4xN panels encodes, output one row per panel filled with its digit's color.",
+"trick": "Three parallel Slice+MatMul+ArgMax pipelines classify each panel via dot-product matching against stored templates; OneHot+Expand fills output rows.",
+"key_ops": [
+"Slice",
+"MatMul",
+"ArgMax",
+"OneHot",
+"Expand"
+],
+"cost": 1230.0
+},
+"236": {
+"family": "downsample_or_crop",
+"rule": "Split input at the divider row (color 4), compute per-cell difference between top and bottom halves, output as new grid.",
+"trick": "Two Slices extract top/bottom; Sub+Abs computes absolute difference; Constant provides zero baseline; result assembled with Concat, no learned weights needed.",
+"key_ops": [
+"Slice",
+"Sub",
+"Abs",
+"Constant",
+"Concat"
+],
+"cost": 643.0
+},
+"237": {
+"family": "in_place_transform",
+"rule": "From each non-zero cell, fill color rightward and downward to the grid edge forming an L-shaped trail.",
+"trick": "MaxPool propagates non-zero values spatially; ReduceMax finds extent; Mul+Where selects rightward and downward fill directions per source cell.",
+"key_ops": [
+"MaxPool",
+"ReduceMax",
+"Mul",
+"Where",
+"Conv"
+],
+"cost": 14324.0
+},
+"238": {
+"family": "downsample_or_crop",
+"rule": "Locate a framed rectangle and a separate colored shape; overlay the shape inside the frame, compositing both into a compact bounding box.",
+"trick": "ArgMax on ReduceMax locates the frame and shape bounding boxes; Gather maps each object's pixels into a shared output; Where composites with 29 Where ops for multi-color merging.",
+"key_ops": [
+"ArgMax",
+"ReduceMax",
+"Gather",
+"Where",
+"Mul"
+],
+"cost": 64352.0
+},
+"239": {
+"family": "reshape_mixed",
+"rule": "Count occurrences of each color; output rows sorted by descending count, zero-padded, colors as column headers.",
+"trick": "ReduceSum counts per color per row/col; Sub/Abs/Less computes sorted rank; Concat+Pad assembles the frequency-histogram output.",
+"key_ops": [
+"ReduceSum",
+"ReduceMax",
+"Less",
+"Concat",
+"Pad"
+],
+"cost": 32234.0
+},
+"240": {
+"family": "rearrange_or_fill",
+"rule": "Reflect isolated colored markers to their symmetric positions across the center of the 19x19 grid.",
+"trick": "Conv detects marker positions; ScatterND writes reflected coordinates back; ReduceMax finds dominant color for placement.",
+"key_ops": [
+"Conv",
+"ReduceMax",
+"Equal",
+"ScatterND"
+],
+"cost": 24607.0
+},
+"241": {
+"family": "in_place_transform",
+"rule": "Transpose the input grid (swap rows and columns).",
+"trick": "Single Transpose op; zero constants, zero intermediates \u2014 minimal possible graph.",
+"key_ops": [
+"Transpose"
+],
+"cost": 0.0
+},
+"242": {
+"family": "downsample_or_crop",
+"rule": "Locate the 3x3 zero-hole in a symmetrically-tiled 16x16 grid and extract the tile content at that position.",
+"trick": "Conv detects the zero-patch; ArgMax finds its row/col; two Gather ops extract the corresponding 3x3 tile from the input.",
+"key_ops": [
+"Conv",
+"ArgMax",
+"Gather",
+"Pad"
+],
+"cost": 18285.0
+},
+"243": {
+"family": "in_place_transform",
+"rule": "Fill all zero cells that are reachable (connected) from any existing zero boundary or interior region with value 1; nonzero cells stay.",
+"trick": "Repeated MaxPool+Where cascade dilates nonzero regions to label connected zeros as 1; 28 Max ops merge per-step results without branching.",
+"key_ops": [
+"MaxPool",
+"Max",
+"Where",
+"Greater",
+"Concat"
+],
+"cost": 108967.0
+},
+"244": {
+"family": "downsample_or_crop",
+"rule": "Decode a 19x19 grid divided into 4x4 blocks by separator lines; count nonzero cells per block and produce a 4x4 output encoding block occupancy.",
+"trick": "Gather chains index into block-stripe positions; ReduceSum counts cells per block; Equal+And classify each block; Sum+Pad assembles the 4x4 result.",
+"key_ops": [
+"Gather",
+"ReduceSum",
+"Equal",
+"And",
+"Pad"
+],
+"cost": 31782.0
+},
+"245": {
+"family": "in_place_transform",
+"rule": "Rotate the colored shape (non-background, non-corner color) 90 degrees clockwise around the centroid of the corner markers.",
+"trick": "ArgMax finds bounding-box extremes of the shape; Sub/Div computes center offset; Clip+Less masks the rotation region; Where writes rotated pixels.",
+"key_ops": [
+"ArgMax",
+"Sub",
+"Div",
+"Clip",
+"Where"
+],
+"cost": 26588.0
+},
+"246": {
+"family": "fill_with_new_color",
+"rule": "Draw an L-shaped path of color 8 connecting two isolated colored points, going along their shared row then column.",
+"trick": "CumSum along row and column axes creates boolean range masks; And/Xor/Or combine them to select the L-path cells excluding endpoints.",
+"key_ops": [
+"CumSum",
+"And",
+"Xor",
+"Or",
+"Pad"
+],
+"cost": 13391.0
+},
+"247": {
+"family": "downsample_or_crop",
+"rule": "Find all distinct colored shapes (by color); output a grid of height=max_shape_height, one column per color, filled with that color.",
+"trick": "ReduceSum+Less finds bounding height per color; ArgMax locates each color's column; Transpose reorients; Where selects fill region.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"Transpose",
+"Less",
+"Where"
+],
+"cost": 6168.0
+},
+"248": {
+"family": "in_place_transform",
+"rule": "Given a grid with a single 1 in the last row indicating period N, fill the grid with a repeating N-periodic binary pattern.",
+"trick": "ReduceSum finds N from column position of 1; Gather indexes into a precomputed (1812-elem) period-pattern LUT to fill all cells.",
+"key_ops": [
+"ReduceSum",
+"Greater",
+"Gather",
+"Reshape",
+"Pad"
+],
+"cost": 6510.0
+},
+"249": {
+"family": "expand",
+"rule": "Tile the input grid exactly twice horizontally (double the width), keeping the same height.",
+"trick": "ReduceMax+ReduceSum infer grid bounds; single Gather with doubled index array replicates columns; Clip handles boundary.",
+"key_ops": [
+"ReduceMax",
+"ReduceSum",
+"Gather",
+"Clip",
+"Where"
+],
+"cost": 792.0
+},
+"250": {
+"family": "rearrange_or_fill",
+"rule": "Attract scattered marker cells (5s) toward the nearest face of the 2x2 colored block, placing them adjacent to it.",
+"trick": "Conv finds 2x2 block location; 48 And chains test each of 12 directional proximity conditions; Or accumulates valid snap positions; Where places markers.",
+"key_ops": [
+"Conv",
+"And",
+"Or",
+"ReduceSum",
+"Where"
+],
+"cost": 11940.0
+},
+"251": {
+"family": "fill_with_new_color",
+"rule": "Flood-fill the interior of a closed rectangular border drawn in color 2 with color 1, leaving the border cells as 2.",
+"trick": "MaxPool cascade dilates border inward; Mul masks interior region; Sub isolates interior zeros; Concat+Pad builds the filled output.",
+"key_ops": [
+"MaxPool",
+"Max",
+"Mul",
+"Sub",
+"Concat"
+],
+"cost": 78329.0
+},
+"252": {
+"family": "fill_with_new_color",
+"rule": "Replace every other nonzero cell along a diagonal run with color 4, keeping alternating cells at the original color.",
+"trick": "Single Conv with diagonal kernel detects cells with exactly one diagonal neighbor; Greater thresholds; Where writes color 4 at those positions.",
+"key_ops": [
+"Conv",
+"Greater",
+"Where"
+],
+"cost": 5420.0
+},
+"253": {
+"family": "downsample_or_crop",
+"rule": "Extract four colored L-shaped triominoes from a 13x13 grid and arrange them into a 4x4 mosaic at the corners.",
+"trick": "Six Gather ops index corner positions; four Where ops place each triomino color; Conv detects bounding boxes; Sum accumulates layers into final 4x4.",
+"key_ops": [
+"Gather",
+"Where",
+"Conv",
+"ReduceMax",
+"Sum"
+],
+"cost": 48269.0
+},
+"254": {
+"family": "recolor",
+"rule": "Recolor columns of 5s: the tallest column becomes 1, the shortest becomes 2, others remain 0.",
+"trick": "Slice extracts each column; Sub/Relu/Min computes clamped height differences; Mul masks produce per-column color; Sum merges into output with no Gather LUT.",
+"key_ops": [
+"Slice",
+"ReduceSum",
+"Sub",
+"Relu",
+"Mul"
+],
+"cost": 7956.0
+},
+"255": {
+"family": "fill_with_new_color",
+"rule": "Find enclosed rectangular regions of 0s bounded by foreground, fill them with color 3.",
+"trick": "QLinearMatMul (x9) acts as quantized flood-fill / reachability; GreaterOrEqual/LessOrEqual/And chains define bounding rectangles; Where paints fill color.",
+"key_ops": [
+"QLinearMatMul",
+"GreaterOrEqual",
+"LessOrEqual",
+"And",
+"Where"
+],
+"cost": 1593764.0
+},
+"256": {
+"family": "fill_with_new_color",
+"rule": "From a horizontal bar of 2s at row r, draw diagonally expanding triangles of 3 above and 1 below.",
+"trick": "ReduceSum locates bar row and length; Sub/Relu/Min computes Manhattan-distance triangles above (3) and below (1); Mul masks each triangle; Sum composites.",
+"key_ops": [
+"ReduceSum",
+"Sub",
+"Relu",
+"Min",
+"Mul"
+],
+"cost": 18081.0
+},
+"257": {
+"family": "downsample_or_crop",
+"rule": "Grid divided by cross of 1s into four quadrants; rank quadrants by nonzero count; output 4x4 with quadrants sorted by rank.",
+"trick": "Four Slice ops extract quadrants; Sub/Mul compute per-quadrant pixel sums as rank scores; Mul selects ranked quadrant and Concat assembles output.",
+"key_ops": [
+"Slice",
+"Sub",
+"Mul",
+"Concat",
+"Cast"
+],
+"cost": 1077.0
+},
+"258": {
+"family": "fill_with_new_color",
+"rule": "Fill the single zero cell between each horizontally adjacent pair of 1s with color 2.",
+"trick": "Single Conv with a learned 1x3 kernel detects the 1-0-1 pattern and outputs 2 at the gap position; one op handles all pairs simultaneously.",
+"key_ops": [
+"Conv"
+],
+"cost": 160.0
+},
+"259": {
+"family": "downsample_or_crop",
+"rule": "Crop the non-background colored rectangle out of a grid filled with 1s, replacing background color with 0.",
+"trick": "Two Conv ops detect non-1 region extent; ArgMax finds bounding box edges; Gather+Sub extracts crop bounds; Less masks background to 0.",
+"key_ops": [
+"Conv",
+"ArgMax",
+"Gather",
+"Sub",
+"Less"
+],
+"cost": 6425.0
+},
+"260": {
+"family": "clear_colors",
+"rule": "Remove a filled triangle of color 5, keeping only the diagonal line (color 7 or 9) and extending it across the grid.",
+"trick": "ReduceMax detects diagonal color; Equal/And/Or identify diagonal vs fill pixels; Where zeroes the triangle fill and mirrors diagonal extension.",
+"key_ops": [
+"ReduceMax",
+"Equal",
+"And",
+"Or",
+"Where"
+],
+"cost": 12273.0
+},
+"261": {
+"family": "recolor",
+"rule": "Shift every nonzero cell one step diagonally down-right (color 8 moves to become color 2 at offset +1,+1).",
+"trick": "Single Conv with a 1-element kernel at offset position shifts and recolors in one pass; zero init_elems overhead.",
+"key_ops": [
+"Conv"
+],
+"cost": 200.0
+},
+"262": {
+"family": "recolor",
+"rule": "Recolor each row uniformly: assign a distinct color per row based on the column position of the nonzero cell.",
+"trick": "ArgMax finds the nonzero column per row; Gather maps column index to color via LUT; Expand broadcasts single color across full row; OneHot not needed for palette.",
+"key_ops": [
+"ArgMax",
+"Gather",
+"Expand",
+"OneHot",
+"Pad"
+],
+"cost": 3770.0
+},
+"263": {
+"family": "downsample_or_crop",
+"rule": "Given N stacked 3x3 patterns, select the one with the most filled (nonzero) cells and output it.",
+"trick": "Repeated Slice/ReduceSum/Sub chains count filled cells per pattern; Greater/Where comparisons select the maximum-density 3x3 block.",
+"key_ops": [
+"Slice",
+"ReduceSum",
+"Sub",
+"Greater",
+"Where"
+],
+"cost": 7233.0
+},
+"264": {
+"family": "downsample_or_crop",
+"rule": "Arrange scattered 3x3 colored-corner patterns (each on a 5-background) into a symmetric 9x9 grid by position.",
+"trick": "Two Conv ops detect pattern locations; Equal/Mul/ReduceSum classify each pattern's non-5 color; Concat assembles positioned patterns into symmetric output.",
+"key_ops": [
+"Conv",
+"Equal",
+"Mul",
+"ReduceSum",
+"Concat"
+],
+"cost": 79212.0
+},
+"265": {
+"family": "fill_with_new_color",
+"rule": "Find isolated 0-cell pairs horizontally adjacent within a 5-background and fill between them with color 2.",
+"trick": "Conv detects 0-gap patterns; ConvTranspose expands hit locations; Sub/Mul/Less computes fill mask; Or/And/Not combine conditions for exact gap cells only.",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"Sub",
+"Mul",
+"Less"
+],
+"cost": 39162.0
+},
+"266": {
+"family": "recolor",
+"rule": "Map a single nonzero cell to up to four neighbors at fixed relative offsets with distinct colors per offset direction.",
+"trick": "Single Conv with a multi-channel kernel encodes all four directional neighbor color mappings simultaneously; large init (910 bytes) stores the full position-to-color LUT.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"267": {
+"family": "recolor",
+"rule": "Replace all foreground color cells with the single corner-pixel color; clear the corner pixel.",
+"trick": "Slice extracts corner pixel value; Mul broadcasts it over the foreground mask built by Equal; no Where needed.",
+"key_ops": [
+"Slice",
+"Equal",
+"Mul",
+"Sub"
+],
+"cost": 1207.0
+},
+"268": {
+"family": "fill_with_new_color",
+"rule": "Fill the interior of an open-sided colored shape with color 4; add diagonal rays from open side toward grid edge.",
+"trick": "154-node graph uses repeated ReduceMin/ReduceMax to compute shape bbox, And-chains to test interior/exterior, Or to union rays and fill; no Gather.",
+"key_ops": [
+"ReduceMin",
+"ReduceMax",
+"And",
+"Or",
+"Where"
+],
+"cost": 18865.0
+},
+"269": {
+"family": "scale_or_tile",
+"rule": "Scale each nonzero cell to an NxN block where N equals the count of nonzero cells in the input.",
+"trick": "ReduceSum counts nonzero cells to determine scale N; Div+Floor maps output coordinates back to input cell; Slice selects the block color.",
+"key_ops": [
+"ReduceSum",
+"Div",
+"Floor",
+"Slice",
+"Where"
+],
+"cost": 8602.0
+},
+"270": {
+"family": "rearrange_or_fill",
+"rule": "Each rare-color dot surrounded by scattered same-color dots: output places rare color at center with same-color in cardinal cross.",
+"trick": "MatMul with stored pattern kernels computes dot-product scores for each color's spatial layout; Mul+ReduceSum picks best center position.",
+"key_ops": [
+"MatMul",
+"Reshape",
+"Mul",
+"ReduceSum",
+"Sum"
+],
+"cost": 25501.0
+},
+"271": {
+"family": "downsample_or_crop",
+"rule": "9x9 input divided into nine 3x3 sub-blocks; output 3x3 shows the minority (non-8) color from each sub-block.",
+"trick": "Conv detects minority-color positions in each 3x3 sub-block; ArgMax selects the dominant minority pixel; Gather maps to output cell.",
+"key_ops": [
+"Conv",
+"ArgMax",
+"Gather",
+"Where",
+"Sum"
+],
+"cost": 28991.0
+},
+"272": {
+"family": "recolor",
+"rule": "Recolor cells with color 2 that are isolated (no same-color neighbors) to color 1; keep connected 2-cells unchanged.",
+"trick": "Single Conv with a 460-element neighborhood kernel encodes the full neighbor-count LUT; one op classifies all cells without any Where/Equal.",
+"key_ops": [
+"Conv"
+],
+"cost": 460.0
+},
+"273": {
+"family": "fill_with_new_color",
+"rule": "Four 4-valued corner markers define a rectangle; fill the strict interior (inside all four sides) with color 2.",
+"trick": "CumSum along both axes (forward+reverse, rows+cols) builds four boundary masks; And-intersect all four to select interior cells; Where writes color 2.",
+"key_ops": [
+"CumSum",
+"Greater",
+"And",
+"Where",
+"LessOrEqual"
+],
+"cost": 5937.0
+},
+"274": {
+"family": "rearrange_or_fill",
+"rule": "Each isolated unique-color dot has scattered same-color satellites; output places unique color at centroid with satellites in a compact plus.",
+"trick": "MatMul-based cross-correlation with stored offset kernels locates centroid; Mul+ReduceSum scores each candidate; Sub+Concat assembles the plus pattern.",
+"key_ops": [
+"MatMul",
+"Reshape",
+"Mul",
+"ReduceSum",
+"Concat"
+],
+"cost": 7944.0
+},
+"275": {
+"family": "expand",
+"rule": "Each nonzero value in 3xN input expands to a plus/cross pattern at its corresponding 3x3 tile position in a 3Nx3N output.",
+"trick": "Four repeated Sub/Mul/Less/Cast+Reshape+Split blocks each handle one tile row; Mul masks each block's cross pattern; Sum overlays all blocks.",
+"key_ops": [
+"Mul",
+"Less",
+"Reshape",
+"Split",
+"Sum"
+],
+"cost": 51231.0
+},
+"276": {
+"family": "recolor",
+"rule": "Remap one color value to another across the entire grid using a fixed palette lookup table.",
+"trick": "Single Gather on a 10-element LUT indexes every cell value at once; whole transform in one op with no conditionals.",
+"key_ops": [
+"Gather"
+],
+"cost": 10.0
+},
+"277": {
+"family": "recolor",
+"rule": "Multiple closed rectangular 8-bordered shapes: recolor the larger shape(s) to 1 and smaller shape(s) to 2.",
+"trick": "MaxPool chains dilate each shape inward to count interior area; ReduceMin+Equal classifies size; Expand+Mul writes the per-shape color.",
+"key_ops": [
+"MaxPool",
+"ReduceMin",
+"Equal",
+"Expand",
+"Mul"
+],
+"cost": 12913.0
+},
+"278": {
+"family": "fill_with_new_color",
+"rule": "Fill with color 3 all empty cells within a fixed radius of two or more nearby color-2 cells (cluster proximity).",
+"trick": "Three Conv kernels detect cluster density at different scales; MaxPool dilates the hot zone; And-threshold selects only multi-2-neighbor regions.",
+"key_ops": [
+"Conv",
+"Greater",
+"MaxPool",
+"And",
+"Where"
+],
+"cost": 21640.0
+},
+"279": {
+"family": "recolor",
+"rule": "Multiple 1-bordered shapes on background 9: recolor the smaller closed shapes to 8, leaving the largest shape as 1.",
+"trick": "Chained MaxPool (15 pools) dilates each shape's footprint; size comparison via Or+Cast selects which shape is largest; Where writes 8 vs 1.",
+"key_ops": [
+"MaxPool",
+"Where",
+"Or",
+"Cast",
+"Concat"
+],
+"cost": 26330.0
+},
+"280": {
+"family": "in_place_transform",
+"rule": "A rectangular 3-border shape contains a 2-marked row or column; extend that row or column outward to the grid edge.",
+"trick": "Fifteen MaxPool+Where chains propagate the 2-row/col signal directionally; ReduceMin/ReduceMax find shape bbox; GreaterOrEqual+And masks valid extension range.",
+"key_ops": [
+"MaxPool",
+"Where",
+"ReduceMin",
+"ReduceMax",
+"And"
+],
+"cost": 66507.0
+},
+"281": {
+"family": "in_place_transform",
+"rule": "Extend a bordered rectangle toward a lone 8-pixel marker; rectangle expands to touch the marker position.",
+"trick": "ArgMax locates marker and rectangle edges; GreaterOrEqual/Less/And compute bounding boxes; Where selects expanded rectangle pixels.",
+"key_ops": [
+"ArgMax",
+"GreaterOrEqual",
+"And",
+"Where",
+"Gather"
+],
+"cost": 70655.0
+},
+"282": {
+"family": "fill_with_new_color",
+"rule": "Stamp a 3x3 cross-diamond pattern (5 on diagonals, 1 on orthogonals) centered on each nonzero cell.",
+"trick": "Single Conv with a 3x3 kernel encoding the pattern stamps all cells simultaneously; no loops or Where needed.",
+"key_ops": [
+"Conv"
+],
+"cost": 900.0
+},
+"283": {
+"family": "recolor",
+"rule": "Recolor each contiguous rectangle of 5s: border cells become 4, corner cells become 1, interior becomes 2.",
+"trick": "Single Conv with a position-sensitive kernel encodes border distance via neighbor counts; outputs the layered recoloring in one pass.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"284": {
+"family": "in_place_transform",
+"rule": "Two colored dots each emit rays toward the midpoint between them, forming a symmetrical cross meeting in the middle.",
+"trick": "ArgMax finds dot positions; GatherElements samples row/col; GreaterOrEqual/LessOrEqual/And draw per-color half-rays; Where composites final output.",
+"key_ops": [
+"ArgMax",
+"GatherElements",
+"GreaterOrEqual",
+"LessOrEqual",
+"Where"
+],
+"cost": 62853.0
+},
+"285": {
+"family": "in_place_transform",
+"rule": "Fill enclosed regions of a maze-like grid, propagating colors from seeds through corridors using directional neighbor checks.",
+"trick": "Pad+Slice extracts 4-directional neighbors; iterative And/Or/Where gates flood-fill; MaxPool finds local region maxima; ScatterElements writes results back.",
+"key_ops": [
+"Pad",
+"Slice",
+"MaxPool",
+"ScatterElements",
+"Where"
+],
+"cost": 425160.0
+},
+"286": {
+"family": "in_place_transform",
+"rule": "Fill empty (0) cells reachable from a colored seed via corridors defined by 8 (wall), using alternating colors 1 and 4 as checkerboard.",
+"trick": "Repeated MaxPool+Min chains propagate distance-parity from seed; Conv computes neighbor sum; Equal+Pad finalize checkerboard fill into open corridor cells.",
+"key_ops": [
+"MaxPool",
+"Min",
+"Conv",
+"Gather",
+"Pad"
+],
+"cost": null
+},
+"287": {
+"family": "symmetry_repair",
+"rule": "Restore 4-fold rotational symmetry: replace a corrupted quadrant with the median of the other three symmetric counterparts.",
+"trick": "Slice extracts quadrants; Max picks majority-of-three consistent value; Or/And composites corrected quadrant back; ArgMax identifies which quadrant is asymmetric.",
+"key_ops": [
+"Slice",
+"ArgMax",
+"Max",
+"Or",
+"Pad"
+],
+"cost": null
+},
+"288": {
+"family": "in_place_transform",
+"rule": "Reflect the bottom row's pattern upward diagonally, placing copies at mirrored positions determined by non-background cells.",
+"trick": "16 Conv kernels detect neighbor configurations for diagonal reflection directions; CumSum indexes rows; Sum of Conv responses selects which cells get reflected values.",
+"key_ops": [
+"Conv",
+"CumSum",
+"ReduceMax",
+"Where",
+"Sub"
+],
+"cost": 31807.0
+},
+"289": {
+"family": "scale_or_tile",
+"rule": "Scale each cell 2x2, then conditionally swap rows and columns based on the count of nonzero cells in the input.",
+"trick": "MatMul performs the 2x-scaling via outer-product expansion; Transpose swaps axes; And/Less/Greater gates select orientation by nonzero count.",
+"key_ops": [
+"MatMul",
+"Transpose",
+"Reshape",
+"Greater",
+"And"
+],
+"cost": 22462.0
+},
+"290": {
+"family": "downsample_or_crop",
+"rule": "Crop and extract the small colored rectangle from a large canvas, then invert its layer order (border color becomes fill, fill becomes border).",
+"trick": "Conv detects rectangle boundary; ArgMax finds bounding box; Gather+Slice crops region; Equal+Where swaps inner and outer colors.",
+"key_ops": [
+"Conv",
+"ArgMax",
+"Gather",
+"Slice",
+"Where"
+],
+"cost": 11708.0
+},
+"291": {
+"family": "downsample_or_crop",
+"rule": "Select the single colored rectangle with the largest area (width x height) from among several scattered rectangles.",
+"trick": "ArgMax on row/col ReduceMax finds bounding extents per color; Mul computes area; ArgMax on areas picks winner; Equal+Where isolates its color value.",
+"key_ops": [
+"ArgMax",
+"ReduceMax",
+"Mul",
+"Equal",
+"Where"
+],
+"cost": 4327.0
+},
+"292": {
+"family": "fill_with_new_color",
+"rule": "Mark every third occurrence of a repeating diagonal stripe intersection with color 6, leaving others as original color 4.",
+"trick": "Two Conv kernels detect diagonal stripe intersections; Mul combines responses; Sum thresholds every-third-hit; Pad handles boundary.",
+"key_ops": [
+"Conv",
+"Mul",
+"Sum",
+"Slice",
+"Pad"
+],
+"cost": 6305.0
+},
+"293": {
+"family": "in_place_transform",
+"rule": "Where a horizontal stripe and vertical stripe cross, replace the crossing cells with each stripe's own color (stripes dominate their intersections).",
+"trick": "Conv detects stripe orientations; Equal chains identify which stripe color occupies each band; And/Concat assigns each cell to column-stripe or row-stripe color at intersections.",
+"key_ops": [
+"Conv",
+"Equal",
+"And",
+"Concat",
+"Pad"
+],
+"cost": 23931.0
+},
+"294": {
+"family": "fill_with_new_color",
+"rule": "Flood-fill the interior of each rectangle of 5s with color 2, leaving the border row/column as 5.",
+"trick": "Single Conv with a border-detection kernel identifies interior cells (all 4 neighbors are 5); outputs new color 2 in one pass.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"295": {
+"family": "expand",
+"rule": "Expand 1-row input into N rows: row i has (initial_count + i) leading nonzero values, growing a staircase.",
+"trick": "Conv counts leading nonzeros; Less/Where cascade builds cumulative mask per row; Mul+Sum assembles staircase without explicit loop.",
+"key_ops": [
+"Conv",
+"ReduceSum",
+"Less",
+"Where",
+"Mul"
+],
+"cost": 12190.0
+},
+"296": {
+"family": "downsample_or_crop",
+"rule": "Merge left and right halves of a symmetric 5xW grid by OR-max into a single 3x3 pattern, dropping empty center column.",
+"trick": "Six Slices carve left/right quadrants; Max collapses symmetric halves; ReduceMax + Sub strips border, Pad fixes shape.",
+"key_ops": [
+"Slice",
+"Max",
+"ReduceMax",
+"Sub",
+"Concat"
+],
+"cost": 2947.0
+},
+"297": {
+"family": "fill_pattern",
+"rule": "Fill zero rows below a header by cycling each column color from row 0, repeating the pattern with period = len(row 0).",
+"trick": "Div+Floor computes row-phase; Equal selects column color for each blank row; Where fills zeros while preserving header rows.",
+"key_ops": [
+"Div",
+"Floor",
+"Equal",
+"Where",
+"ReduceSum"
+],
+"cost": 9171.0
+},
+"298": {
+"family": "in_place_transform",
+"rule": "Rotate concentric rectangular rings inward by one level: outermost ring color becomes innermost, shifting all layers outward.",
+"trick": "ArgMax on flattened rows/cols finds ring boundaries; Mul+Add scales ring index; Gather picks shifted color per cell.",
+"key_ops": [
+"ArgMax",
+"Gather",
+"Reshape",
+"Where",
+"Mul"
+],
+"cost": 12352.0
+},
+"299": {
+"family": "fill_with_new_color",
+"rule": "Extend two crossing lines (one horizontal, one vertical) across full grid; fill intersection with color 4.",
+"trick": "ReduceMax per row/col detects lines; And/Or propagates them across full grid; Cast combines into four-quadrant fill with color 4 at intersection.",
+"key_ops": [
+"ReduceMax",
+"And",
+"Or",
+"Not",
+"Cast"
+],
+"cost": 1706.0
+},
+"300": {
+"family": "downsample_or_crop",
+"rule": "Among multiple colored objects in the input, extract the largest (most cells) object's bounding box as the output grid.",
+"trick": "ReduceSum counts cells per color; ArgMax picks largest; Clip+Gather computes tight bounding box corners; second ArgMax/Gather crops the region.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"Gather",
+"Clip",
+"Cast"
+],
+"cost": 14751.0
+},
+"301": {
+"family": "sort",
+"rule": "Sort horizontal color runs by length ascending, gravity-align them to bottom-right, preserving longest run at bottom.",
+"trick": "ReduceMax finds run lengths; Less+Cast ranks them; Sub+Abs computes right-aligned offset; Mul positions each run in output row.",
+"key_ops": [
+"ReduceMax",
+"ReduceSum",
+"Less",
+"Sub",
+"Mul"
+],
+"cost": 35571.0
+},
+"302": {
+"family": "fill_with_new_color",
+"rule": "Fill interior of each closed rectangular 5-border with a color: 1x1 interior gets color 6, larger interiors get color 7 or 8 by size.",
+"trick": "MaxPool (multiple kernel sizes) erodes/dilates border mask; And+Not chains isolate interiors by size; color assigned via Or of size-specific masks.",
+"key_ops": [
+"MaxPool",
+"And",
+"Not",
+"Or",
+"Cast"
+],
+"cost": 7796.0
+},
+"303": {
+"family": "fill_with_new_color",
+"rule": "Identify fully-zero columns and replace them with color 2, keeping all other cells unchanged.",
+"trick": "Conv with column kernel computes column sums; ReduceSum+Greater flags zero columns; single Where substitutes color 2 in those columns.",
+"key_ops": [
+"Conv",
+"ReduceSum",
+"Greater",
+"And",
+"Where"
+],
+"cost": 10581.0
+},
+"304": {
+"family": "scale_or_tile",
+"rule": "Place 3x3 input on diagonal blocks of 9x9 output: each cell (i,j) of input places a 3x3 copy at block (i,j) if on diagonal, else zeros.",
+"trick": "Four MatMuls build outer-product block placement; Sign+Sub generates diagonal selector mask; Mul zeros off-diagonal blocks cheaply.",
+"key_ops": [
+"MatMul",
+"Sign",
+"Mul",
+"Sub",
+"Cast"
+],
+"cost": 10279.0
+},
+"305": {
+"family": "inpaint",
+"rule": "Restore a corrupted diagonal color-cycle grid: each cell (r,c) should equal ((r+c) mod period) + 1, inferred from intact cells.",
+"trick": "ReduceMax finds period; Mod computes expected value per cell; Equal mask needs only 4 ops total \u2014 no Where needed, Mod directly gives answer.",
+"key_ops": [
+"ReduceMax",
+"Mod",
+"Equal",
+"Mul",
+"Pad"
+],
+"cost": 3952.0
+},
+"306": {
+"family": "in_place_transform",
+"rule": "Overlay a tiled symmetry pattern on a sparse grid: for each nonzero cell, stamp a fixed neighborhood template at its position.",
+"trick": "14 Slices extract sub-patterns; Or chains merge them; Tile replicates a base kernel; And+ReduceSum masks by input nonzeros.",
+"key_ops": [
+"Slice",
+"Or",
+"Tile",
+"And",
+"Concat"
+],
+"cost": 64442.0
+},
+"307": {
+"family": "scale_or_tile",
+"rule": "Scale every cell 2x in both dimensions: each input pixel becomes a 2x2 block in the output.",
+"trick": "Single ConvTranspose with stride=2 and identity-style kernel achieves nearest-neighbor 2x upscale in one op, zero extra params.",
+"key_ops": [
+"ConvTranspose"
+],
+"cost": 40.0
+},
+"308": {
+"family": "downsample_or_crop",
+"rule": "Detect all distinct colored cross/bracket patterns scattered on background; collapse their bounding boxes into one compact output grid.",
+"trick": "ReduceMin/ReduceMax find per-pattern bounding box edges; Equal+And+Or identify pattern corners; Where composites extracted patterns into output.",
+"key_ops": [
+"ReduceMin",
+"ReduceMax",
+"Equal",
+"And",
+"Where"
+],
+"cost": 21799.0
+},
+"309": {
+"family": "recolor",
+"rule": "Replace color 7 with color 5; all other colors unchanged.",
+"trick": "Single Gather on a 10-element palette LUT maps every pixel in one op; no Where needed.",
+"key_ops": [
+"Gather"
+],
+"cost": 10.0
+},
+"310": {
+"family": "downsample_or_crop",
+"rule": "Extract the unique color sequence from the repeating row; build a 7x7 bordered matrix with sequence as interior row/col labels and pairwise maxima in interior cells.",
+"trick": "ArgMax chain extracts sequence positions; pairwise ReduceMax/ArgMax fill interior; Pad adds border; many Reshape/Cast bridge shapes.",
+"key_ops": [
+"ArgMax",
+"ReduceMax",
+"Where",
+"Pad",
+"Gather"
+],
+"cost": 25739.0
+},
+"311": {
+"family": "reflect",
+"rule": "Mirror-reflect the 3xN input horizontally and concatenate, producing a 3x2N palindrome.",
+"trick": "Single Gather indexes columns in reversed+original order from a precomputed 30-element index table, producing the reflected concatenation in one op.",
+"key_ops": [
+"Gather"
+],
+"cost": 30.0
+},
+"312": {
+"family": "recolor",
+"rule": "Replace every cell of color 5 with the value from the leftmost column of that row; zeros and other non-5 colors stay unchanged.",
+"trick": "Slice extracts col-0 as a row-label vector; Greater detects 5s; Where swaps 5-cells with the broadcast row label.",
+"key_ops": [
+"Slice",
+"Greater",
+"Where"
+],
+"cost": 5706.0
+},
+"313": {
+"family": "pattern_fill",
+"rule": "Extend the checkerboard pattern (two colors) to fill the full grid, erasing the solid-color border/margin region.",
+"trick": "Slice extracts the checkerboard tile; Mul chains produce (i+j)%2 parity masks; Where selects between the two checkerboard colors across the full grid.",
+"key_ops": [
+"Slice",
+"Mul",
+"Add",
+"Where",
+"ReduceMax"
+],
+"cost": 62782.0
+},
+"314": {
+"family": "symmetry",
+"rule": "Propagate rare marker colors (non-0, non-1) to their matching row or column across the tiled grid, enforcing symmetry within each tile region.",
+"trick": "Single Conv with a 500-element weight tensor encodes all tile-region symmetry relationships in one convolution pass over the full 8x8 grid.",
+"key_ops": [
+"Conv"
+],
+"cost": 500.0
+},
+"315": {
+"family": "scale_or_tile",
+"rule": "Scale 3x3 input to 9x9; place original patch at position determined by the location of the nonzero corner cell, rest is zeros.",
+"trick": "ConvTranspose upscales; ReduceSum+Sub locate the dominant nonzero corner; Pad positions the patch; Tile+Mul zeros the remainder.",
+"key_ops": [
+"ConvTranspose",
+"ReduceSum",
+"Sub",
+"Pad",
+"Tile"
+],
+"cost": 3387.0
+},
+"316": {
+"family": "downsample_or_crop",
+"rule": "Collect scattered nonzero values from a 10x10 sparse grid and sort them into a 3x3 output by descending row then ascending column position.",
+"trick": "Nine Equal+And+ReduceSum chains count each color's pixels; Conv detects nonzero positions; ArgMax pairs extract sorted coordinates; Concat assembles the 3x3 result.",
+"key_ops": [
+"Equal",
+"And",
+"ReduceSum",
+"ArgMax",
+"Conv"
+],
+"cost": 3902.0
+},
+"317": {
+"family": "expand",
+"rule": "Replace each nonzero (5) cell with a filled 3x3 block of 1s centered on that cell; background stays 0.",
+"trick": "Single Conv with a 900-element all-ones 3x3 kernel (one output channel per input cell) stamps a 3x3 footprint at every nonzero location in one pass.",
+"key_ops": [
+"Conv"
+],
+"cost": 900.0
+},
+"318": {
+"family": "combine",
+"rule": "Combine two halves of a 9-row grid split by a separator row: where both halves are nonzero output 3, else 0.",
+"trick": "Slice extracts the upper and lower halves around the separator; Sub+Mul compute intersection; Sum+Concat with Pad produce the result; no learned constants.",
+"key_ops": [
+"Slice",
+"Sub",
+"Mul",
+"Sum",
+"Concat"
+],
+"cost": 739.0
+},
+"319": {
+"family": "downsample_or_crop",
+"rule": "Detect the tiling period of the large uniform grid and summarize the unique tile as a small NxM output, recoloring with a new color marker for the border.",
+"trick": "OneHot+Conv detect periodicities; ArgMax+LessOrEqual find tile boundaries; ConvTranspose reconstructs; multiple ReduceMax/ArgMax chain extracts the canonical tile.",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"OneHot",
+"ArgMax",
+"ReduceMax"
+],
+"cost": 33508.0
+},
+"320": {
+"family": "fill_with_new_color",
+"rule": "Color 2 cells in the bottom-left triangle region with 8; specifically, cells below the staircase frontier of column heights.",
+"trick": "CumSum along columns tracks cumulative fill depth; ReduceSum counts column heights; LessOrEqual+And defines the below-frontier mask; Where swaps 2->8 there.",
+"key_ops": [
+"CumSum",
+"ReduceSum",
+"LessOrEqual",
+"And",
+"Slice"
+],
+"cost": 3013.0
+},
+"321": {
+"family": "overlay",
+"rule": "Three panels of 4x4 are separated by column-2 dividers; overlay them by taking the nonzero value at each cell position across all three panels.",
+"trick": "Six Conv ops (one per panel channel) extract and sum panel contributions; Slice separates the three regions; Sub+Mul zero-masks each panel before Sum.",
+"key_ops": [
+"Slice",
+"Conv",
+"Sub",
+"Mul",
+"Sum"
+],
+"cost": 5411.0
+},
+"322": {
+"family": "rearrange_or_fill",
+"rule": "Propagate each cell's nonzero value rightward and downward using cumulative max, filling zeros with the running max in both directions.",
+"trick": "MaxPool with appropriate stride/padding computes running max; ReduceMax collapses to axis-aligned running max; Sub+Concat reconstruct the fully propagated grid.",
+"key_ops": [
+"MaxPool",
+"ReduceMax",
+"Sub",
+"Concat",
+"Pad"
+],
+"cost": 867.0
+},
+"323": {
+"family": "fill_with_new_color",
+"rule": "From the single 8's position, stamp a fixed L-shaped pattern of 5s repeating diagonally up-right, preserving the 8.",
+"trick": "Conv kernel encodes the fixed multi-cell 5-stamp; Or/And/Not composite the stamp onto the 8 mask without overwriting it.",
+"key_ops": [
+"Conv",
+"Or",
+"And",
+"Not",
+"Cast"
+],
+"cost": 4532.0
+},
+"324": {
+"family": "in_place_transform",
+"rule": "Find the unique marker cell inside a two-color rectangle grid; draw diagonal rays from both marker and a second anchor, coloring by source.",
+"trick": "ArgMax locates marker; ConvTranspose upsamples diagonal ray mask; Einsum computes outer-product index masks for each of 4 diagonal directions.",
+"key_ops": [
+"ArgMax",
+"ConvTranspose",
+"Einsum",
+"Where",
+"Conv"
+],
+"cost": 48670.0
+},
+"325": {
+"family": "downsample_or_crop",
+"rule": "Multiple scattered same-shape blobs; output the canonical NxN blob shape as an identity-like binary matrix.",
+"trick": "Two Conv passes detect blob extents; multiple Equal+And chains vote on canonical shape; Div normalizes to output size.",
+"key_ops": [
+"Conv",
+"Equal",
+"And",
+"ReduceSum",
+"Div"
+],
+"cost": null
+},
+"326": {
+"family": "downsample_or_crop",
+"rule": "Input tiles a small pattern across the whole grid; output is the top-left minimal tile (2x2).",
+"trick": "Zero-constant Slice crops top-left 2x2; Pad rounds to output shape. No learned weights needed.",
+"key_ops": [
+"Slice",
+"Pad"
+],
+"cost": 160.0
+},
+"327": {
+"family": "scale_or_tile",
+"rule": "3x3 input scaled 2x; each column of nonzero values is shifted one row down per column step, creating a staircase diagonal band.",
+"trick": "Eight Pads create offset copies of each column-slice; three Sum ops accumulate shifted bands; ReduceMax merges overlaps.",
+"key_ops": [
+"Pad",
+"Sum",
+"ReduceMax",
+"Slice",
+"Mul"
+],
+"cost": 7538.0
+},
+"328": {
+"family": "in_place_transform",
+"rule": "Two colored markers at distinct positions; draw 4 axis-aligned and diagonal rays outward from each, colored by marker color.",
+"trick": "GatherND fetches both marker positions; comparison chains (Greater/Less/GreaterOrEqual) determine per-cell ray membership; Where selects color.",
+"key_ops": [
+"GatherND",
+"Greater",
+"Less",
+"Where",
+"Conv"
+],
+"cost": 67093.0
+},
+"329": {
+"family": "clear_colors",
+"rule": "Keep only cells belonging to the single most-populated column; zero out all other cells.",
+"trick": "ReduceSum finds per-column counts; ReduceMax+Sub+Relu isolates the max column; Mul broadcast-masks non-winning columns to zero.",
+"key_ops": [
+"ReduceSum",
+"ReduceMax",
+"Sub",
+"Relu",
+"Mul"
+],
+"cost": 10260.0
+},
+"330": {
+"family": "recolor",
+"rule": "Recolor each connected blob of 5s: larger blobs become 2, smaller blobs become 1, background stays 0.",
+"trick": "Four MaxPool passes at different scales measure blob extent; ScatterND writes color decisions; Gather does LUT recolor in one op.",
+"key_ops": [
+"MaxPool",
+"ScatterND",
+"Gather",
+"Where",
+"Equal"
+],
+"cost": 17737.0
+},
+"331": {
+"family": "fill_with_new_color",
+"rule": "Each isolated 1 gets a fixed 4-directional colored cross (colors 2,6,7,8) stamped around it; 1 stays.",
+"trick": "Single Conv with a 910-element kernel encodes the entire multi-color cross pattern as a multichannel output collapsed to the output grid.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"332": {
+"family": "fill_with_new_color",
+"rule": "Recolor the last 5 in each diagonal (anti-diagonal) to 3; earlier 5s on the same diagonal stay as 5.",
+"trick": "Mod+Sub computes anti-diagonal index per cell; OneHot marks the terminal position per diagonal; Where replaces those 5s with 3.",
+"key_ops": [
+"Mod",
+"OneHot",
+"Conv",
+"Where",
+"ReduceSum"
+],
+"cost": 7842.0
+},
+"333": {
+"family": "rearrange_or_fill",
+"rule": "A 2x2 block anchors the grid; each isolated colored cell shoots a ray toward the block along its row or column, stopping at the block edge.",
+"trick": "Eight CumSum passes build running masks in 4 directions from the block; Where composites each color's ray onto the output.",
+"key_ops": [
+"CumSum",
+"Less",
+"Where",
+"Mul",
+"Equal"
+],
+"cost": 24585.0
+},
+"334": {
+"family": "downsample_or_crop",
+"rule": "5x5 binary grid \u2192 3x3 output: each output cell is 5 if the corresponding row/column has more nonzero cells than others, else 0.",
+"trick": "ReduceSum collapses rows/cols; two Greater thresholds decide which rows/cols are 'active'; Where maps active intersections to color 5.",
+"key_ops": [
+"ReduceSum",
+"Greater",
+"Where",
+"Slice",
+"Concat"
+],
+"cost": 572.0
+},
+"335": {
+"family": "fill_with_new_color",
+"rule": "Two markers (8 and 2) on blank grid; draw an L-shaped path of 4s connecting them via their shared row then column.",
+"trick": "MatMul computes outer-product row/column masks from marker positions; Clip+Abs builds the rectangular path; Max merges both L-arms.",
+"key_ops": [
+"MatMul",
+"Abs",
+"Clip",
+"Max",
+"Where"
+],
+"cost": 19950.0
+},
+"336": {
+"family": "fill_with_new_color",
+"rule": "Rectangle of 5s has one gap in a wall; fill interior with 8 and extend an 8 ray outward through the gap to the grid border.",
+"trick": "21 Slice+Pad+Or passes iteratively flood-fill the interior and gap ray; Not detects the gap; ReduceMax confirms enclosed region.",
+"key_ops": [
+"Slice",
+"Pad",
+"Or",
+"Not",
+"ReduceMax"
+],
+"cost": 4827.0
+},
+"337": {
+"family": "recolor",
+"rule": "Swap color 5 and color 8 everywhere; all other colors unchanged.",
+"trick": "Single Gather with a 10-element LUT remaps the full color space; index is pixel value, output is remapped color.",
+"key_ops": [
+"Gather"
+],
+"cost": 10.0
+},
+"338": {
+"family": "recolor",
+"rule": "Replace each solid-border rectangle of color 2 with its hollow interior region filled with color 3, erasing the border.",
+"trick": "Chained MaxPool dilations detect interior of closed rectangle; Where chain writes 3 inside, 0 on border; Concat assembles final grid.",
+"key_ops": [
+"MaxPool",
+"Where",
+"ReduceSum",
+"Cast",
+"Concat"
+],
+"cost": 45016.0
+},
+"339": {
+"family": "reshape_mixed",
+"rule": "Output a 1-row grid repeating the nonzero color once per nonzero cell in the input.",
+"trick": "ReduceSum counts nonzero cells; ArgMax finds the nonzero color; OneHot+Gather constructs a row of that length; Pad finalizes shape.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"OneHot",
+"Gather",
+"Pad"
+],
+"cost": 884.0
+},
+"340": {
+"family": "clear_colors",
+"rule": "Cells that match a border color but are inside the border move to touch their border wall; others cleared.",
+"trick": "ReduceSum+Equal detect which stray interior pixels match each border color; ArgMax picks dominant axis; Where+OneHot+Pad repositions each pixel to its wall.",
+"key_ops": [
+"ReduceSum",
+"Equal",
+"ArgMax",
+"Where",
+"OneHot"
+],
+"cost": 49142.0
+},
+"341": {
+"family": "fill_with_new_color",
+"rule": "Fill the rectangular gap between two non-overlapping colored rectangles with color 8 at their column/row intersection.",
+"trick": "MatMul projects each rectangle's column and row spans; And intersects spans of both rects; Where writes 8 into the gap region.",
+"key_ops": [
+"MatMul",
+"ReduceMax",
+"And",
+"Where",
+"Reshape"
+],
+"cost": 12410.0
+},
+"342": {
+"family": "rearrange_or_fill",
+"rule": "There is a 2x2 block of 8s; four singleton colors approach from each cardinal direction. Move each singleton to the adjacent corner of the 2x2 block.",
+"trick": "Conv kernels locate the 2x2 anchor and singletons; ReduceSum+Less/Greater detect which quadrant each singleton belongs to; Where repositions each to the nearest 2x2 corner.",
+"key_ops": [
+"Conv",
+"ReduceSum",
+"Where",
+"And",
+"Less"
+],
+"cost": 11613.0
+},
+"343": {
+"family": "rearrange_or_fill",
+"rule": "Repeat a detected tile pattern rightward to fill the full row width of the grid.",
+"trick": "Conv detects tile period; Gather extracts one tile period; repeated Mul+Sub+And checks fill positions; Sum+OneHot+Pad writes repeated tile across columns.",
+"key_ops": [
+"Conv",
+"Gather",
+"Mul",
+"OneHot",
+"Pad"
+],
+"cost": 27456.0
+},
+"344": {
+"family": "recolor",
+"rule": "Where color 3 and color 2 are orthogonally adjacent, replace both with color 8; isolated 2 or 3 stay or are cleared.",
+"trick": "Single Conv with a large weight kernel (910 init_elems) detects adjacent 3+2 pairs and writes 8 at that location in one pass.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"345": {
+"family": "rearrange_or_fill",
+"rule": "Each column with a 2 in the bottom row extends the 2 upward through the full column; 5 markers stay in place.",
+"trick": "Repeated Slice+Cast+Mul+Sub+Pad+Add pipeline per column broadcasts the bottom-row 2 value upward; Concat assembles columns.",
+"key_ops": [
+"Slice",
+"Mul",
+"Sub",
+"Pad",
+"Add"
+],
+"cost": 11716.0
+},
+"346": {
+"family": "downsample_or_crop",
+"rule": "Output the single color value that appears most frequently outside the 3x3 bordered region.",
+"trick": "AveragePool+ReduceMax locates the bordered region; ReduceSum counts color frequencies outside it; ArgMax selects dominant color; OneHot+Pad formats 1x1 output.",
+"key_ops": [
+"AveragePool",
+"ReduceSum",
+"ArgMax",
+"OneHot",
+"Pad"
+],
+"cost": 9092.0
+},
+"347": {
+"family": "downsample_or_crop",
+"rule": "Merge two side-by-side same-shape panels by OR-ing their nonzero masks; output single panel with color 6 where either panel had nonzero.",
+"trick": "Slice splits left/right halves; Cast to bool; Or combines masks; Conv+Pad recolors combined mask to 6.",
+"key_ops": [
+"Slice",
+"Cast",
+"Or",
+"Conv",
+"Pad"
+],
+"cost": 647.0
+},
+"348": {
+"family": "fill_with_new_color",
+"rule": "Draw a diagonal fan of 8s radiating upward-left from the end of a vertical 7-line, symmetric about the line's column.",
+"trick": "ReduceMax finds line column and top; Abs+GreaterOrEqual+Floor computes diagonal distance mask; And+Not compose the fan shape; Concat+Pad write result.",
+"key_ops": [
+"ReduceMax",
+"Abs",
+"GreaterOrEqual",
+"And",
+"Pad"
+],
+"cost": 7207.0
+},
+"349": {
+"family": "fill_with_new_color",
+"rule": "Surround each 9-colored rectangle with a 1-cell border of 3; extend a column of 1s downward below each rectangle.",
+"trick": "Conv detects rectangle interior; ConvTranspose dilates to add border of 3; second ConvTranspose extends 1-column below; And+Not masks combined.",
+"key_ops": [
+"Conv",
+"ConvTranspose",
+"And",
+"Not",
+"Concat"
+],
+"cost": 44079.0
+},
+"350": {
+"family": "fill_with_new_color",
+"rule": "Draw horizontal and vertical lines of 8 connecting pairs of 1-colored dots that share a row or column.",
+"trick": "Four MaxPool passes (horizontal and vertical dilation in both directions) expand each dot; And of opposing dilations finds segment between paired dots; Where writes 8.",
+"key_ops": [
+"MaxPool",
+"Cast",
+"And",
+"Or",
+"Where"
+],
+"cost": 19830.0
+},
+"351": {
+"family": "downsample_or_crop",
+"rule": "Extract the 5x5 center quadrant of a 4-quadrant symmetric 16x16 grid, removing the outer symmetric border.",
+"trick": "ArgMax on each axis finds the bounding box of the inner region; two Gather ops crop it; Pad frames result.",
+"key_ops": [
+"ArgMax",
+"ReduceMax",
+"Gather",
+"Slice",
+"Pad"
+],
+"cost": 11128.0
+},
+"352": {
+"family": "fill_with_new_color",
+"rule": "Fill cells with 1 within a rectangular region bounded by two color-2 anchor cells, leaving cells below the lower anchor unchanged.",
+"trick": "Single large Conv kernel encodes spatial proximity/bounding logic for all output cells in one learned weight tensor; no branching ops needed.",
+"key_ops": [
+"Conv"
+],
+"cost": 910.0
+},
+"353": {
+"family": "in_place_transform",
+"rule": "Slide the lone nonzero non-background cell horizontally to be adjacent to the fixed color-4 cell in the same row.",
+"trick": "ReduceSum + Sign detects row/col occupancy; Xor + And computes target slot; Concat + Pad assembles output without explicit loops.",
+"key_ops": [
+"ReduceSum",
+"Sign",
+"Xor",
+"And",
+"Concat"
+],
+"cost": 5411.0
+},
+"354": {
+"family": "recolor",
+"rule": "Recolor each connected rectangular blob of 5s with the nearest single-pixel color marker from the top row.",
+"trick": "Four MaxPool passes at different scales propagate marker colors spatially; Mul gates each blob region; Or merges recolored blobs back.",
+"key_ops": [
+"MaxPool",
+"Mul",
+"Greater",
+"Or",
+"Gather"
+],
+"cost": 17007.0
+},
+"355": {
+"family": "downsample_or_crop",
+"rule": "Output a 1x1 grid whose value is the number of distinct colored regions (quadrants) in the input.",
+"trick": "ArgMax locates region boundaries; MatMulInteger counts outlier pixels per region; Where selects the answer scalar; Pad wraps to 1x1.",
+"key_ops": [
+"ArgMax",
+"MatMulInteger",
+"Where",
+"ReduceMax",
+"Pad"
+],
+"cost": 11795.0
+},
+"356": {
+"family": "rearrange_or_fill",
+"rule": "Connect pairs of 8-valued anchor cells with a straight line of 8s along their shared row or column.",
+"trick": "CumSum in both axes marks spans between pairs; And + Or of row/column masks selects exactly the connecting segment pixels.",
+"key_ops": [
+"CumSum",
+"And",
+"Or",
+"Not",
+"ReduceSum"
+],
+"cost": 5001.0
+},
+"357": {
+"family": "recolor",
+"rule": "Fill the grid with a diagonal checkerboard of colors 1 and 8, period determined by grid width.",
+"trick": "Floor(Div) on coordinate arithmetic computes diagonal stripe parity; And gates produce two complementary masks for the two colors.",
+"key_ops": [
+"Div",
+"Floor",
+"Sub",
+"And",
+"Concat"
+],
+"cost": 6572.0
+},
+"358": {
+"family": "in_place_transform",
+"rule": "Extend a cross-shaped multi-color arm pattern outward from its center cell, tiling the arm sequence along both axes across the full grid.",
+"trick": "Conv detects center; ArgMax finds arm offsets; Gather selects arm color sequence; modular arithmetic via Sub+Div+Cast indexes repeating sequence.",
+"key_ops": [
+"Conv",
+"ArgMax",
+"Gather",
+"Mul",
+"Where"
+],
+"cost": 41676.0
+},
+"359": {
+"family": "clear_colors",
+"rule": "Remove noise pixels that differ from their column's dominant color, replacing them with the majority color of that column.",
+"trick": "ReduceSum counts per-color per-column frequency; ArgMax finds dominant color per column; Where replaces minority pixels; Equal reconstructs clean grid.",
+"key_ops": [
+"ReduceSum",
+"ArgMax",
+"ReduceMax",
+"Where",
+"Equal"
+],
+"cost": 20542.0
+},
+"360": {
+"family": "downsample_or_crop",
+"rule": "Split input at a vertical color-5 divider; mirror the right half onto the left, then output only the merged left half.",
+"trick": "Four Slice ops isolate left/right halves around divider column; ReduceMax merges; Sub+Mul normalize; Pad finalizes half-width output.",
+"key_ops": [
+"Slice",
+"ReduceMax",
+"Sub",
+"Mul",
+"Pad"
+],
+"cost": 8426.0
+},
+"361": {
+"family": "rearrange_or_fill",
+"rule": "Reflect isolated outlier pixels across the axes of the main cross/shape into symmetrically placed positions.",
+"trick": "AveragePool + Conv detect shape center and outlier locations; MatMul computes reflected coordinates; Max merges original and reflected cells.",
+"key_ops": [
+"Conv",
+"AveragePool",
+"MatMul",
+"Max",
+"Where"
+],
+"cost": 15493.0
+},
+"362": {
+"family": "clear_colors",
+"rule": "Move the cross formed by the dominant color to touch the corner closest to the noise pixels, removing the noise.",
+"trick": "ArgMax finds cross row/column and noise cluster centroid; Sub+Equal reposition the cross; ReduceMax computes new intersection; Where clears noise.",
+"key_ops": [
+"ArgMax",
+"ReduceMax",
+"Equal",
+"Where",
+"Sub"
+],
+"cost": 11939.0
+},
+"363": {
+"family": "rearrange_or_fill",
+"rule": "Place color-2 at every zero cell that is diagonally adjacent to a 5-cell but not orthogonally adjacent to any 5-cell.",
+"trick": "Six Conv kernels separately detect diagonal vs orthogonal 5-neighbors; And/Not/Or logic selects pure-diagonal-neighbor zeros for 2-fill.",
+"key_ops": [
+"Conv",
+"And",
+"Not",
+"Or",
+"ConvTranspose"
+],
+"cost": 87112.0
+},
+"364": {
+"family": "recolor",
+"rule": "Recolor each closed rectangular loop of 3s with a distinct color (1, 2, 6, ...) based on its size or position.",
+"trick": "MaxPool flood-fills interiors; ScatterND writes per-component color; Gather + Where assigns colors; Equal+And classifies loops by enclosed area.",
+"key_ops": [
+"MaxPool",
+"ScatterND",
+"Where",
+"Equal",
+"Gather"
+],
+"cost": 76538.0
+},
+"365": {
+"family": "downsample_or_crop",
+"rule": "Locate the rectangular object with the most non-background 5-cells (2 colors); output is that object's bounding box cropped out.",
+"trick": "CumSum-based row/col bounding-box finder (21x CumSum + Equal masks) replaces explicit argmin/argmax; MatMul crops the region. No Gather LUT.",
+"key_ops": [
+"CumSum",
+"Equal",
+"Mul",
+"MatMul",
+"ReduceSum"
+],
+"cost": 26278.0
+},
+"366": {
+"family": "downsample_or_crop",
+"rule": "Grid split by color into two halves; locate a marked pattern in one half and stamp it (recolored) at matching positions in the other half, output the marked half.",
+"trick": "MaxPool dilates shape detections; ScatterND writes detected pattern positions; ArgMax+Gather pick best-matching color for each stamp; Where selects final values.",
+"key_ops": [
+"MaxPool",
+"Where",
+"ScatterND",
+"ArgMax",
+"Conv"
+],
+"cost": 800140.0
+},
+"367": {
+"family": "fill_with_new_color",
+"rule": "Find all closed rectangular loops of color-5 lines; fill their interiors with color 4, and fill dangling half-open cells (one open side) with 4 as well.",
+"trick": "Four-direction MaxPool flood from border detects interior; CumSum along each axis computes bounding intervals; Gather-heavy LUT maps interior cell coordinates to fill value via ScatterND.",
+"key_ops": [
+"MaxPool",
+"CumSum",
+"Gather",
+"ScatterND",
+"Where"
+],
+"cost": 143603.0
+},
+"368": {
+"family": "clear_colors",
+"rule": "Find a multi-color template object (non-zero, non-5 region); replace every 5-filled rectangle with a copy of the template at that location.",
+"trick": "ArgMax finds template bounding box; Slice extracts template; MatMul+Transpose stamps it onto each 5-region detected by row/col ReduceSum; Pad finalizes output.",
+"key_ops": [
+"ArgMax",
+"Slice",
+"MatMul",
+"Mul",
+"Pad"
+],
+"cost": 30032.0
+},
+"369": {
+"family": "recolor",
+"rule": "Each 0-cell is recolored 1, 2, or 3 based on count of 0-neighbors (corners, edges, or isolated) using a neighborhood convolution.",
+"trick": "Two Conv ops compute neighbor sums; Sub+Relu chain thresholds into 3 buckets; Mul+Sum assembles final color value without any Where or Gather.",
+"key_ops": [
+"Conv",
+"Sub",
+"Relu",
+"Mul",
+"Sum"
+],
+"cost": 7329.0
+},
+"370": {
+"family": "in_place_transform",
+"rule": "A colored marker cell fires a diagonal trail that extends to the grid boundary, replicating the marker's pattern of 0-holes at each diagonal step.",
+"trick": "Gather+Clip+Reshape indexed offset chain emits up to 6 diagonal steps; Max accumulates each step; ReduceSum counts marker cells to set trail length; Pad outputs.",
+"key_ops": [
+"Gather",
+"Clip",
+"Reshape",
+"Max",
+"ReduceSum"
+],
+"cost": 108282.0
+},
+"371": {
+"family": "fill_with_new_color",
+"rule": "Compute the midpoint between exactly two marker-1 cells; place a cross (plus-sign) of color 3 centered at that midpoint.",
+"trick": "ReduceSum+Div computes centroid coordinates; Sub+Abs+Less tests Manhattan distance == 1 from centroid; single Where writes color 3. No Gather needed.",
+"key_ops": [
+"ReduceSum",
+"Div",
+"Sub",
+"Abs",
+"Where"
+],
+"cost": 7479.0
+},
+"372": {
+"family": "downsample_or_crop",
+"rule": "Grid is split by a row of 5s into top and bottom halves; merge halves by OR-ing nonzero cells (superimposing sparse dots from both halves) into one output.",
+"trick": "Three Slices extract top half, bottom half, and the divider row; Greater detects nonzero; single Where merges; Pad produces output. Ultra-minimal, 9 nodes total.",
+"key_ops": [
+"Slice",
+"Greater",
+"Where",
+"Pad",
+"Cast"
+],
+"cost": 7880.0
+},
+"373": {
+"family": "in_place_transform",
+"rule": "Interleave the two input rows so that odd columns get row-1 values and even columns get row-0 values, creating a checkerboard merge.",
+"trick": "Single GridSample with a fixed coordinate grid performs the interleave by sampling alternating row indices; Pad adjusts shape. Only 2 nodes, 3 initializers.",
+"key_ops": [
+"GridSample",
+"Pad"
+],
+"cost": 513.0
+},
+"374": {
+"family": "recolor",
+"rule": "Each vertical bar of 5s is recolored by its height rank: tallest bar gets color 1, next gets color 4, shortest gets color 2.",
+"trick": "8x MaxPool measures each bar's extent (height); ScatterND records bar positions; Gather+ReduceMax/ReduceMin rank heights; Where selects color per rank. No sort op needed.",
+"key_ops": [
+"MaxPool",
+"ScatterND",
+"Gather",
+"Where",
+"ReduceMax"
+],
+"cost": 13041.0
+},
+"375": {
+"family": "in_place_transform",
+"rule": "Find the single hole cell (value 0) in a grid otherwise filled with one color; zero out cells on its diagonals (Manhattan distance = Chebyshev distance > 0).",
+"trick": "ReduceSum+Cast computes hole coordinates; Sub+Abs distances along each axis; And on two Less comparisons selects diagonal cells; single Where writes zeros.",
+"key_ops": [
+"ReduceSum",
+"Sub",
+"Abs",
+"Less",
+"Where"
+],
+"cost": 10197.0
+},
+"376": {
+"family": "expand",
+"rule": "Each input row encodes a period (non-zero spacing); output repeats the input rows, expanding row-count based on row period derived from column nonzero counts.",
+"trick": "ReduceSum counts nonzero per row; Greater thresholds; Cast to index; two Gathers index a large precomputed LUT (901 elements) to select output rows. No tiling ops.",
+"key_ops": [
+"ReduceSum",
+"Greater",
+"Cast",
+"Gather"
+],
+"cost": 1539.0
+},
+"377": {
+"family": "downsample_or_crop",
+"rule": "Find the bounding box of a non-background pattern inside a large uniform grid; output a small canonical frame showing background border with pattern interior.",
+"trick": "ArgMax+Gather finds nonzero extent along each axis; Sub computes box dimensions; Less+And masks region; Conv detects pattern; Reshape+Concat builds output frame.",
+"key_ops": [
+"ArgMax",
+"Gather",
+"Sub",
+"Less",
+"Conv"
+],
+"cost": 33600.0
+},
+"378": {
+"family": "in_place_transform",
+"rule": "Detect a cross/L-shape enclosed by a border line; reflect the single interior colored marker diagonally out through the shape's open corner(s).",
+"trick": "ReduceMin/ReduceMax find bounding box of border; And chains test which quadrant is open; Sub+Where places reflected markers; 22 And ops encode all directional cases.",
+"key_ops": [
+"ReduceMin",
+"ReduceMax",
+"And",
+"Sub",
+"Where"
+],
+"cost": 39008.0
+},
+"379": {
+"family": "in_place_transform",
+"rule": "Each nonzero point on one side of a dividing line of 8s draws a cross: vertical trail to the 8-line and a 3x3 halo where it meets the line.",
+"trick": "MaxPool detects local neighborhood occupancy; multiple Conv kernels compute directional distances; cascaded Where composites the cross arms and halo onto the input.",
+"key_ops": [
+"MaxPool",
+"Conv",
+"Where",
+"ReduceSum",
+"Greater"
+],
+"cost": 71699.0
+},
+"380": {
+"family": "rearrange_or_fill",
+"rule": "Rotate the grid 90 degrees clockwise (transpose then flip), preserving the same palette.",
+"trick": "Single Transpose permutes axes; Slice trims to shape; Pad restores original dims \u2014 three ops total, zero learned weights.",
+"key_ops": [
+"Slice",
+"Transpose",
+"Pad"
+],
+"cost": 728.0
+},
+"381": {
+"family": "fill_with_new_color",
+"rule": "Fill the rectangular gap between two same-row-height 2-colored rectangles that face each other with color 9.",
+"trick": "MaxPool dilates each rectangle's mask; And of two dilated masks finds the enclosed gap region; Or/Not chain excludes original cells; color 9 written via Where.",
+"key_ops": [
+"MaxPool",
+"And",
+"Not",
+"Or",
+"Where"
+],
+"cost": 3496.0
+},
+"382": {
+"family": "in_place_transform",
+"rule": "Columns of 8s in the top row shift left by one column per segment delimited by 2-markers on the right edge, stepping columns downward.",
+"trick": "Gather selects column indices per segment; MatMul builds positional indicator masks; Pad/Concat assembles per-segment column strips into the full output.",
+"key_ops": [
+"Gather",
+"MatMul",
+"Reshape",
+"ReduceSum",
+"Pad"
+],
+"cost": 67838.0
+},
+"383": {
+"family": "in_place_transform",
+"rule": "Detect the pair of nonzero columns (or rows) already present in the grid by Conv; replicate that column pattern across the entire output.",
+"trick": "Six Conv filters detect stripe positions and orientations; And/Or chains confirm paired stripes; Where fills detected column positions with the stripe color.",
+"key_ops": [
+"Conv",
+"Greater",
+"And",
+"Or",
+"Where"
+],
+"cost": 127223.0
+},
+"384": {
+"family": "downsample_or_crop",
+"rule": "Locate the nonzero shape's bounding box via ArgMax on row/column maxima, then scale each cell 2x to produce an upsampled output cropped to bounding box.",
+"trick": "Two ArgMax calls on row and column ReduceMax find top-left corner; Gather extracts the cropped region; arithmetic on indices computes output dims; no Tile needed.",
+"key_ops": [
+"ReduceMax",
+"ArgMax",
+"Gather",
+"Add",
+"Slice"
+],
+"cost": 43731.0
+},
+"385": {
+"family": "rearrange_or_fill",
+"rule": "Mirror the bottom half of the grid (the filled rows) to the top half, producing a vertically symmetric output.",
+"trick": "Single Gather with a precomputed index permutation (stored as init constant) reorders all rows in one op \u2014 no arithmetic, just index lookup.",
+"key_ops": [
+"Gather"
+],
+"cost": 30.0
+},
+"386": {
+"family": "downsample_or_crop",
+"rule": "XOR the left half and right half of the grid (split at divider column 3); nonzero in exactly one half becomes color 3, zero in both stays 0.",
+"trick": "Two Slice ops extract left and right halves; Mul/Sub compute element-wise symmetric difference; Concat/Pad assembles the 3-column output.",
+"key_ops": [
+"Slice",
+"Mul",
+"Sub",
+"Concat",
+"Pad"
+],
+"cost": 424.0
+},
+"387": {
+"family": "fill_with_new_color",
+"rule": "Each pair of colored dots (same row) gets a 3x3 border halo around each dot; cells on the line between them get color 5; swapped colors at each dot's halo.",
+"trick": "ArgMax locates each dot; Tile broadcasts coordinate grids; Equal/Where build per-dot halos with swapped colors; Add composites all painted regions.",
+"key_ops": [
+"ArgMax",
+"Tile",
+"Equal",
+"Where",
+"Add"
+],
+"cost": 63558.0
+},
+"388": {
+"family": "scale_or_tile",
+"rule": "Scale grid 2x; each nonzero cell expands to 2x2 block; cells neighboring nonzero (in original) that are 0 become color 8 in the scaled output.",
+"trick": "Conv detects adjacency to nonzero cells; GreaterOrEqual thresholds neighbor count; 19 Pad ops build offset copies; Where selects 8 vs original color per position.",
+"key_ops": [
+"Conv",
+"GreaterOrEqual",
+"Pad",
+"Where",
+"Equal"
+],
+"cost": 6468.0
+},
+"389": {
+"family": "recolor",
+"rule": "Replace the minority color with 0 and keep the majority color, effectively zeroing out the less-frequent of two colors.",
+"trick": "ArgMax on flattened color histogram picks majority color index; OneHot encodes it; Conv/Mul broadcast the mask; Where or Mul zeros minority cells.",
+"key_ops": [
+"ArgMax",
+"OneHot",
+"Mul",
+"Conv",
+"Reshape"
+],
+"cost": 1898.0
+},
+"390": {
+"family": "rearrange_or_fill",
+"rule": "Reflect the pattern inside a rectangular 2-border outward: cells inside move to the symmetric position outside the border, interior is cleared.",
+"trick": "ArgMax on row/column max locates the border corners; Gather fetches interior cell values; Where/Less/Greater map each interior position to its reflected exterior location.",
+"key_ops": [
+"ArgMax",
+"Gather",
+"Where",
+"Less",
+"Greater"
+],
+"cost": 24691.0
+},
+"391": {
+"family": "downsample_or_crop",
+"rule": "Count occurrences of each non-background color in a grid of 2x2 tiles; output the top-3 rarest colors as a 3x1 column sorted ascending by count.",
+"trick": "ReduceSum counts tiles per color; TopK selects the 3 smallest; Equal maps indices back to color values; Pad shapes to output.",
+"key_ops": [
+"ReduceSum",
+"TopK",
+"Equal",
+"Cast",
+"Pad"
+],
+"cost": 352.0
+},
+"392": {
+"family": "recolor",
+"rule": "Detect the spiral/staircase path of color 1 or 8; unroll it into a full-grid spiral pattern, filling 0-cells with color 5.",
+"trick": "MatMul on flattened input against stored spiral index table identifies the turn sequence; Slice extracts per-arm segments; Mul composites arms; Concat builds output.",
+"key_ops": [
+"Slice",
+"MatMul",
+"Mul",
+"ArgMax",
+"Concat"
+],
+"cost": 30794.0
+},
+"393": {
+"family": "downsample_or_crop",
+"rule": "List the 3 non-zero colors in descending order of pixel count, one per row.",
+"trick": "ReduceSum counts pixels per color; TopK selects top-3 indices; Equal + Cast maps indices back to color values in one pass.",
+"key_ops": [
+"ReduceSum",
+"TopK",
+"Equal",
+"Cast"
+],
+"cost": 315.0
+},
+"394": {
+"family": "downsample_or_crop",
+"rule": "Find the rectangular region whose border matches a tiled checkerboard, crop and output it.",
+"trick": "ArgMax + Mod locate period and offset of repeating 2-color pattern; Clip+Gather crop the matching sub-grid; Pad fills remainder.",
+"key_ops": [
+"ArgMax",
+"Mod",
+"Gather",
+"Clip",
+"Pad"
+],
+"cost": 4753.0
+},
+"395": {
+"family": "boolean_mask",
+"rule": "Split input vertically; output 2 where NEITHER half has a mark, else 0.",
+"trick": "Two Slices split top/bottom halves; Mul+Sub compute logical-NOR of the two binary masks; result scaled to 2 with no per-cell branch.",
+"key_ops": [
+"Slice",
+"Mul",
+"Sub",
+"Concat"
+],
+"cost": 277.0
+},
+"396": {
+"family": "downsample_or_crop",
+"rule": "Find the enclosed rectangle with the most interior markers; extract it with border recolored to the marker color.",
+"trick": "Three Conv passes detect horizontal/vertical border edges and interior markers; Where selects the largest rectangle; Gather crops it out.",
+"key_ops": [
+"Conv",
+"Where",
+"Greater",
+"Gather",
+"ReduceMax"
+],
+"cost": 79975.0
+},
+"397": {
+"family": "fill_with_new_color",
+"rule": "For each 2x2 colored object, extend a 2x2 block of color 3 downward until the grid edge.",
+"trick": "MaxPool finds object footprint; AveragePool + Greater computes column extent; Slice+Concat assembles the downward fill region with new color 3.",
+"key_ops": [
+"MaxPool",
+"AveragePool",
+"Greater",
+"Slice",
+"Concat"
+],
+"cost": 19675.0
+},
+"398": {
+"family": "expand",
+"rule": "Place non-zero input values on the anti-diagonal of an NxN output, offset by their input column index.",
+"trick": "Large precomputed Gather LUT (1006 elems) maps flattened input positions to anti-diagonal output coordinates; And-masks clip per nonzero value.",
+"key_ops": [
+"Gather",
+"Less",
+"And",
+"Cast",
+"ReduceSum"
+],
+"cost": 20640.0
+},
+"399": {
+"family": "downsample_or_crop",
+"rule": "Detect which of the nine 2x2 block positions in a 5x5 grid are occupied; output a 3x3 indicator.",
+"trick": "Conv with a 2x2 all-ones kernel detects block presence; ArgMax finds occupied location; Gather places a 1 in the 3x3 output position.",
+"key_ops": [
+"Conv",
+"ArgMax",
+"Gather",
+"ReduceSum",
+"Abs"
+],
+"cost": 1184.0
+},
+"400": {
+"family": "downsample_or_crop",
+"rule": "Decode a 24x24 grid whose first two rows encode a 5x5 pattern; reconstruct and output that pattern.",
+"trick": "Slice extracts first two rows; two ArgMax calls find dominant color and its column offset; Gather with precomputed index tables reconstructs the 5x5 output.",
+"key_ops": [
+"Slice",
+"ArgMax",
+"Gather",
+"ReduceMax",
+"Reshape"
+],
+"cost": 10987.0
+}
+}

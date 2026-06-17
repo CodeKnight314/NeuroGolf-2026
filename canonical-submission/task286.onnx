@@ -1,0 +1,581 @@
+:øI
+:
+inputactive30"	ReduceMax*
+axes@ *
+keepdims 
+(
+active30active30_u8"Cast*	
+to 
+<
+active30_u8
+
+crop_start
+crop_end
+axes4	active_u8"Slice
+:
+input
+label_wlabel30_f32"Conv*
+kernel_shape@@ 
+'
+label30_f32label30"Cast*	
+to 
+4
+label30
+
+crop_start
+crop_end
+axes4label"Slice
+ 
+label
+eight_u8wall_b"Equal
+,
+wall_b
+zero_u8
+	active_u8open_u8"Where
++
+wall_b
+zero_u8
+label
+seed_label"Where
+Y
+
+seed_labelpool_0"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+
+pool_0
+open_u8reach_0"Min
+V
+reach_0pool_1"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+
+pool_1
+open_u8reach_1"Min
+V
+reach_1pool_2"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+
+pool_2
+open_u8reach_2"Min
+V
+reach_2pool_3"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+
+pool_3
+open_u8reach_3"Min
+V
+reach_3pool_4"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+
+pool_4
+open_u8reach_4"Min
+V
+reach_4pool_5"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+
+pool_5
+open_u8reach_5"Min
+V
+reach_5pool_6"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+
+pool_6
+open_u8reach_6"Min
+V
+reach_6pool_7"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+
+pool_7
+open_u8reach_7"Min
+V
+reach_7pool_8"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+
+pool_8
+open_u8reach_8"Min
+V
+reach_8pool_9"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+
+pool_9
+open_u8reach_9"Min
+W
+reach_9pool_10"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_10
+open_u8reach_10"Min
+X
+reach_10pool_11"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_11
+open_u8reach_11"Min
+X
+reach_11pool_12"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_12
+open_u8reach_12"Min
+X
+reach_12pool_13"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_13
+open_u8reach_13"Min
+X
+reach_13pool_14"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_14
+open_u8reach_14"Min
+X
+reach_14pool_15"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_15
+open_u8reach_15"Min
+X
+reach_15pool_16"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_16
+open_u8reach_16"Min
+X
+reach_16pool_17"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_17
+open_u8reach_17"Min
+X
+reach_17pool_18"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_18
+open_u8reach_18"Min
+X
+reach_18pool_19"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_19
+open_u8reach_19"Min
+X
+reach_19pool_20"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_20
+open_u8reach_20"Min
+X
+reach_20pool_21"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_21
+open_u8reach_21"Min
+X
+reach_21pool_22"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_22
+open_u8reach_22"Min
+X
+reach_22pool_23"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_23
+open_u8reach_23"Min
+X
+reach_23pool_24"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_24
+open_u8reach_24"Min
+X
+reach_24pool_25"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_25
+open_u8reach_25"Min
+X
+reach_25pool_26"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_26
+open_u8reach_26"Min
+X
+reach_26pool_27"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_27
+open_u8reach_27"Min
+X
+reach_27pool_28"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_28
+open_u8reach_28"Min
+X
+reach_28pool_29"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_29
+open_u8reach_29"Min
+X
+reach_29pool_30"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_30
+open_u8reach_30"Min
+X
+reach_30pool_31"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_31
+open_u8reach_31"Min
+X
+reach_31pool_32"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_32
+open_u8reach_32"Min
+X
+reach_32pool_33"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_33
+open_u8reach_33"Min
+X
+reach_33pool_34"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_34
+open_u8reach_34"Min
+X
+reach_34pool_35"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_35
+open_u8reach_35"Min
+X
+reach_35pool_36"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_36
+open_u8reach_36"Min
+X
+reach_36pool_37"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_37
+open_u8reach_37"Min
+X
+reach_37pool_38"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_38
+open_u8reach_38"Min
+X
+reach_38pool_39"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_39
+open_u8reach_39"Min
+X
+reach_39pool_40"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_40
+open_u8reach_40"Min
+X
+reach_40pool_41"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_41
+open_u8reach_41"Min
+X
+reach_41pool_42"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_42
+open_u8reach_42"Min
+X
+reach_42pool_43"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_43
+open_u8reach_43"Min
+X
+reach_43pool_44"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_44
+open_u8reach_44"Min
+X
+reach_44pool_45"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_45
+open_u8reach_45"Min
+X
+reach_45pool_46"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_46
+open_u8reach_46"Min
+X
+reach_46pool_47"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_47
+open_u8reach_47"Min
+X
+reach_47pool_48"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_48
+open_u8reach_48"Min
+X
+reach_48pool_49"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_49
+open_u8reach_49"Min
+X
+reach_49pool_50"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_50
+open_u8reach_50"Min
+X
+reach_50pool_51"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_51
+open_u8reach_51"Min
+X
+reach_51pool_52"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_52
+open_u8reach_52"Min
+X
+reach_52pool_53"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_53
+open_u8reach_53"Min
+X
+reach_53pool_54"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_54
+open_u8reach_54"Min
+X
+reach_54pool_55"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_55
+open_u8reach_55"Min
+X
+reach_55pool_56"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_56
+open_u8reach_56"Min
+X
+reach_56pool_57"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_57
+open_u8reach_57"Min
+X
+reach_57pool_58"MaxPool*
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+!
+pool_58
+open_u8reach_58"Min
+/
+even_b
+
+seed_label
+zero_u8	seed_even"Where
+B
+	seed_even
+even_color"	ReduceMax*
+axes@@ *
+keepdims 
+.
+even_b
+zero_u8
+
+seed_labelseed_odd"Where
+@
+seed_odd	odd_color"	ReduceMax*
+axes@@ *
+keepdims 
+2
+even_b
+
+even_color
+	odd_color
+fill_plane"Where
+$
+reach_58reach_b"Cast*	
+to	 
+.
+reach_b
+
+fill_plane
+label	out_label"Where
+&
+	active_u8active_b"Cast*	
+to	 
+1
+active_b
+	out_label
+pad_u8out_label_m"Where
+J
+out_label_m
+pad_to_30_1ch
+pad_u8
+label30out"Pad*
+mode"constant 
+#
+levels
+
+label30outoutput"Equaltask286*2B
+crop_startJ                                 *0Bcrop_endJ                             *-Baxes4J                              *UBpad_to_30_1chJ@                                                              *=
+Blabel_wJ(      €?   @  @@  €@   @  À@  à@   A  A*
+BlevelsJ
+ 	*Beight_u8J*Bzero_u8J *Bpad_u8Jÿ*†	Beven_bJñ                                                                                                                                                                                                                                                                                                                        Z
+input
+
+
+
+
+
+b 
+output
+	
+
+
+
+
+B
+ 

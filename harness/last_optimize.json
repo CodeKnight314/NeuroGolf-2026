@@ -1,0 +1,2124 @@
+[
+  {
+    "task": 199,
+    "golfed": false,
+    "old": 16157,
+    "cost_usd": 0.0376
+  },
+  {
+    "task": 251,
+    "golfed": false,
+    "old": 78329,
+    "cost_usd": 0.0336
+  },
+  {
+    "task": 178,
+    "golfed": false,
+    "old": 13656,
+    "cost_usd": 0.0684
+  },
+  {
+    "task": 2,
+    "golfed": false,
+    "old": 97293,
+    "cost_usd": 0.0946
+  },
+  {
+    "task": 107,
+    "golfed": false,
+    "old": 72651,
+    "cost_usd": 0.1337
+  },
+  {
+    "task": 397,
+    "golfed": false,
+    "old": 19675,
+    "cost_usd": 0.0206
+  },
+  {
+    "task": 382,
+    "golfed": false,
+    "old": 67838,
+    "cost_usd": 0.079
+  },
+  {
+    "task": 376,
+    "golfed": false,
+    "old": 1539,
+    "cost_usd": 0.0131
+  },
+  {
+    "task": 58,
+    "golfed": false,
+    "old": 16086,
+    "cost_usd": 0.1835
+  },
+  {
+    "task": 338,
+    "golfed": false,
+    "old": 45016,
+    "cost_usd": 0.1176
+  },
+  {
+    "task": 20,
+    "golfed": false,
+    "old": 28998,
+    "cost_usd": 0.0262
+  },
+  {
+    "task": 360,
+    "golfed": false,
+    "old": 8426,
+    "cost_usd": 0.0338
+  },
+  {
+    "task": 269,
+    "golfed": true,
+    "by": "llm",
+    "old": 8602,
+    "new": 6199,
+    "cost_usd": 0.0147
+  },
+  {
+    "task": 65,
+    "golfed": false,
+    "old": 28032,
+    "cost_usd": 0.0691
+  },
+  {
+    "task": 252,
+    "golfed": false,
+    "old": 5420,
+    "cost_usd": 0.078
+  },
+  {
+    "task": 384,
+    "golfed": false,
+    "old": 43731,
+    "cost_usd": 0.0694
+  },
+  {
+    "task": 22,
+    "golfed": false,
+    "old": 17314,
+    "cost_usd": 0.0794
+  },
+  {
+    "task": 262,
+    "golfed": true,
+    "by": "llm",
+    "old": 3770,
+    "new": 562,
+    "cost_usd": 0.057
+  },
+  {
+    "task": 301,
+    "golfed": false,
+    "old": 35571,
+    "cost_usd": 0.0612
+  },
+  {
+    "task": 206,
+    "golfed": false,
+    "old": 50085,
+    "cost_usd": 0.0675
+  },
+  {
+    "task": 389,
+    "golfed": false,
+    "old": 1898,
+    "cost_usd": 0.0414
+  },
+  {
+    "task": 226,
+    "golfed": false,
+    "old": 4759,
+    "cost_usd": 0.0498
+  },
+  {
+    "task": 69,
+    "golfed": false,
+    "old": 70246,
+    "cost_usd": 0.0325
+  },
+  {
+    "task": 263,
+    "golfed": false,
+    "old": 7233,
+    "cost_usd": 0.0713
+  },
+  {
+    "task": 327,
+    "golfed": false,
+    "old": 7538,
+    "cost_usd": 0.029
+  },
+  {
+    "task": 296,
+    "golfed": false,
+    "old": 2947,
+    "cost_usd": 0.0903
+  },
+  {
+    "task": 114,
+    "golfed": false,
+    "old": 1249,
+    "cost_usd": 0.0756
+  },
+  {
+    "task": 37,
+    "golfed": false,
+    "old": 24010,
+    "cost_usd": 0.0312
+  },
+  {
+    "task": 160,
+    "golfed": false,
+    "old": 4585,
+    "cost_usd": 0.0771
+  },
+  {
+    "task": 32,
+    "golfed": false,
+    "old": 3405,
+    "cost_usd": 0.0206
+  },
+  {
+    "task": 156,
+    "golfed": false,
+    "old": 23303,
+    "cost_usd": 0.0233
+  },
+  {
+    "task": 232,
+    "golfed": false,
+    "old": 29497,
+    "cost_usd": 0.0608
+  },
+  {
+    "task": 387,
+    "golfed": false,
+    "old": 63558,
+    "cost_usd": 0.0576
+  },
+  {
+    "task": 91,
+    "golfed": false,
+    "old": 41335,
+    "cost_usd": 0.045
+  },
+  {
+    "task": 132,
+    "golfed": false,
+    "old": 29458,
+    "cost_usd": 0.0965
+  },
+  {
+    "task": 278,
+    "golfed": false,
+    "old": 21640,
+    "cost_usd": 0.1041
+  },
+  {
+    "task": 159,
+    "golfed": false,
+    "old": 89321,
+    "cost_usd": 0.0223
+  },
+  {
+    "task": 388,
+    "golfed": false,
+    "old": 6468,
+    "cost_usd": 0.07
+  },
+  {
+    "task": 379,
+    "golfed": false,
+    "old": 71699,
+    "cost_usd": 0.0897
+  },
+  {
+    "task": 341,
+    "golfed": true,
+    "by": "llm",
+    "old": 12410,
+    "new": 8984,
+    "cost_usd": 0.0305
+  },
+  {
+    "task": 222,
+    "golfed": false,
+    "old": 40491,
+    "cost_usd": 0.0316
+  },
+  {
+    "task": 245,
+    "golfed": false,
+    "old": 26588,
+    "cost_usd": 0.0629
+  },
+  {
+    "task": 284,
+    "golfed": false,
+    "old": 62853,
+    "cost_usd": 0.0871
+  },
+  {
+    "task": 365,
+    "golfed": false,
+    "old": 26278,
+    "cost_usd": 0.0507
+  },
+  {
+    "task": 139,
+    "golfed": false,
+    "old": 3630,
+    "cost_usd": 0.0446
+  },
+  {
+    "task": 266,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0253
+  },
+  {
+    "task": 211,
+    "golfed": false,
+    "old": 1521,
+    "cost_usd": 0.03
+  },
+  {
+    "task": 253,
+    "golfed": false,
+    "old": 48269,
+    "cost_usd": 0.0731
+  },
+  {
+    "task": 204,
+    "golfed": false,
+    "old": 47250,
+    "cost_usd": 0.0305
+  },
+  {
+    "task": 110,
+    "golfed": false,
+    "old": 100383,
+    "cost_usd": 0.1086
+  },
+  {
+    "task": 330,
+    "golfed": false,
+    "old": 17737,
+    "cost_usd": 0.0495
+  },
+  {
+    "task": 62,
+    "golfed": false,
+    "old": 26096,
+    "cost_usd": 0.03
+  },
+  {
+    "task": 238,
+    "golfed": false,
+    "old": 64352,
+    "cost_usd": 0.0765
+  },
+  {
+    "task": 336,
+    "golfed": false,
+    "old": 4827,
+    "cost_usd": 0.0757
+  },
+  {
+    "task": 196,
+    "golfed": false,
+    "old": 32241,
+    "cost_usd": 0.1315
+  },
+  {
+    "task": 228,
+    "golfed": false,
+    "old": 25086,
+    "cost_usd": 0.0408
+  },
+  {
+    "task": 11,
+    "golfed": false,
+    "old": 19405,
+    "cost_usd": 0.0793
+  },
+  {
+    "task": 57,
+    "golfed": false,
+    "old": 9656,
+    "cost_usd": 0.0388
+  },
+  {
+    "task": 131,
+    "golfed": false,
+    "old": 44550,
+    "cost_usd": 0.0704
+  },
+  {
+    "task": 313,
+    "golfed": false,
+    "old": 62782,
+    "cost_usd": 0.0539
+  },
+  {
+    "task": 304,
+    "golfed": false,
+    "old": 10279,
+    "cost_usd": 0.0463
+  },
+  {
+    "task": 72,
+    "golfed": false,
+    "old": 1309,
+    "cost_usd": 0.0516
+  },
+  {
+    "task": 197,
+    "golfed": false,
+    "old": 19661,
+    "cost_usd": 0.0412
+  },
+  {
+    "task": 242,
+    "golfed": true,
+    "by": "llm",
+    "old": 18285,
+    "new": 8006,
+    "cost_usd": 0.0236
+  },
+  {
+    "task": 5,
+    "golfed": false,
+    "old": 117225,
+    "cost_usd": 0.1759
+  },
+  {
+    "task": 256,
+    "golfed": false,
+    "old": 18081,
+    "cost_usd": 0.0488
+  },
+  {
+    "task": 19,
+    "golfed": false,
+    "old": 38458,
+    "cost_usd": 0.08
+  },
+  {
+    "task": 162,
+    "golfed": false,
+    "old": 29718,
+    "cost_usd": 0.0498
+  },
+  {
+    "task": 184,
+    "golfed": false,
+    "old": 12094,
+    "cost_usd": 0.0282
+  },
+  {
+    "task": 4,
+    "golfed": false,
+    "old": 41710,
+    "cost_usd": 0.0675
+  },
+  {
+    "task": 279,
+    "golfed": false,
+    "old": 26330,
+    "cost_usd": 0.1261
+  },
+  {
+    "task": 25,
+    "golfed": false,
+    "old": 98377,
+    "cost_usd": 0.0759
+  },
+  {
+    "task": 355,
+    "golfed": true,
+    "by": "llm",
+    "old": 11795,
+    "new": 8575,
+    "cost_usd": 0.0343
+  },
+  {
+    "task": 350,
+    "golfed": false,
+    "old": 19830,
+    "cost_usd": 0.0862
+  },
+  {
+    "task": 201,
+    "golfed": false,
+    "old": 79310,
+    "cost_usd": 0.0689
+  },
+  {
+    "task": 168,
+    "golfed": false,
+    "old": 20403,
+    "cost_usd": 0.0796
+  },
+  {
+    "task": 39,
+    "golfed": false,
+    "old": 7772,
+    "cost_usd": 0.0271
+  },
+  {
+    "task": 368,
+    "golfed": false,
+    "old": 30032,
+    "cost_usd": 0.0312
+  },
+  {
+    "task": 123,
+    "golfed": false,
+    "old": 4103,
+    "cost_usd": 0.0972
+  },
+  {
+    "task": 169,
+    "golfed": false,
+    "old": 18816,
+    "cost_usd": 0.1203
+  },
+  {
+    "task": 84,
+    "golfed": false,
+    "old": 19513,
+    "cost_usd": 0.034
+  },
+  {
+    "task": 234,
+    "golfed": false,
+    "old": 81703,
+    "cost_usd": 0.0473
+  },
+  {
+    "task": 64,
+    "golfed": false,
+    "skipped": true,
+    "error": "claimed by claude-derive",
+    "cost_usd": 0.0
+  },
+  {
+    "task": 203,
+    "golfed": false,
+    "old": 44488,
+    "cost_usd": 0.0634
+  },
+  {
+    "task": 264,
+    "golfed": false,
+    "old": 79212,
+    "cost_usd": 0.0909
+  },
+  {
+    "task": 141,
+    "golfed": false,
+    "old": 7757,
+    "cost_usd": 0.0305
+  },
+  {
+    "task": 200,
+    "golfed": false,
+    "old": 3266,
+    "cost_usd": 0.0358
+  },
+  {
+    "task": 249,
+    "golfed": false,
+    "old": 792,
+    "cost_usd": 0.027
+  },
+  {
+    "task": 315,
+    "golfed": false,
+    "skipped": true,
+    "error": "claimed by claude-derive",
+    "cost_usd": 0.0
+  },
+  {
+    "task": 281,
+    "golfed": false,
+    "old": 70655,
+    "cost_usd": 0.048
+  },
+  {
+    "task": 8,
+    "golfed": false,
+    "old": 23288,
+    "cost_usd": 0.0246
+  },
+  {
+    "task": 55,
+    "golfed": false,
+    "old": 26225,
+    "cost_usd": 0.0294
+  },
+  {
+    "task": 377,
+    "golfed": false,
+    "old": 33600,
+    "cost_usd": 0.0754
+  },
+  {
+    "task": 274,
+    "golfed": true,
+    "by": "llm",
+    "old": 7944,
+    "new": 2267,
+    "cost_usd": 0.0443
+  },
+  {
+    "task": 244,
+    "golfed": false,
+    "old": 31782,
+    "cost_usd": 0.0416
+  },
+  {
+    "task": 36,
+    "golfed": false,
+    "old": 26501,
+    "cost_usd": 0.0443
+  },
+  {
+    "task": 33,
+    "golfed": false,
+    "old": 55161,
+    "cost_usd": 0.0697
+  },
+  {
+    "task": 112,
+    "golfed": false,
+    "old": 43900,
+    "cost_usd": 0.0114
+  },
+  {
+    "task": 191,
+    "golfed": false,
+    "old": 67994,
+    "cost_usd": 0.0562
+  },
+  {
+    "task": 346,
+    "golfed": false,
+    "old": 9092,
+    "cost_usd": 0.0341
+  },
+  {
+    "task": 143,
+    "golfed": false,
+    "old": 19441,
+    "cost_usd": 0.0722
+  },
+  {
+    "task": 17,
+    "golfed": false,
+    "old": 33807,
+    "cost_usd": 0.0271
+  },
+  {
+    "task": 268,
+    "golfed": false,
+    "old": 18865,
+    "cost_usd": 0.0521
+  },
+  {
+    "task": 374,
+    "golfed": false,
+    "old": 13041,
+    "cost_usd": 0.0525
+  },
+  {
+    "task": 229,
+    "golfed": false,
+    "old": 1409,
+    "cost_usd": 0.0661
+  },
+  {
+    "task": 35,
+    "golfed": false,
+    "old": 15363,
+    "cost_usd": 0.0896
+  },
+  {
+    "task": 306,
+    "golfed": false,
+    "old": 64442,
+    "cost_usd": 0.0454
+  },
+  {
+    "task": 163,
+    "golfed": false,
+    "old": 23949,
+    "cost_usd": 0.0446
+  },
+  {
+    "task": 165,
+    "golfed": false,
+    "old": 65754,
+    "cost_usd": 0.0534
+  },
+  {
+    "task": 182,
+    "golfed": false,
+    "old": 47587,
+    "cost_usd": 0.0242
+  },
+  {
+    "task": 340,
+    "golfed": false,
+    "old": 49142,
+    "cost_usd": 0.0888
+  },
+  {
+    "task": 300,
+    "golfed": false,
+    "old": 14751,
+    "cost_usd": 0.0271
+  },
+  {
+    "task": 42,
+    "golfed": false,
+    "old": 8230,
+    "cost_usd": 0.0467
+  },
+  {
+    "task": 166,
+    "golfed": true,
+    "by": "llm",
+    "old": 12833,
+    "new": 15559,
+    "cost_usd": 0.0211
+  },
+  {
+    "task": 97,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0306
+  },
+  {
+    "task": 293,
+    "golfed": false,
+    "old": 23931,
+    "cost_usd": 0.0553
+  },
+  {
+    "task": 243,
+    "golfed": false,
+    "old": 108967,
+    "cost_usd": 0.1089
+  },
+  {
+    "task": 61,
+    "golfed": false,
+    "old": 17928,
+    "cost_usd": 0.0543
+  },
+  {
+    "task": 52,
+    "golfed": false,
+    "old": 1228,
+    "cost_usd": 0.0324
+  },
+  {
+    "task": 400,
+    "golfed": false,
+    "old": 10987,
+    "cost_usd": 0.0437
+  },
+  {
+    "task": 51,
+    "golfed": false,
+    "old": 22066,
+    "cost_usd": 0.0644
+  },
+  {
+    "task": 92,
+    "golfed": false,
+    "old": 46141,
+    "cost_usd": 0.0896
+  },
+  {
+    "task": 399,
+    "golfed": true,
+    "by": "llm",
+    "old": 1184,
+    "new": 217,
+    "cost_usd": 0.0423
+  },
+  {
+    "task": 333,
+    "golfed": false,
+    "old": 24585,
+    "cost_usd": 0.0714
+  },
+  {
+    "task": 185,
+    "golfed": false,
+    "old": 13684,
+    "cost_usd": 0.0763
+  },
+  {
+    "task": 29,
+    "golfed": false,
+    "old": 61542,
+    "cost_usd": 0.0292
+  },
+  {
+    "task": 148,
+    "golfed": false,
+    "old": 22029,
+    "cost_usd": 0.066
+  },
+  {
+    "task": 273,
+    "golfed": false,
+    "old": 5937,
+    "cost_usd": 0.033
+  },
+  {
+    "task": 119,
+    "golfed": false,
+    "old": 15195,
+    "cost_usd": 0.0618
+  },
+  {
+    "task": 68,
+    "golfed": false,
+    "old": 12589,
+    "cost_usd": 0.0508
+  },
+  {
+    "task": 254,
+    "golfed": false,
+    "old": 7956,
+    "cost_usd": 0.0254
+  },
+  {
+    "task": 43,
+    "golfed": true,
+    "by": "llm",
+    "old": 5804,
+    "new": 1235,
+    "cost_usd": 0.0323
+  },
+  {
+    "task": 207,
+    "golfed": true,
+    "by": "llm",
+    "old": 1875,
+    "new": 1811,
+    "cost_usd": 0.0266
+  },
+  {
+    "task": 38,
+    "golfed": true,
+    "by": "llm",
+    "old": 2174,
+    "new": 1181,
+    "cost_usd": 0.037
+  },
+  {
+    "task": 227,
+    "golfed": true,
+    "by": "llm",
+    "old": 1139,
+    "new": 937,
+    "cost_usd": 0.0328
+  },
+  {
+    "task": 299,
+    "golfed": false,
+    "old": 1706,
+    "cost_usd": 0.0982
+  },
+  {
+    "task": 89,
+    "golfed": false,
+    "old": 46154,
+    "cost_usd": 0.0915
+  },
+  {
+    "task": 9,
+    "golfed": false,
+    "old": 58373,
+    "cost_usd": 0.0782
+  },
+  {
+    "task": 82,
+    "golfed": false,
+    "old": 9716,
+    "cost_usd": 0.0154
+  },
+  {
+    "task": 190,
+    "golfed": false,
+    "old": 11204,
+    "cost_usd": 0.0355
+  },
+  {
+    "task": 70,
+    "golfed": true,
+    "by": "llm",
+    "old": 11537,
+    "new": 7219,
+    "cost_usd": 0.023
+  },
+  {
+    "task": 137,
+    "golfed": false,
+    "old": 31200,
+    "cost_usd": 0.0467
+  },
+  {
+    "task": 217,
+    "golfed": false,
+    "old": 12085,
+    "cost_usd": 0.0606
+  },
+  {
+    "task": 31,
+    "golfed": false,
+    "old": 18616,
+    "cost_usd": 0.0483
+  },
+  {
+    "task": 303,
+    "golfed": true,
+    "by": "llm",
+    "old": 10581,
+    "new": 4571,
+    "cost_usd": 0.0251
+  },
+  {
+    "task": 173,
+    "golfed": false,
+    "old": 78195,
+    "cost_usd": 0.0892
+  },
+  {
+    "task": 104,
+    "golfed": false,
+    "old": 3682,
+    "cost_usd": 0.0347
+  },
+  {
+    "task": 354,
+    "golfed": false,
+    "old": 17007,
+    "cost_usd": 0.0876
+  },
+  {
+    "task": 225,
+    "golfed": false,
+    "old": 10190,
+    "cost_usd": 0.0729
+  },
+  {
+    "task": 213,
+    "golfed": false,
+    "old": 20091,
+    "cost_usd": 0.0264
+  },
+  {
+    "task": 6,
+    "golfed": false,
+    "old": 647,
+    "cost_usd": 0.0416
+  },
+  {
+    "task": 175,
+    "golfed": false,
+    "old": 95663,
+    "cost_usd": 0.0834
+  },
+  {
+    "task": 21,
+    "golfed": false,
+    "old": 8128,
+    "cost_usd": 0.0467
+  },
+  {
+    "task": 316,
+    "golfed": false,
+    "old": 3902,
+    "cost_usd": 0.0553
+  },
+  {
+    "task": 335,
+    "golfed": false,
+    "old": 19950,
+    "cost_usd": 0.0549
+  },
+  {
+    "task": 371,
+    "golfed": true,
+    "by": "llm",
+    "old": 7479,
+    "new": 7482,
+    "cost_usd": 0.0311
+  },
+  {
+    "task": 369,
+    "golfed": false,
+    "old": 7329,
+    "cost_usd": 0.0617
+  },
+  {
+    "task": 344,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.1041
+  },
+  {
+    "task": 49,
+    "golfed": false,
+    "old": 8704,
+    "cost_usd": 0.0413
+  },
+  {
+    "task": 125,
+    "golfed": false,
+    "old": 13416,
+    "cost_usd": 0.0764
+  },
+  {
+    "task": 177,
+    "golfed": false,
+    "old": 29245,
+    "cost_usd": 0.0276
+  },
+  {
+    "task": 138,
+    "golfed": false,
+    "old": 47895,
+    "cost_usd": 0.087
+  },
+  {
+    "task": 192,
+    "golfed": false,
+    "old": 51968,
+    "cost_usd": 0.0754
+  },
+  {
+    "task": 218,
+    "golfed": false,
+    "old": 16484,
+    "cost_usd": 0.023
+  },
+  {
+    "task": 358,
+    "golfed": false,
+    "old": 41676,
+    "cost_usd": 0.0699
+  },
+  {
+    "task": 94,
+    "golfed": false,
+    "old": 10227,
+    "cost_usd": 0.0862
+  },
+  {
+    "task": 83,
+    "golfed": false,
+    "old": 1800,
+    "cost_usd": 0.048
+  },
+  {
+    "task": 108,
+    "golfed": false,
+    "old": 1800,
+    "cost_usd": 0.0608
+  },
+  {
+    "task": 342,
+    "golfed": false,
+    "old": 11613,
+    "cost_usd": 0.0933
+  },
+  {
+    "task": 308,
+    "golfed": false,
+    "old": 21799,
+    "cost_usd": 0.0618
+  },
+  {
+    "task": 128,
+    "golfed": false,
+    "old": 28853,
+    "cost_usd": 0.0907
+  },
+  {
+    "task": 48,
+    "golfed": false,
+    "old": 5349,
+    "cost_usd": 0.0318
+  },
+  {
+    "task": 26,
+    "golfed": false,
+    "old": 724,
+    "cost_usd": 0.0338
+  },
+  {
+    "task": 237,
+    "golfed": false,
+    "skipped": true,
+    "error": "claimed by claude-derive",
+    "cost_usd": 0.0
+  },
+  {
+    "task": 154,
+    "golfed": false,
+    "old": 30542,
+    "cost_usd": 0.0868
+  },
+  {
+    "task": 372,
+    "golfed": true,
+    "by": "llm",
+    "old": 7880,
+    "new": 6888,
+    "cost_usd": 0.0691
+  },
+  {
+    "task": 295,
+    "golfed": false,
+    "skipped": true,
+    "error": "claimed by claude-derive",
+    "cost_usd": 0.0
+  },
+  {
+    "task": 375,
+    "golfed": false,
+    "skipped": true,
+    "error": "claimed by claude-derive",
+    "cost_usd": 0.0
+  },
+  {
+    "task": 189,
+    "golfed": false,
+    "old": 24639,
+    "cost_usd": 0.0536
+  },
+  {
+    "task": 378,
+    "golfed": false,
+    "old": 39008,
+    "cost_usd": 0.037
+  },
+  {
+    "task": 121,
+    "golfed": false,
+    "skipped": true,
+    "error": "claimed by claude-derive",
+    "cost_usd": 0.0
+  },
+  {
+    "task": 288,
+    "golfed": false,
+    "old": 31807,
+    "cost_usd": 0.0486
+  },
+  {
+    "task": 298,
+    "golfed": false,
+    "skipped": true,
+    "error": "claimed by claude-derive",
+    "cost_usd": 0.0
+  },
+  {
+    "task": 239,
+    "golfed": false,
+    "old": 32234,
+    "cost_usd": 0.0384
+  },
+  {
+    "task": 312,
+    "golfed": true,
+    "by": "llm",
+    "old": 5706,
+    "new": 11102,
+    "cost_usd": 0.0233
+  },
+  {
+    "task": 221,
+    "golfed": false,
+    "old": 43407,
+    "cost_usd": 0.0992
+  },
+  {
+    "task": 398,
+    "golfed": false,
+    "old": 20640,
+    "cost_usd": 0.0205
+  },
+  {
+    "task": 124,
+    "golfed": false,
+    "old": 10873,
+    "cost_usd": 0.018
+  },
+  {
+    "task": 153,
+    "golfed": false,
+    "old": 58873,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 322,
+    "golfed": false,
+    "old": 867,
+    "cost_usd": 0.0664
+  },
+  {
+    "task": 231,
+    "golfed": false,
+    "old": 33214,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 353,
+    "golfed": false,
+    "old": 5411,
+    "cost_usd": 0.0324
+  },
+  {
+    "task": 364,
+    "golfed": false,
+    "old": 76538,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 188,
+    "golfed": false,
+    "old": 10664,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 161,
+    "golfed": false,
+    "old": 60175,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 183,
+    "golfed": false,
+    "old": 24868,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 176,
+    "golfed": false,
+    "old": 7920,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 318,
+    "golfed": false,
+    "old": 739,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 174,
+    "golfed": false,
+    "old": 32868,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 328,
+    "golfed": false,
+    "old": 67093,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 347,
+    "golfed": false,
+    "old": 647,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 289,
+    "golfed": false,
+    "old": 22462,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 187,
+    "golfed": false,
+    "old": 84612,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 370,
+    "golfed": false,
+    "old": 108282,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 102,
+    "golfed": false,
+    "old": 11239,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 359,
+    "golfed": false,
+    "old": 20542,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 343,
+    "golfed": false,
+    "old": 27456,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 259,
+    "golfed": false,
+    "old": 6425,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 270,
+    "golfed": false,
+    "old": 25501,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 109,
+    "golfed": false,
+    "old": 12299,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 41,
+    "golfed": false,
+    "old": 11769,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 345,
+    "golfed": false,
+    "old": 11716,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 250,
+    "golfed": false,
+    "old": 11940,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 260,
+    "golfed": false,
+    "old": 12273,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 3,
+    "golfed": false,
+    "old": 1190,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 7,
+    "golfed": false,
+    "old": 5058,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 10,
+    "golfed": false,
+    "old": 5015,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 12,
+    "golfed": false,
+    "old": 12631,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 13,
+    "golfed": false,
+    "old": 20837,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 324,
+    "golfed": false,
+    "old": 48670,
+    "cost_usd": 0.0594
+  },
+  {
+    "task": 15,
+    "golfed": false,
+    "old": 900,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 16,
+    "golfed": false,
+    "old": 10,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 24,
+    "golfed": false,
+    "old": 6633,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 27,
+    "golfed": false,
+    "old": 4534,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 28,
+    "golfed": false,
+    "old": 4839,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 40,
+    "golfed": false,
+    "old": 7868,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 45,
+    "golfed": false,
+    "old": 7425,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 47,
+    "golfed": false,
+    "old": 3024,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 53,
+    "golfed": false,
+    "old": 30,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 56,
+    "golfed": false,
+    "old": 213,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 59,
+    "golfed": false,
+    "old": 7287,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 60,
+    "golfed": false,
+    "old": 5581,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 63,
+    "golfed": false,
+    "old": 7575,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 67,
+    "golfed": false,
+    "old": 315,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 75,
+    "golfed": false,
+    "old": 9936,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 78,
+    "golfed": false,
+    "old": 11496,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 81,
+    "golfed": false,
+    "old": 2307,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 85,
+    "golfed": false,
+    "old": 19284,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 87,
+    "golfed": false,
+    "old": 368,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 93,
+    "golfed": false,
+    "old": 15458,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 98,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 100,
+    "golfed": false,
+    "old": 3538,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 103,
+    "golfed": false,
+    "old": 183,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 105,
+    "golfed": false,
+    "old": 7055,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 106,
+    "golfed": false,
+    "old": 1164,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 111,
+    "golfed": false,
+    "old": 797,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 113,
+    "golfed": false,
+    "old": 30,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 116,
+    "golfed": false,
+    "old": 30,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 120,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 122,
+    "golfed": false,
+    "old": 2510,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 126,
+    "golfed": false,
+    "old": 4909,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 127,
+    "golfed": false,
+    "old": 900,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 130,
+    "golfed": false,
+    "old": 4144,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 134,
+    "golfed": false,
+    "old": 12380,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 135,
+    "golfed": false,
+    "old": 360,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 136,
+    "golfed": false,
+    "old": 4836,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 140,
+    "golfed": false,
+    "old": 368,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 144,
+    "golfed": false,
+    "old": 430,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 147,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 149,
+    "golfed": false,
+    "old": 235,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 150,
+    "golfed": false,
+    "old": 704,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 151,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 155,
+    "golfed": false,
+    "old": 704,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 164,
+    "golfed": false,
+    "old": 30,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 171,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 172,
+    "golfed": false,
+    "old": 30,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 180,
+    "golfed": false,
+    "old": 1388,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 181,
+    "golfed": false,
+    "old": 1194,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 193,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 210,
+    "golfed": false,
+    "old": 30,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 215,
+    "golfed": false,
+    "old": 2184,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 220,
+    "golfed": false,
+    "old": 900,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 224,
+    "golfed": false,
+    "old": 10302,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 230,
+    "golfed": false,
+    "old": 900,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 246,
+    "golfed": false,
+    "old": 13391,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 247,
+    "golfed": false,
+    "old": 6168,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 248,
+    "golfed": false,
+    "old": 6510,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 257,
+    "golfed": false,
+    "old": 1077,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 258,
+    "golfed": false,
+    "old": 160,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 261,
+    "golfed": false,
+    "old": 200,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 267,
+    "golfed": false,
+    "old": 1207,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 272,
+    "golfed": false,
+    "old": 460,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 276,
+    "golfed": false,
+    "old": 10,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 282,
+    "golfed": false,
+    "old": 900,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 283,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 290,
+    "golfed": false,
+    "old": 11708,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 291,
+    "golfed": false,
+    "old": 4327,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 292,
+    "golfed": false,
+    "old": 6305,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 294,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 297,
+    "golfed": false,
+    "old": 9171,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 302,
+    "golfed": false,
+    "old": 7796,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 305,
+    "golfed": false,
+    "old": 3952,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 309,
+    "golfed": false,
+    "old": 10,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 310,
+    "golfed": false,
+    "old": 25739,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 311,
+    "golfed": false,
+    "old": 30,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 317,
+    "golfed": false,
+    "old": 900,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 321,
+    "golfed": false,
+    "old": 5411,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 323,
+    "golfed": false,
+    "old": 4532,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 326,
+    "golfed": false,
+    "old": 160,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 329,
+    "golfed": false,
+    "old": 10260,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 331,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 334,
+    "golfed": false,
+    "old": 572,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 337,
+    "golfed": false,
+    "old": 10,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 339,
+    "golfed": false,
+    "old": 884,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 348,
+    "golfed": false,
+    "old": 7207,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 351,
+    "golfed": false,
+    "old": 11128,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 356,
+    "golfed": false,
+    "old": 5001,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 357,
+    "golfed": false,
+    "old": 6572,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 362,
+    "golfed": false,
+    "old": 11939,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 380,
+    "golfed": false,
+    "old": 728,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 385,
+    "golfed": false,
+    "old": 30,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 386,
+    "golfed": false,
+    "old": 424,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 390,
+    "golfed": false,
+    "old": 24691,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 391,
+    "golfed": false,
+    "old": 352,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 393,
+    "golfed": false,
+    "old": 315,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 394,
+    "golfed": false,
+    "old": 4753,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 395,
+    "golfed": false,
+    "old": 277,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 332,
+    "golfed": false,
+    "old": 7288,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 1,
+    "golfed": false,
+    "old": 2690,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 14,
+    "golfed": false,
+    "old": 24124,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 30,
+    "golfed": false,
+    "old": 6134,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 50,
+    "golfed": false,
+    "old": 9025,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 73,
+    "golfed": false,
+    "old": 300,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 95,
+    "golfed": false,
+    "old": 900,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 99,
+    "golfed": false,
+    "old": 3510,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 129,
+    "golfed": false,
+    "old": 466,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 142,
+    "golfed": false,
+    "old": 1521,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 152,
+    "golfed": false,
+    "old": 1521,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 167,
+    "golfed": false,
+    "old": 685,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 186,
+    "golfed": false,
+    "old": 360,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 194,
+    "golfed": false,
+    "old": 1521,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 195,
+    "golfed": false,
+    "old": 13322,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 202,
+    "golfed": false,
+    "old": 33116,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 212,
+    "golfed": false,
+    "old": 8330,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 214,
+    "golfed": false,
+    "old": 1395,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 223,
+    "golfed": false,
+    "old": 90,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 235,
+    "golfed": false,
+    "old": 1230,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 236,
+    "golfed": false,
+    "old": 643,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 240,
+    "golfed": false,
+    "old": 24607,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 307,
+    "golfed": false,
+    "old": 40,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 314,
+    "golfed": false,
+    "old": 500,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 198,
+    "golfed": true,
+    "by": "search",
+    "old": 87631,
+    "new": 46909,
+    "applied": [
+      "cse"
+    ],
+    "cost_usd": 0.0
+  },
+  {
+    "task": 320,
+    "golfed": false,
+    "old": 3013,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 352,
+    "golfed": false,
+    "old": 910,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 373,
+    "golfed": false,
+    "old": 513,
+    "cost_usd": 0.0
+  },
+  {
+    "task": 381,
+    "golfed": false,
+    "old": 3496,
+    "cost_usd": 0.0
+  }
+]

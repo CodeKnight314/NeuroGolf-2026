@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroGolf Lab</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header id="app-header">
+    <div class="header-brand">
+      <h1 id="app-title">NeuroGolf Lab</h1>
+      <p class="app-subtitle">ARC-AGI ONNX golfing lab</p>
+      <nav class="dash-nav">
+        <span class="dash-nav-link is-active">Editor</span>
+        <a href="/dashboard" class="dash-nav-link">Dashboard</a>
+      </nav>
+    </div>
+
+    <div class="header-task">
+      <div id="task-title">Task ---</div>
+      <div id="task-counts">&nbsp;</div>
+    </div>
+
+    <div class="header-controls">
+      <div class="view-toggles" role="group" aria-label="Example view">
+        <button id="view-train" class="view-toggle is-active" type="button">Train</button>
+        <button id="view-test" class="view-toggle" type="button">Test</button>
+        <button id="view-extra" class="view-toggle" type="button">Extra</button>
+      </div>
+      <div class="header-actions">
+        <button id="btn-compile" class="btn" type="button">Compile</button>
+        <button id="btn-run" class="btn" type="button">Run</button>
+        <button id="btn-export" class="btn btn-primary" type="button">Export ONNX</button>
+        <button id="btn-export-all" class="btn btn-primary" type="button">Export All</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Status strip ===== -->
+  <div id="status-bar" class="status-bar"></div>
+
+  <!-- ===== Three-column app shell ===== -->
+  <div id="app-shell">
+
+    <!-- ----- Left rail ----- -->
+    <aside id="left-rail" class="rail">
+      <section class="panel">
+        <button id="task-collapse-toggle" class="panel-toggle" type="button"
+                aria-expanded="true" aria-controls="task-grid">
+          <span class="panel-toggle-chevron" aria-hidden="true">&#9662;</span>
+          <span class="panel-title panel-title-inline">Task</span>
+          <span id="task-count-badge" class="panel-toggle-count"></span>
+        </button>
+        <div class="task-nav">
+          <input id="task-num" class="task-num-input" type="number" min="0" max="399" value="0">
+          <button id="task-prev" class="nav-btn" type="button" aria-label="Previous task">&lt;</button>
+          <button id="task-next" class="nav-btn" type="button" aria-label="Next task">&gt;</button>
+        </div>
+        <div id="task-grid" class="task-grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Project</h2>
+        <input id="project-name" class="text-input" type="text" placeholder="project name">
+        <div class="btn-row">
+          <button id="btn-project-new" class="btn btn-block" type="button">New</button>
+          <button id="btn-project-save" class="btn btn-block" type="button">Save</button>
+        </div>
+        <select id="project-select" class="select-input"></select>
+        <button id="btn-project-load" class="btn btn-block" type="button">Load Selected</button>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Add Node</h2>
+        <div id="node-palette" class="node-palette"></div>
+      </section>
+    </aside>
+
+    <!-- ----- Center column ----- -->
+    <main id="center-col">
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Examples</h2>
+          <span id="examples-meta" class="card-hint"></span>
+        </div>
+        <div id="examples" class="examples"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Graph</h2>
+          <span class="card-hint">Drag nodes. Select a node to edit its inputs and attributes.</span>
+        </div>
+        <div id="graph-canvas" class="graph-canvas">
+          <svg id="graph-edges" class="graph-edges"></svg>
+        </div>
+      </section>
+    </main>
+
+    <!-- ----- Right inspector ----- -->
+    <aside id="right-rail" class="rail">
+      <section class="panel">
+        <h2 class="panel-title">Inspector</h2>
+        <div id="inspector" class="inspector"></div>
+      </section>
+
+      <section class="panel">
+        <button id="notes-collapse-toggle" class="panel-toggle" type="button"
+                aria-expanded="true" aria-controls="notes-body">
+          <span class="panel-toggle-chevron" aria-hidden="true">&#9662;</span>
+          <span class="panel-title panel-title-inline">Notes</span>
+          <span id="notes-status" class="panel-toggle-count notes-status"></span>
+        </button>
+        <div id="notes-body" class="notes-body">
+          <textarea id="notes-text" class="notes-text"
+                    placeholder="Your thoughts on how to solve this task… (saved to disk per task)"></textarea>
+        </div>
+      </section>
+    </aside>
+
+  </div>
+
+  <!-- ===== Scripts (plain tags, no modules) ===== -->
+  <script src="/static/app.js"></script>
+  <script src="/static/render.js"></script>
+  <script src="/static/editor.js"></script>
+  <script src="/static/notes.js"></script>
+</body>
+</html>

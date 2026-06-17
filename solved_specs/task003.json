@@ -1,0 +1,49 @@
+{
+  "task": 3,
+  "nodes": [
+    {"id":"in","kind":"input"},
+
+    {"id":"c0","kind":"constant","tensor":{"dtype":"INT64","dims":[2],"values":[0,0]}},
+    {"id":"c2","kind":"constant","tensor":{"dtype":"INT64","dims":[2],"values":[2,0]}},
+    {"id":"c3","kind":"constant","tensor":{"dtype":"INT64","dims":[2],"values":[3,0]}},
+    {"id":"e3","kind":"constant","tensor":{"dtype":"INT64","dims":[2],"values":[3,3]}},
+    {"id":"e5","kind":"constant","tensor":{"dtype":"INT64","dims":[2],"values":[5,3]}},
+    {"id":"e6","kind":"constant","tensor":{"dtype":"INT64","dims":[2],"values":[6,3]}},
+    {"id":"ax","kind":"constant","tensor":{"dtype":"INT64","dims":[2],"values":[2,3]}},
+
+    {"id":"top6","kind":"op","op":"Slice","inputs":["in","c0","e6","ax"]},
+    {"id":"top3","kind":"op","op":"Slice","inputs":["in","c0","e3","ax"]},
+    {"id":"sA","kind":"op","op":"Slice","inputs":["in","c3","e6","ax"]},
+    {"id":"sB","kind":"op","op":"Slice","inputs":["in","c2","e5","ax"]},
+
+    {"id":"d","kind":"op","op":"Sub","inputs":["top3","sA"]},
+    {"id":"dd","kind":"op","op":"Mul","inputs":["d","d"]},
+    {"id":"ss","kind":"op","op":"ReduceSum","inputs":["dd"],"attrs":{"axes":[0,1,2,3],"keepdims":1}},
+
+    {"id":"half","kind":"constant","tensor":{"dtype":"FLOAT","dims":[],"values":[0.5]}},
+    {"id":"notP3","kind":"op","op":"Greater","inputs":["ss","half"]},
+
+    {"id":"bottom","kind":"op","op":"Where","inputs":["notP3","sB","sA"]},
+
+    {"id":"cat","kind":"op","op":"Concat","inputs":["top6","bottom"],"attrs":{"axis":2}},
+
+    {"id":"wrec","kind":"constant","tensor":{"dtype":"FLOAT","dims":[10,10,1,1],"values":[
+      1,0,0,0,0,0,0,0,0,0,
+      0,0,0,0,0,0,0,0,0,0,
+      0,1,0,0,0,0,0,0,0,0,
+      0,0,0,0,0,0,0,0,0,0,
+      0,0,0,0,0,0,0,0,0,0,
+      0,0,0,0,0,0,0,0,0,0,
+      0,0,0,0,0,0,0,0,0,0,
+      0,0,0,0,0,0,0,0,0,0,
+      0,0,0,0,0,0,0,0,0,0,
+      0,0,0,0,0,0,0,0,0,0
+    ]}},
+    {"id":"conv","kind":"op","op":"Conv","inputs":["cat","wrec"],"attrs":{"kernel_shape":[1,1],"pads":[0,0,0,0],"group":1}},
+
+    {"id":"pad","kind":"op","op":"Pad","inputs":["conv"],"attrs":{"pads":[0,0,0,0,0,0,21,27],"value":0.0,"mode":"constant"}},
+
+    {"id":"out","kind":"output","inputs":["pad"]}
+  ],
+  "positions":{}
+}

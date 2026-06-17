@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroGolf Lab — Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dash-page">
+  <header class="dash-header">
+    <div class="dash-header-brand">
+      <h1>NeuroGolf Lab</h1>
+      <p class="app-subtitle">Score distribution</p>
+    </div>
+    <nav class="dash-nav">
+      <a href="/" class="dash-nav-link">Editor</a>
+      <span class="dash-nav-link is-active">Dashboard</span>
+    </nav>
+    <div id="dash-meta" class="dash-meta"></div>
+  </header>
+
+  <div id="dash-stats" class="dash-stats"></div>
+
+  <div id="dash-error" class="dash-error" hidden></div>
+
+  <main id="dash-shell" class="dash-shell">
+    <section class="dash-panel dash-panel-charts">
+      <div class="dash-panel-head">
+        <h2 class="panel-title">Distribution</h2>
+        <div class="dash-tabs" role="tablist">
+          <button type="button" class="dash-tab is-active" data-dim="points">Points</button>
+          <button type="button" class="dash-tab" data-dim="cost">Cost</button>
+          <button type="button" class="dash-tab" data-dim="unsolved">Unsolved</button>
+          <button type="button" class="dash-tab" data-dim="failed">Failed</button>
+        </div>
+      </div>
+      <div id="dash-chart" class="dash-chart"></div>
+    </section>
+
+    <section class="dash-panel dash-panel-bucket">
+      <h2 id="bucket-title" class="panel-title">Bucket</h2>
+      <p id="bucket-hint" class="dash-hint">Click a bar to see tasks grouped by transform type.</p>
+      <div id="bucket-groups" class="bucket-groups"></div>
+    </section>
+
+    <section class="dash-panel dash-panel-detail">
+      <h2 id="detail-title" class="panel-title">Task</h2>
+      <div id="detail-body" class="detail-body">
+        <p class="dash-hint">Select a task to inspect score, classification, and run the established ONNX.</p>
+      </div>
+      <div id="detail-actions" class="detail-actions" hidden>
+        <a id="btn-open-lab" class="btn" href="/">Open in editor</a>
+        <button id="btn-validate" class="btn" type="button">Validate</button>
+        <button id="btn-run-one" class="btn" type="button">Run train #0</button>
+        <button id="btn-export-onnx" class="btn btn-primary" type="button">Export ONNX</button>
+      </div>
+      <div id="detail-run" class="detail-run"></div>
+      <pre id="detail-score" class="detail-score"></pre>
+    </section>
+  </main>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>

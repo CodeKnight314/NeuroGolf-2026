@@ -1,0 +1,1849 @@
+{
+ "task": 218,
+ "nodes": [
+  {
+   "id": "input",
+   "kind": "input"
+  },
+  {
+   "id": "v35",
+   "kind": "op",
+   "op": "Conv",
+   "inputs": [
+    "input",
+    "v13"
+   ],
+   "attrs": {
+    "kernel_shape": [
+     1,
+     1
+    ],
+    "pads": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "v36",
+   "kind": "op",
+   "op": "Slice",
+   "inputs": [
+    "v35",
+    "v14",
+    "v15",
+    "v16"
+   ]
+  },
+  {
+   "id": "v37",
+   "kind": "op",
+   "op": "ReduceSum",
+   "inputs": [
+    "v36"
+   ],
+   "attrs": {
+    "axes": [
+     3
+    ],
+    "keepdims": 1
+   }
+  },
+  {
+   "id": "v38",
+   "kind": "op",
+   "op": "ReduceSum",
+   "inputs": [
+    "v36"
+   ],
+   "attrs": {
+    "axes": [
+     2
+    ],
+    "keepdims": 1
+   }
+  },
+  {
+   "id": "v39",
+   "kind": "op",
+   "op": "Greater",
+   "inputs": [
+    "v37",
+    "v0"
+   ]
+  },
+  {
+   "id": "v41",
+   "kind": "op",
+   "op": "Greater",
+   "inputs": [
+    "v38",
+    "v0"
+   ]
+  },
+  {
+   "id": "v43",
+   "kind": "op",
+   "op": "Slice",
+   "inputs": [
+    "v36",
+    "v11",
+    "v18",
+    "v19"
+   ]
+  },
+  {
+   "id": "v44",
+   "kind": "op",
+   "op": "Slice",
+   "inputs": [
+    "v36",
+    "v12",
+    "v21",
+    "v19"
+   ]
+  },
+  {
+   "id": "v45",
+   "kind": "op",
+   "op": "Sub",
+   "inputs": [
+    "v43",
+    "v44"
+   ]
+  },
+  {
+   "id": "v46",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v45",
+    "v45"
+   ]
+  },
+  {
+   "id": "v47",
+   "kind": "op",
+   "op": "ReduceSum",
+   "inputs": [
+    "v46"
+   ],
+   "attrs": {
+    "axes": [
+     3
+    ],
+    "keepdims": 1
+   }
+  },
+  {
+   "id": "v48",
+   "kind": "op",
+   "op": "Greater",
+   "inputs": [
+    "v47",
+    "v0"
+   ]
+  },
+  {
+   "id": "v49",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v48"
+   ],
+   "attrs": {
+    "to": 1
+   }
+  },
+  {
+   "id": "v50_pre_bool",
+   "kind": "op",
+   "op": "Slice",
+   "inputs": [
+    "v39",
+    "v12",
+    "v11",
+    "v19"
+   ]
+  },
+  {
+   "id": "v50",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v50_pre_bool"
+   ],
+   "attrs": {
+    "to": 1
+   }
+  },
+  {
+   "id": "v51",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v50",
+    "v49"
+   ],
+   "attrs": {
+    "axis": 2
+   }
+  },
+  {
+   "id": "v52",
+   "kind": "op",
+   "op": "Where",
+   "inputs": [
+    "v39",
+    "v51",
+    "v7"
+   ]
+  },
+  {
+   "id": "v53",
+   "kind": "op",
+   "op": "Slice",
+   "inputs": [
+    "v36",
+    "v11",
+    "v18",
+    "v28"
+   ]
+  },
+  {
+   "id": "v54",
+   "kind": "op",
+   "op": "Slice",
+   "inputs": [
+    "v36",
+    "v12",
+    "v21",
+    "v28"
+   ]
+  },
+  {
+   "id": "v55",
+   "kind": "op",
+   "op": "Sub",
+   "inputs": [
+    "v53",
+    "v54"
+   ]
+  },
+  {
+   "id": "v56",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v55",
+    "v55"
+   ]
+  },
+  {
+   "id": "v57",
+   "kind": "op",
+   "op": "ReduceSum",
+   "inputs": [
+    "v56"
+   ],
+   "attrs": {
+    "axes": [
+     2
+    ],
+    "keepdims": 1
+   }
+  },
+  {
+   "id": "v58",
+   "kind": "op",
+   "op": "Greater",
+   "inputs": [
+    "v57",
+    "v0"
+   ]
+  },
+  {
+   "id": "v59",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v58"
+   ],
+   "attrs": {
+    "to": 1
+   }
+  },
+  {
+   "id": "v60_pre_bool",
+   "kind": "op",
+   "op": "Slice",
+   "inputs": [
+    "v41",
+    "v12",
+    "v11",
+    "v28"
+   ]
+  },
+  {
+   "id": "v60",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v60_pre_bool"
+   ],
+   "attrs": {
+    "to": 1
+   }
+  },
+  {
+   "id": "v61",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v60",
+    "v59"
+   ],
+   "attrs": {
+    "axis": 3
+   }
+  },
+  {
+   "id": "v62",
+   "kind": "op",
+   "op": "Where",
+   "inputs": [
+    "v41",
+    "v61",
+    "v7"
+   ]
+  },
+  {
+   "id": "v63",
+   "kind": "op",
+   "op": "CumSum",
+   "inputs": [
+    "v52",
+    "v4"
+   ]
+  },
+  {
+   "id": "v64",
+   "kind": "op",
+   "op": "CumSum",
+   "inputs": [
+    "v62",
+    "v5"
+   ]
+  },
+  {
+   "id": "v65",
+   "kind": "op",
+   "op": "Equal",
+   "inputs": [
+    "v63",
+    "v1"
+   ]
+  },
+  {
+   "id": "v67",
+   "kind": "op",
+   "op": "Where",
+   "inputs": [
+    "v65",
+    "v52",
+    "v7"
+   ]
+  },
+  {
+   "id": "v68",
+   "kind": "op",
+   "op": "Equal",
+   "inputs": [
+    "v64",
+    "v1"
+   ]
+  },
+  {
+   "id": "v70",
+   "kind": "op",
+   "op": "Where",
+   "inputs": [
+    "v68",
+    "v62",
+    "v7"
+   ]
+  },
+  {
+   "id": "v71",
+   "kind": "op",
+   "op": "ArgMax",
+   "inputs": [
+    "v67"
+   ],
+   "attrs": {
+    "axis": 2,
+    "keepdims": 0
+   }
+  },
+  {
+   "id": "v72",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v71",
+    "v11"
+   ]
+  },
+  {
+   "id": "v73",
+   "kind": "op",
+   "op": "ArgMax",
+   "inputs": [
+    "v70"
+   ],
+   "attrs": {
+    "axis": 3,
+    "keepdims": 0
+   }
+  },
+  {
+   "id": "v74",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v73",
+    "v11"
+   ]
+  },
+  {
+   "id": "v75",
+   "kind": "op",
+   "op": "ReduceSum",
+   "inputs": [
+    "v67"
+   ],
+   "attrs": {
+    "axes": [
+     2,
+     3
+    ],
+    "keepdims": 1
+   }
+  },
+  {
+   "id": "v76",
+   "kind": "op",
+   "op": "ReduceSum",
+   "inputs": [
+    "v70"
+   ],
+   "attrs": {
+    "axes": [
+     2,
+     3
+    ],
+    "keepdims": 1
+   }
+  },
+  {
+   "id": "v77",
+   "kind": "op",
+   "op": "Equal",
+   "inputs": [
+    "v63",
+    "v2"
+   ]
+  },
+  {
+   "id": "v79",
+   "kind": "op",
+   "op": "Where",
+   "inputs": [
+    "v77",
+    "v52",
+    "v7"
+   ]
+  },
+  {
+   "id": "v80",
+   "kind": "op",
+   "op": "Equal",
+   "inputs": [
+    "v64",
+    "v2"
+   ]
+  },
+  {
+   "id": "v82",
+   "kind": "op",
+   "op": "Where",
+   "inputs": [
+    "v80",
+    "v62",
+    "v7"
+   ]
+  },
+  {
+   "id": "v83",
+   "kind": "op",
+   "op": "ArgMax",
+   "inputs": [
+    "v79"
+   ],
+   "attrs": {
+    "axis": 2,
+    "keepdims": 0
+   }
+  },
+  {
+   "id": "v84",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v83",
+    "v11"
+   ]
+  },
+  {
+   "id": "v85",
+   "kind": "op",
+   "op": "ArgMax",
+   "inputs": [
+    "v82"
+   ],
+   "attrs": {
+    "axis": 3,
+    "keepdims": 0
+   }
+  },
+  {
+   "id": "v86",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v85",
+    "v11"
+   ]
+  },
+  {
+   "id": "v87",
+   "kind": "op",
+   "op": "ReduceSum",
+   "inputs": [
+    "v79"
+   ],
+   "attrs": {
+    "axes": [
+     2,
+     3
+    ],
+    "keepdims": 1
+   }
+  },
+  {
+   "id": "v88",
+   "kind": "op",
+   "op": "ReduceSum",
+   "inputs": [
+    "v82"
+   ],
+   "attrs": {
+    "axes": [
+     2,
+     3
+    ],
+    "keepdims": 1
+   }
+  },
+  {
+   "id": "v89",
+   "kind": "op",
+   "op": "Equal",
+   "inputs": [
+    "v63",
+    "v3"
+   ]
+  },
+  {
+   "id": "v91",
+   "kind": "op",
+   "op": "Where",
+   "inputs": [
+    "v89",
+    "v52",
+    "v7"
+   ]
+  },
+  {
+   "id": "v92",
+   "kind": "op",
+   "op": "Equal",
+   "inputs": [
+    "v64",
+    "v3"
+   ]
+  },
+  {
+   "id": "v94",
+   "kind": "op",
+   "op": "Where",
+   "inputs": [
+    "v92",
+    "v62",
+    "v7"
+   ]
+  },
+  {
+   "id": "v95",
+   "kind": "op",
+   "op": "ArgMax",
+   "inputs": [
+    "v91"
+   ],
+   "attrs": {
+    "axis": 2,
+    "keepdims": 0
+   }
+  },
+  {
+   "id": "v96",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v95",
+    "v11"
+   ]
+  },
+  {
+   "id": "v97",
+   "kind": "op",
+   "op": "ArgMax",
+   "inputs": [
+    "v94"
+   ],
+   "attrs": {
+    "axis": 3,
+    "keepdims": 0
+   }
+  },
+  {
+   "id": "v98",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v97",
+    "v11"
+   ]
+  },
+  {
+   "id": "v99",
+   "kind": "op",
+   "op": "ReduceSum",
+   "inputs": [
+    "v91"
+   ],
+   "attrs": {
+    "axes": [
+     2,
+     3
+    ],
+    "keepdims": 1
+   }
+  },
+  {
+   "id": "v100",
+   "kind": "op",
+   "op": "ReduceSum",
+   "inputs": [
+    "v94"
+   ],
+   "attrs": {
+    "axes": [
+     2,
+     3
+    ],
+    "keepdims": 1
+   }
+  },
+  {
+   "id": "v101",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v12",
+    "v12",
+    "v72",
+    "v74"
+   ],
+   "attrs": {
+    "axis": 0
+   }
+  },
+  {
+   "id": "v102",
+   "kind": "op",
+   "op": "Unsqueeze",
+   "inputs": [
+    "v101"
+   ],
+   "attrs": {
+    "axes": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "v103",
+   "kind": "op",
+   "op": "GatherND",
+   "inputs": [
+    "v36",
+    "v102"
+   ]
+  },
+  {
+   "id": "v104",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v103"
+   ],
+   "attrs": {
+    "to": 7
+   }
+  },
+  {
+   "id": "v105",
+   "kind": "op",
+   "op": "OneHot",
+   "inputs": [
+    "v104",
+    "v8",
+    "v9"
+   ],
+   "attrs": {
+    "axis": 1
+   }
+  },
+  {
+   "id": "v106",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v105",
+    "v10"
+   ]
+  },
+  {
+   "id": "v107",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v75",
+    "v76"
+   ]
+  },
+  {
+   "id": "v108",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v106",
+    "v107"
+   ]
+  },
+  {
+   "id": "v109",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v12",
+    "v12",
+    "v72",
+    "v86"
+   ],
+   "attrs": {
+    "axis": 0
+   }
+  },
+  {
+   "id": "v110",
+   "kind": "op",
+   "op": "Unsqueeze",
+   "inputs": [
+    "v109"
+   ],
+   "attrs": {
+    "axes": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "v111",
+   "kind": "op",
+   "op": "GatherND",
+   "inputs": [
+    "v36",
+    "v110"
+   ]
+  },
+  {
+   "id": "v112",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v111"
+   ],
+   "attrs": {
+    "to": 7
+   }
+  },
+  {
+   "id": "v113",
+   "kind": "op",
+   "op": "OneHot",
+   "inputs": [
+    "v112",
+    "v8",
+    "v9"
+   ],
+   "attrs": {
+    "axis": 1
+   }
+  },
+  {
+   "id": "v114",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v113",
+    "v10"
+   ]
+  },
+  {
+   "id": "v115",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v75",
+    "v88"
+   ]
+  },
+  {
+   "id": "v116",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v114",
+    "v115"
+   ]
+  },
+  {
+   "id": "v117",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v12",
+    "v12",
+    "v72",
+    "v98"
+   ],
+   "attrs": {
+    "axis": 0
+   }
+  },
+  {
+   "id": "v118",
+   "kind": "op",
+   "op": "Unsqueeze",
+   "inputs": [
+    "v117"
+   ],
+   "attrs": {
+    "axes": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "v119",
+   "kind": "op",
+   "op": "GatherND",
+   "inputs": [
+    "v36",
+    "v118"
+   ]
+  },
+  {
+   "id": "v120",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v119"
+   ],
+   "attrs": {
+    "to": 7
+   }
+  },
+  {
+   "id": "v121",
+   "kind": "op",
+   "op": "OneHot",
+   "inputs": [
+    "v120",
+    "v8",
+    "v9"
+   ],
+   "attrs": {
+    "axis": 1
+   }
+  },
+  {
+   "id": "v122",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v121",
+    "v10"
+   ]
+  },
+  {
+   "id": "v123",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v75",
+    "v100"
+   ]
+  },
+  {
+   "id": "v124",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v122",
+    "v123"
+   ]
+  },
+  {
+   "id": "v125",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v108",
+    "v116",
+    "v124"
+   ],
+   "attrs": {
+    "axis": 3
+   }
+  },
+  {
+   "id": "v126",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v12",
+    "v12",
+    "v84",
+    "v74"
+   ],
+   "attrs": {
+    "axis": 0
+   }
+  },
+  {
+   "id": "v127",
+   "kind": "op",
+   "op": "Unsqueeze",
+   "inputs": [
+    "v126"
+   ],
+   "attrs": {
+    "axes": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "v128",
+   "kind": "op",
+   "op": "GatherND",
+   "inputs": [
+    "v36",
+    "v127"
+   ]
+  },
+  {
+   "id": "v129",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v128"
+   ],
+   "attrs": {
+    "to": 7
+   }
+  },
+  {
+   "id": "v130",
+   "kind": "op",
+   "op": "OneHot",
+   "inputs": [
+    "v129",
+    "v8",
+    "v9"
+   ],
+   "attrs": {
+    "axis": 1
+   }
+  },
+  {
+   "id": "v131",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v130",
+    "v10"
+   ]
+  },
+  {
+   "id": "v132",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v87",
+    "v76"
+   ]
+  },
+  {
+   "id": "v133",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v131",
+    "v132"
+   ]
+  },
+  {
+   "id": "v134",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v12",
+    "v12",
+    "v84",
+    "v86"
+   ],
+   "attrs": {
+    "axis": 0
+   }
+  },
+  {
+   "id": "v135",
+   "kind": "op",
+   "op": "Unsqueeze",
+   "inputs": [
+    "v134"
+   ],
+   "attrs": {
+    "axes": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "v136",
+   "kind": "op",
+   "op": "GatherND",
+   "inputs": [
+    "v36",
+    "v135"
+   ]
+  },
+  {
+   "id": "v137",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v136"
+   ],
+   "attrs": {
+    "to": 7
+   }
+  },
+  {
+   "id": "v138",
+   "kind": "op",
+   "op": "OneHot",
+   "inputs": [
+    "v137",
+    "v8",
+    "v9"
+   ],
+   "attrs": {
+    "axis": 1
+   }
+  },
+  {
+   "id": "v139",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v138",
+    "v10"
+   ]
+  },
+  {
+   "id": "v140",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v87",
+    "v88"
+   ]
+  },
+  {
+   "id": "v141",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v139",
+    "v140"
+   ]
+  },
+  {
+   "id": "v142",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v12",
+    "v12",
+    "v84",
+    "v98"
+   ],
+   "attrs": {
+    "axis": 0
+   }
+  },
+  {
+   "id": "v143",
+   "kind": "op",
+   "op": "Unsqueeze",
+   "inputs": [
+    "v142"
+   ],
+   "attrs": {
+    "axes": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "v144",
+   "kind": "op",
+   "op": "GatherND",
+   "inputs": [
+    "v36",
+    "v143"
+   ]
+  },
+  {
+   "id": "v145",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v144"
+   ],
+   "attrs": {
+    "to": 7
+   }
+  },
+  {
+   "id": "v146",
+   "kind": "op",
+   "op": "OneHot",
+   "inputs": [
+    "v145",
+    "v8",
+    "v9"
+   ],
+   "attrs": {
+    "axis": 1
+   }
+  },
+  {
+   "id": "v147",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v146",
+    "v10"
+   ]
+  },
+  {
+   "id": "v148",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v87",
+    "v100"
+   ]
+  },
+  {
+   "id": "v149",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v147",
+    "v148"
+   ]
+  },
+  {
+   "id": "v150",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v133",
+    "v141",
+    "v149"
+   ],
+   "attrs": {
+    "axis": 3
+   }
+  },
+  {
+   "id": "v151",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v12",
+    "v12",
+    "v96",
+    "v74"
+   ],
+   "attrs": {
+    "axis": 0
+   }
+  },
+  {
+   "id": "v152",
+   "kind": "op",
+   "op": "Unsqueeze",
+   "inputs": [
+    "v151"
+   ],
+   "attrs": {
+    "axes": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "v153",
+   "kind": "op",
+   "op": "GatherND",
+   "inputs": [
+    "v36",
+    "v152"
+   ]
+  },
+  {
+   "id": "v154",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v153"
+   ],
+   "attrs": {
+    "to": 7
+   }
+  },
+  {
+   "id": "v155",
+   "kind": "op",
+   "op": "OneHot",
+   "inputs": [
+    "v154",
+    "v8",
+    "v9"
+   ],
+   "attrs": {
+    "axis": 1
+   }
+  },
+  {
+   "id": "v156",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v155",
+    "v10"
+   ]
+  },
+  {
+   "id": "v157",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v99",
+    "v76"
+   ]
+  },
+  {
+   "id": "v158",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v156",
+    "v157"
+   ]
+  },
+  {
+   "id": "v159",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v12",
+    "v12",
+    "v96",
+    "v86"
+   ],
+   "attrs": {
+    "axis": 0
+   }
+  },
+  {
+   "id": "v160",
+   "kind": "op",
+   "op": "Unsqueeze",
+   "inputs": [
+    "v159"
+   ],
+   "attrs": {
+    "axes": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "v161",
+   "kind": "op",
+   "op": "GatherND",
+   "inputs": [
+    "v36",
+    "v160"
+   ]
+  },
+  {
+   "id": "v162",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v161"
+   ],
+   "attrs": {
+    "to": 7
+   }
+  },
+  {
+   "id": "v163",
+   "kind": "op",
+   "op": "OneHot",
+   "inputs": [
+    "v162",
+    "v8",
+    "v9"
+   ],
+   "attrs": {
+    "axis": 1
+   }
+  },
+  {
+   "id": "v164",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v163",
+    "v10"
+   ]
+  },
+  {
+   "id": "v165",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v99",
+    "v88"
+   ]
+  },
+  {
+   "id": "v166",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v164",
+    "v165"
+   ]
+  },
+  {
+   "id": "v167",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v12",
+    "v12",
+    "v96",
+    "v98"
+   ],
+   "attrs": {
+    "axis": 0
+   }
+  },
+  {
+   "id": "v168",
+   "kind": "op",
+   "op": "Unsqueeze",
+   "inputs": [
+    "v167"
+   ],
+   "attrs": {
+    "axes": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "v169",
+   "kind": "op",
+   "op": "GatherND",
+   "inputs": [
+    "v36",
+    "v168"
+   ]
+  },
+  {
+   "id": "v170",
+   "kind": "op",
+   "op": "Cast",
+   "inputs": [
+    "v169"
+   ],
+   "attrs": {
+    "to": 7
+   }
+  },
+  {
+   "id": "v171",
+   "kind": "op",
+   "op": "OneHot",
+   "inputs": [
+    "v170",
+    "v8",
+    "v9"
+   ],
+   "attrs": {
+    "axis": 1
+   }
+  },
+  {
+   "id": "v172",
+   "kind": "op",
+   "op": "Reshape",
+   "inputs": [
+    "v171",
+    "v10"
+   ]
+  },
+  {
+   "id": "v173",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v99",
+    "v100"
+   ]
+  },
+  {
+   "id": "v174",
+   "kind": "op",
+   "op": "Mul",
+   "inputs": [
+    "v172",
+    "v173"
+   ]
+  },
+  {
+   "id": "v175",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v158",
+    "v166",
+    "v174"
+   ],
+   "attrs": {
+    "axis": 3
+   }
+  },
+  {
+   "id": "v176",
+   "kind": "op",
+   "op": "Concat",
+   "inputs": [
+    "v125",
+    "v150",
+    "v175"
+   ],
+   "attrs": {
+    "axis": 2
+   }
+  },
+  {
+   "id": "output",
+   "kind": "op",
+   "op": "Pad",
+   "inputs": [
+    "v176",
+    "v6",
+    "v7"
+   ]
+  },
+  {
+   "id": "v0",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "FLOAT",
+    "dims": [
+     1
+    ],
+    "values": [
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "v1",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "FLOAT",
+    "dims": [
+     1
+    ],
+    "values": [
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "v2",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "FLOAT",
+    "dims": [
+     1
+    ],
+    "values": [
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "v3",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "FLOAT",
+    "dims": [
+     1
+    ],
+    "values": [
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "v4",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [],
+    "values": 2
+   }
+  },
+  {
+   "id": "v5",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [],
+    "values": 3
+   }
+  },
+  {
+   "id": "v6",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [
+     8
+    ],
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     27,
+     27
+    ]
+   }
+  },
+  {
+   "id": "v7",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "FLOAT",
+    "dims": [],
+    "values": 0.0
+   }
+  },
+  {
+   "id": "v8",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [],
+    "values": 10
+   }
+  },
+  {
+   "id": "v9",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "FLOAT",
+    "dims": [
+     2
+    ],
+    "values": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "v10",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [
+     4
+    ],
+    "values": [
+     1,
+     10,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "v11",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [
+     1
+    ],
+    "values": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "v12",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [
+     1
+    ],
+    "values": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "v13",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "FLOAT",
+    "dims": [
+     1,
+     10,
+     1,
+     1
+    ],
+    "values": [
+     [
+      [
+       [
+        0.0
+       ]
+      ],
+      [
+       [
+        1.0
+       ]
+      ],
+      [
+       [
+        2.0
+       ]
+      ],
+      [
+       [
+        3.0
+       ]
+      ],
+      [
+       [
+        4.0
+       ]
+      ],
+      [
+       [
+        5.0
+       ]
+      ],
+      [
+       [
+        6.0
+       ]
+      ],
+      [
+       [
+        7.0
+       ]
+      ],
+      [
+       [
+        8.0
+       ]
+      ],
+      [
+       [
+        9.0
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "v14",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [
+     2
+    ],
+    "values": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "v15",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [
+     2
+    ],
+    "values": [
+     21,
+     21
+    ]
+   }
+  },
+  {
+   "id": "v16",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [
+     2
+    ],
+    "values": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "v18",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [
+     1
+    ],
+    "values": [
+     21
+    ]
+   }
+  },
+  {
+   "id": "v19",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [
+     1
+    ],
+    "values": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "v21",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [
+     1
+    ],
+    "values": [
+     20
+    ]
+   }
+  },
+  {
+   "id": "v28",
+   "kind": "constant",
+   "tensor": {
+    "dtype": "INT64",
+    "dims": [
+     1
+    ],
+    "values": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "output",
+   "kind": "output",
+   "inputs": [
+    "output"
+   ]
+  }
+ ],
+ "positions": {}
+}

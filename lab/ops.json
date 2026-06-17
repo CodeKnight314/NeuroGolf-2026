@@ -1,0 +1,420 @@
+{
+  "opset": 10,
+  "ir_version": 10,
+  "note": "Op definitions are accurate for ai.onnx opset 10. Attribute-vs-input layout and type constraints reflect the latest op version <= 10 (e.g. Slice-10 uses index INPUTS; Pad-2/Clip-6/Reduce-1/ArgMax-1 use ATTRIBUTES; Equal-7 does NOT accept float).",
+  "dtypes": [
+    {"name": "FLOAT", "value": 1},
+    {"name": "BOOL", "value": 9},
+    {"name": "INT64", "value": 7},
+    {"name": "INT32", "value": 6},
+    {"name": "INT8", "value": 3},
+    {"name": "DOUBLE", "value": 11}
+  ],
+  "special": {
+    "input": {
+      "label": "Input",
+      "doc": "Graph input 'input', a FLOAT (1,10,30,30) one-hot grid. Exactly one per graph. Emits no ONNX node.",
+      "out_dtype": "float",
+      "produces": "input"
+    },
+    "output": {
+      "label": "Output",
+      "doc": "Graph output 'output', a FLOAT (1,10,30,30) tensor; thresholded (>0) and compared to the expected one-hot. Exactly one per graph, exactly one input. The source tensor is renamed to 'output' (memory-free); if its dtype is not FLOAT the compiler inserts a Cast to FLOAT.",
+      "inputs": [{"name": "source", "dtype_hint": "FLOAT"}],
+      "produces": "output"
+    },
+    "constant": {
+      "label": "Constant",
+      "doc": "A constant tensor. Compiled to a graph INITIALIZER (counts as params, but is MEMORY-FREE), not an ONNX Constant node. Use for Conv weights, thresholds, reshape/slice index vectors, etc. A scalar (shape []) costs 1 param.",
+      "out_dtype": "constant",
+      "tensor": {"dtype": "FLOAT", "dims": [], "values": [0.0]}
+    }
+  },
+  "ops": [
+    {
+      "op": "Conv", "category": "conv", "label": "Conv",
+      "doc": "2-D convolution. W is (out_ch, in_ch/group, kH, kW) as an initializer; optional bias B is (out_ch,). The workhorse for per-cell and neighborhood color logic.",
+      "inputs": [
+        {"name": "X", "dtype_hint": "FLOAT"},
+        {"name": "W", "dtype_hint": "FLOAT"},
+        {"name": "B", "dtype_hint": "FLOAT", "optional": true}
+      ],
+      "attrs": [
+        {"name": "kernel_shape", "type": "ints", "default": [1, 1]},
+        {"name": "pads", "type": "ints", "default": [0, 0, 0, 0]},
+        {"name": "strides", "type": "ints", "default": [1, 1]},
+        {"name": "dilations", "type": "ints", "default": [1, 1]},
+        {"name": "group", "type": "int", "default": 1}
+      ],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "ConvTranspose", "category": "conv", "label": "ConvTranspose",
+      "doc": "Transposed convolution (upsampling). W is (in_ch, out_ch/group, kH, kW).",
+      "inputs": [
+        {"name": "X", "dtype_hint": "FLOAT"},
+        {"name": "W", "dtype_hint": "FLOAT"},
+        {"name": "B", "dtype_hint": "FLOAT", "optional": true}
+      ],
+      "attrs": [
+        {"name": "kernel_shape", "type": "ints", "default": [1, 1]},
+        {"name": "strides", "type": "ints", "default": [1, 1]},
+        {"name": "pads", "type": "ints", "default": [0, 0, 0, 0]},
+        {"name": "group", "type": "int", "default": 1}
+      ],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "MaxPool", "category": "pool", "label": "MaxPool",
+      "doc": "Max pooling over a sliding window.",
+      "inputs": [{"name": "X", "dtype_hint": "FLOAT"}],
+      "attrs": [
+        {"name": "kernel_shape", "type": "ints", "default": [2, 2]},
+        {"name": "pads", "type": "ints", "default": [0, 0, 0, 0]},
+        {"name": "strides", "type": "ints", "default": [1, 1]}
+      ],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "AveragePool", "category": "pool", "label": "AveragePool",
+      "doc": "Average pooling over a sliding window.",
+      "inputs": [{"name": "X", "dtype_hint": "FLOAT"}],
+      "attrs": [
+        {"name": "kernel_shape", "type": "ints", "default": [2, 2]},
+        {"name": "pads", "type": "ints", "default": [0, 0, 0, 0]},
+        {"name": "strides", "type": "ints", "default": [1, 1]},
+        {"name": "count_include_pad", "type": "int", "default": 0}
+      ],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Cast", "category": "convert", "label": "Cast",
+      "doc": "Cast a tensor to another dtype. Commonly bool->FLOAT before Output, or FLOAT->INT32 before Equal.",
+      "inputs": [{"name": "input"}],
+      "attrs": [{"name": "to", "type": "dtype", "default": 1}],
+      "out_dtype": "cast"
+    },
+    {
+      "op": "Identity", "category": "convert", "label": "Identity",
+      "doc": "Pass-through copy.",
+      "inputs": [{"name": "input"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Equal", "category": "compare", "label": "Equal",
+      "doc": "Element-wise A == B (broadcasting). OPSET 10: inputs must be BOOL/INT32/INT64 (NOT float). Cast floats to INT32 first, or use Greater/Less on floats.",
+      "inputs": [{"name": "A", "dtype_hint": "INT32"}, {"name": "B", "dtype_hint": "INT32"}],
+      "attrs": [],
+      "out_dtype": "bool"
+    },
+    {
+      "op": "Greater", "category": "compare", "label": "Greater",
+      "doc": "Element-wise A > B (broadcasting). Accepts float at opset 10 (Greater-9). Use with a 0.5 threshold to test one-hot presence.",
+      "inputs": [{"name": "A", "dtype_hint": "FLOAT"}, {"name": "B", "dtype_hint": "FLOAT"}],
+      "attrs": [],
+      "out_dtype": "bool"
+    },
+    {
+      "op": "Less", "category": "compare", "label": "Less",
+      "doc": "Element-wise A < B (broadcasting). Accepts float at opset 10 (Less-9).",
+      "inputs": [{"name": "A", "dtype_hint": "FLOAT"}, {"name": "B", "dtype_hint": "FLOAT"}],
+      "attrs": [],
+      "out_dtype": "bool"
+    },
+    {
+      "op": "Not", "category": "logic", "label": "Not",
+      "doc": "Element-wise logical NOT (BOOL in, BOOL out).",
+      "inputs": [{"name": "X", "dtype_hint": "BOOL"}],
+      "attrs": [],
+      "out_dtype": "bool"
+    },
+    {
+      "op": "And", "category": "logic", "label": "And",
+      "doc": "Element-wise logical AND (BOOL, broadcasting).",
+      "inputs": [{"name": "A", "dtype_hint": "BOOL"}, {"name": "B", "dtype_hint": "BOOL"}],
+      "attrs": [],
+      "out_dtype": "bool"
+    },
+    {
+      "op": "Or", "category": "logic", "label": "Or",
+      "doc": "Element-wise logical OR (BOOL, broadcasting).",
+      "inputs": [{"name": "A", "dtype_hint": "BOOL"}, {"name": "B", "dtype_hint": "BOOL"}],
+      "attrs": [],
+      "out_dtype": "bool"
+    },
+    {
+      "op": "Xor", "category": "logic", "label": "Xor",
+      "doc": "Element-wise logical XOR (BOOL, broadcasting).",
+      "inputs": [{"name": "A", "dtype_hint": "BOOL"}, {"name": "B", "dtype_hint": "BOOL"}],
+      "attrs": [],
+      "out_dtype": "bool"
+    },
+    {
+      "op": "Where", "category": "logic", "label": "Where",
+      "doc": "Element-wise select: condition ? X : Y (broadcasting). Output dtype = X.",
+      "inputs": [{"name": "condition", "dtype_hint": "BOOL"}, {"name": "X"}, {"name": "Y"}],
+      "attrs": [],
+      "out_dtype": "where"
+    },
+    {
+      "op": "Add", "category": "math", "label": "Add",
+      "doc": "Element-wise A + B (broadcasting).",
+      "inputs": [{"name": "A"}, {"name": "B"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Sub", "category": "math", "label": "Sub",
+      "doc": "Element-wise A - B (broadcasting).",
+      "inputs": [{"name": "A"}, {"name": "B"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Mul", "category": "math", "label": "Mul",
+      "doc": "Element-wise A * B (broadcasting).",
+      "inputs": [{"name": "A"}, {"name": "B"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Div", "category": "math", "label": "Div",
+      "doc": "Element-wise A / B (broadcasting).",
+      "inputs": [{"name": "A"}, {"name": "B"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Sum", "category": "math", "label": "Sum",
+      "doc": "Element-wise sum of a list of tensors (broadcasting).",
+      "inputs": [{"name": "data_0"}, {"name": "data_1"}],
+      "variadic": true,
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Max", "category": "math", "label": "Max",
+      "doc": "Element-wise max of a list of tensors (broadcasting).",
+      "inputs": [{"name": "data_0"}, {"name": "data_1"}],
+      "variadic": true,
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Min", "category": "math", "label": "Min",
+      "doc": "Element-wise min of a list of tensors (broadcasting).",
+      "inputs": [{"name": "data_0"}, {"name": "data_1"}],
+      "variadic": true,
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Neg", "category": "math", "label": "Neg",
+      "doc": "Element-wise negation.",
+      "inputs": [{"name": "X"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Abs", "category": "math", "label": "Abs",
+      "doc": "Element-wise absolute value.",
+      "inputs": [{"name": "X"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Sign", "category": "math", "label": "Sign",
+      "doc": "Element-wise sign (-1/0/1).",
+      "inputs": [{"name": "X"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Relu", "category": "math", "label": "Relu",
+      "doc": "Element-wise max(0, x).",
+      "inputs": [{"name": "X", "dtype_hint": "FLOAT"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Clip", "category": "math", "label": "Clip",
+      "doc": "Clamp values to [min, max]. OPSET 10: min/max are ATTRIBUTES (Clip-6).",
+      "inputs": [{"name": "input", "dtype_hint": "FLOAT"}],
+      "attrs": [
+        {"name": "min", "type": "float", "default": 0.0},
+        {"name": "max", "type": "float", "default": 1.0}
+      ],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "ReduceSum", "category": "reduce", "label": "ReduceSum",
+      "doc": "Sum along axes. OPSET 10: axes is an ATTRIBUTE (ReduceSum-1).",
+      "inputs": [{"name": "data"}],
+      "attrs": [
+        {"name": "axes", "type": "ints", "default": [1]},
+        {"name": "keepdims", "type": "int", "default": 1}
+      ],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "ReduceMax", "category": "reduce", "label": "ReduceMax",
+      "doc": "Max along axes. OPSET 10: axes is an ATTRIBUTE.",
+      "inputs": [{"name": "data"}],
+      "attrs": [
+        {"name": "axes", "type": "ints", "default": [1]},
+        {"name": "keepdims", "type": "int", "default": 1}
+      ],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "ReduceMin", "category": "reduce", "label": "ReduceMin",
+      "doc": "Min along axes. OPSET 10: axes is an ATTRIBUTE.",
+      "inputs": [{"name": "data"}],
+      "attrs": [
+        {"name": "axes", "type": "ints", "default": [1]},
+        {"name": "keepdims", "type": "int", "default": 1}
+      ],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "ReduceMean", "category": "reduce", "label": "ReduceMean",
+      "doc": "Mean along axes. OPSET 10: axes is an ATTRIBUTE.",
+      "inputs": [{"name": "data"}],
+      "attrs": [
+        {"name": "axes", "type": "ints", "default": [1]},
+        {"name": "keepdims", "type": "int", "default": 1}
+      ],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "ArgMax", "category": "reduce", "label": "ArgMax",
+      "doc": "Index of max along an axis (e.g. axis=1 collapses the 10 color channels). Output is INT64. OPSET 10: axis/keepdims are ATTRIBUTES (ArgMax-1).",
+      "inputs": [{"name": "data"}],
+      "attrs": [
+        {"name": "axis", "type": "int", "default": 1},
+        {"name": "keepdims", "type": "int", "default": 1}
+      ],
+      "out_dtype": "int64"
+    },
+    {
+      "op": "ArgMin", "category": "reduce", "label": "ArgMin",
+      "doc": "Index of min along an axis. Output is INT64. OPSET 10: axis/keepdims are ATTRIBUTES.",
+      "inputs": [{"name": "data"}],
+      "attrs": [
+        {"name": "axis", "type": "int", "default": 1},
+        {"name": "keepdims", "type": "int", "default": 1}
+      ],
+      "out_dtype": "int64"
+    },
+    {
+      "op": "Transpose", "category": "shape", "label": "Transpose",
+      "doc": "Permute axes. Useful for flips/rotations together with Slice. perm is a permutation of [0..rank-1].",
+      "inputs": [{"name": "data"}],
+      "attrs": [{"name": "perm", "type": "ints", "default": [0, 1, 3, 2]}],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Concat", "category": "shape", "label": "Concat",
+      "doc": "Concatenate tensors along an axis. Useful for tiling.",
+      "inputs": [{"name": "data_0"}, {"name": "data_1"}],
+      "variadic": true,
+      "attrs": [{"name": "axis", "type": "int", "default": 2}],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Slice", "category": "shape", "label": "Slice",
+      "doc": "Extract a sub-tensor. OPSET 10: starts/ends/axes/steps are INT64 tensor INPUTS (provide via Constant nodes), NOT attributes.",
+      "inputs": [
+        {"name": "data"},
+        {"name": "starts", "dtype_hint": "INT64"},
+        {"name": "ends", "dtype_hint": "INT64"},
+        {"name": "axes", "dtype_hint": "INT64", "optional": true},
+        {"name": "steps", "dtype_hint": "INT64", "optional": true}
+      ],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Pad", "category": "shape", "label": "Pad",
+      "doc": "Pad a tensor. OPSET 10: pads/value/mode are ATTRIBUTES (Pad-2). pads is [x1_begin,...,xN_begin, x1_end,...,xN_end].",
+      "inputs": [{"name": "data"}],
+      "attrs": [
+        {"name": "pads", "type": "ints", "default": [0, 0, 0, 0, 0, 0, 0, 0]},
+        {"name": "value", "type": "float", "default": 0.0},
+        {"name": "mode", "type": "string", "default": "constant"}
+      ],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Reshape", "category": "shape", "label": "Reshape",
+      "doc": "Reshape data to a new shape. shape is an INT64 tensor INPUT (provide via a Constant node); a dim of -1 is inferred, 0 keeps the original.",
+      "inputs": [{"name": "data"}, {"name": "shape", "dtype_hint": "INT64"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Gather", "category": "shape", "label": "Gather",
+      "doc": "Gather slices along an axis using INT64 indices (provide indices via a Constant node).",
+      "inputs": [{"name": "data"}, {"name": "indices", "dtype_hint": "INT64"}],
+      "attrs": [{"name": "axis", "type": "int", "default": 0}],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Tile", "category": "shape", "label": "Tile",
+      "doc": "Repeat a tensor along each axis. repeats is an INT64 tensor INPUT of length=rank (provide via a Constant node). Useful for tiling tasks.",
+      "inputs": [{"name": "input"}, {"name": "repeats", "dtype_hint": "INT64"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Expand", "category": "shape", "label": "Expand",
+      "doc": "Broadcast a tensor to a larger shape. shape is an INT64 tensor INPUT.",
+      "inputs": [{"name": "input"}, {"name": "shape", "dtype_hint": "INT64"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Squeeze", "category": "shape", "label": "Squeeze",
+      "doc": "Remove size-1 dims. OPSET 10: axes is an ATTRIBUTE (Squeeze-1).",
+      "inputs": [{"name": "data"}],
+      "attrs": [{"name": "axes", "type": "ints", "default": [1]}],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Unsqueeze", "category": "shape", "label": "Unsqueeze",
+      "doc": "Insert size-1 dims. OPSET 10: axes is an ATTRIBUTE (Unsqueeze-1).",
+      "inputs": [{"name": "data"}],
+      "attrs": [{"name": "axes", "type": "ints", "default": [1]}],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "DepthToSpace", "category": "scale", "label": "DepthToSpace",
+      "doc": "Rearrange depth into spatial blocks (upscaling). OPSET 10: only blocksize (DepthToSpace-1).",
+      "inputs": [{"name": "input"}],
+      "attrs": [{"name": "blocksize", "type": "int", "default": 2}],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "SpaceToDepth", "category": "scale", "label": "SpaceToDepth",
+      "doc": "Rearrange spatial blocks into depth (downscaling).",
+      "inputs": [{"name": "input"}],
+      "attrs": [{"name": "blocksize", "type": "int", "default": 2}],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "Resize", "category": "scale", "label": "Resize",
+      "doc": "Resize by scales. OPSET 10 (Resize-10): inputs are X and a FLOAT scales tensor (length=rank, provide via a Constant node); mode is an attribute.",
+      "inputs": [{"name": "X"}, {"name": "scales", "dtype_hint": "FLOAT"}],
+      "attrs": [{"name": "mode", "type": "string", "default": "nearest"}],
+      "out_dtype": "input0"
+    },
+    {
+      "op": "MatMul", "category": "math", "label": "MatMul",
+      "doc": "Matrix product (broadcasting on batch dims). FLOAT inputs.",
+      "inputs": [{"name": "A", "dtype_hint": "FLOAT"}, {"name": "B", "dtype_hint": "FLOAT"}],
+      "attrs": [],
+      "out_dtype": "input0"
+    }
+  ]
+}
