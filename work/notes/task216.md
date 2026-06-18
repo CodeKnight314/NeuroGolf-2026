@@ -32,3 +32,14 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: f16:24800B, i32:6564B, f32:4080B, u8:3401B, i8:3204B, bool:1249B, i64:24B
 - dominant tensor: cidx30 [1, 1, 30, 30] f32 (3600B)
 - optimization landed on: low-precision f16 planes; works on ~1x1 crop, Pad to 30 (output-free); reduced-channel intermediate C=1; Einsum/Conv value-plane collapse; reduction-based feature extraction
+
+## tick47 (claude-derive 2026-06-17): BROADCAST-CONSTANT COLLAPSE 46635->45115 (+0.033), 266/266
+Collapsed 4 row/col index-plane consts Ridx/negRidx16 (1,1,20,20)->(1,1,20,1), Cidx/negCidx16
+->(1,1,1,20); each consumed only by a Where whose output shape is set by the other operands,
+so the reduced rank broadcasts byte-identically. -1520 params. Byte-IDENTICAL transform =>
+hidden-safe even though t216 is WALL.
+REMAINING FAT (for a dedicated pass — empty-value_info team-merge net, local cost may be
+partly over-charged so confirm true cost via profiler first): 4x i32 (1,1,20,20) index Casts
+@1600 (=6400) feeding GatherElements (i32 index dtype is LOCKED, can't demote further); 7x f16
+(1,1,20,20) Where @800; Conv f32 (1,1,30,30) @3600 input-coupled. The MatMul/GatherElements
+renderer is the real elephant — needs algorithmic understanding, not a structural sweep.

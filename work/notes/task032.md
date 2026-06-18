@@ -29,3 +29,14 @@ FOOTGUN (cost a reload): a Cast node WRITING a demoted tensor needs its `to` ATT
 FLOAT16 too (Cast output dtype is the attr, not the input) — retyping only value_info gives
 "Type (float16) of output arg (nonzero_mask) does not match expected (float)". The i32 index
 Cast (target_r_int) is left alone.
+
+## DROP-RESHAPE / 3D-RESTRUCTURE (claude-derive) — 1693 -> 1617, +0.0459. 266/266.
+`scratch_task032_drop3d.py`. The head was Einsum->ng_enc (1,6,6) f32 -> Cast -> ng_enc_h (1,6,6) f16
+-> Reshape -> encoded (1,1,6,6) f16. ng_enc_h was a pure 72B middleman. DROPPED the Reshape: Cast
+ng_enc straight to a 3D `encoded` (1,6,6) f16 and ran ALL downstream gravity logic in 3D — every
+(1,1,6,6) plane -> (1,6,6) (same memory), axes [2,3]->[1,2], ReduceSum axes [2]->[1], CumSum axis
+2->1, ScatterElements axis 2->1. Eliminated ng_enc_h (72B) + ng_shape4d init (4 params).
+FOOTGUN: rank-4 const operands (one_f (1,1,1,1)) re-inflate a 3D op back to rank 4 via broadcast —
+had to demote one_f -> (1,1,1). conv_w (1,10,1,1) KEPT rank-4 on purpose: final Equal broadcasts
+(1,6,6) -> (1,10,6,6). H is DYNAMIC here (grids 4x4/5x5/6x6 cropped to 6x6) so Sign/ReduceSum/Sqrt
+cannot be const-folded.

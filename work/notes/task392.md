@@ -18,3 +18,20 @@ GENERAL (output-collapse): when a net pads a small result to 30x30 EARLY and the
 broadcast-scalar Muls / per-channel assembly before output, the Pad commutes to the END — do all
 masking/assembly at grid size and Pad the assembled [1,10,h,w] ONCE to output (free). Pairs with
 ReduceMax/ReduceSum-over-input collapse (a full-frame reduce == grid reduce since out-of-grid is 0).
+
+## tick51 pass — VALUE-PLANE COLLAPSE of the one-hot Concat tail (7502 -> 5492, +0.31, claude-derive)
+The output one-hot `out10` [1,10,10,10] f16 (2000) was Concat of 10 channel planes:
+  ch0 = v7_10 (ALL-ZERO const, never active — 100 wasted params),
+  ch5 = v57 = (1 - v54)  -> background color 5,
+  ch{1,2,3,4,6,7,8,9} = v54 * flag_c   (8 Mul planes @ 200 = 1600; single fg color).
+Probe-verified: v54 ∈ {0,1} always, v57==1-v54 always, ch0 never active.
+COLLAPSE to a uint8 value plane (drops out10 2000 + 8 Mul planes 1600 + v7_10 100 = 3700,
+adds ~1700): fgc = ReduceSum(Concat(v61..v68) * [1,2,3,4,6,7,8,9]) = the single fg color;
+  v_val = 5*v57 + v54*fgc  -> Cast u8 [1,1,10,10]
+  v_val_pad = Pad(v_val, sentinel=255) [1,1,30,30] u8 (900)   (255 => off-grid one-hot all-zero)
+  output = Equal(v_val_pad, palette[0..9] u8)  -> BOOL [1,10,30,30] (free)
+Required opset 10 -> 14 (uint8 Pad + uint8 Equal; opset-10 Pad is float-only AND Equal is
+int-only -> can't compose a value plane). Used onnx.version_converter to bump (auto-fixes the
+existing ReduceSum/Unsqueeze axes->input), then replaced the tail. 266/266 byte-exact.
+HIDDEN-SAFE on WALL: byte-identical function to the prior verified net (same fg-single-color
+assumption the original already relied on). Output type set BOOL.

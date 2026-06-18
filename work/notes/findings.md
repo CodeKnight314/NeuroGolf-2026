@@ -5253,3 +5253,720 @@ integer planes collapse. FLOOR REMINDER: the value/occupancy plane feeding it is
 Einsum/Conv/Slice of the f32 `input` (boundary, forced f32) — casting THAT is net-zero (the
 boundary tensor stays f32 and the cast adds a tensor); only demote planes DOWNSTREAM of the
 boundary that are provably integer/binary AND not re-read by a float-forcing op (Conv/Mod/Div).
+
+## tick44 — U8-MAX REVERT (Kaggle-only) + f32-input-reader floor CONFIRMED (claude-derive 2026-06-17)
+TWO results from a bbox/flood/object-move focus sweep:
+
+**(1) U8-MAX/MIN REVERT lever (+0.1366 on t243, PENDING KAGGLE).** A locally-gated net that
+demoted `Max(a,b)->Where(Greater(a,b),a,b)` (or Min->Where(Less)) purely to dodge local ORT's
+missing uint8 Max/Min kernel pays one wasted bool plane (size = the Max output's elem count)
+per swap. On Kaggle uint8 Max/Min works -> revert each pair to a single `Max`/`Min`, dropping
+the comparison's bool plane. Byte-IDENTICAL function (strict-Greater ties -> b==a) => hidden-safe
+even on WALL. Verify locally via the int32 shim (Cast u8->i32 around each Max, run, Cast back —
+no change to submitted bytes); cost = static (tight value_info => static==true). CAN'T gate.py-
+adopt (won't load locally). Scan: `/tmp/scan_maxwhere.py` over work/best — t243 is the only big
+one (28 swaps = 9072B); t161/t169 crumbs. Staged at work/pending_kaggle/.
+
+**(2) f32-INPUT-READER FLOOR re-confirmed comprehensively (negative result — don't re-chase).**
+Hoped lever: read the f32 one-hot `input` via `Greater(input,0.5)`->bool in ONE op to skip a
+large f32 input-crop plane. Scanned all best nets (/tmp/scan_f32reader.py) for `f32 input-reader
+-> Cast(smaller)`. Verdict: DOMINATED in every evaluable case:
+  - Conv/Einsum readers (most hits, incl t118/t255/t233/t383...): input-coupling — Conv MUST
+    output f32 from f32 input; can't be reached by a comparison. FLOORED (as memory said).
+  - Multi-channel Slice->Cast (t096 f16-unevaluable; t243 u8-body): u8/f16 body needs the cast
+    BACK, so Greater-full(9000)+Slice+Cast >= Slice-f32+Cast. Only ~+0.02, not worth.
+  - Single-channel [1,1,30,30] Slice->Cast (t145/t349/t204/t170/...): Greater thresholds ALL 10
+    channels (9000B) to use 1 -> LOSES vs Slice-f32(3600)+Cast.
+Also confirmed: local ORT has u8 MaxPool but NOT bool MaxPool (so flood bodies are locked to u8,
+which is why u8 Max-emulation via Where(Greater) was used). t174/t308/t367 spot-checked floored
+(working sizes = true variable output size, not margin; t367 5th spread hop is NOT a no-op:
+trimming -> 250/266).
+
+## tick45 — CONV-BIAS THRESHOLD FOLD (drop a bool match-plane) [+0.069 t69]
+When a net does `C=Conv(mask,kernel)` then thresholds the integer count via
+`Equal(C,N)->bool->Cast->float` to feed a downstream float op (ConvTranspose/MatMul),
+fold the threshold into the Conv BIAS and replace Equal+Cast with one Relu:
+  - Conv bias is a 3rd input and may be NON-CONSTANT (like a data-dependent weight).
+  - Set B = 1 - N (N = ReduceSum(kernel); Reshape to [out_ch]). Then C' = C+1-N and
+    `Relu(C')` = 1 exactly at the exact-match peaks (C=N), 0 elsewhere (C<=N-1 -> C'<=0).
+  - Drops the bool match-plane intermediate (1B/elem) entirely; the Relu reuses the
+    float slot the Cast occupied. Bias/reshape are [out_ch]-sized, negligible.
+  - Works for any "exact-count match -> indicator -> float consumer" tail where the
+    pre-threshold value is integer and the match is the unique maximum.
+
+  - CANDIDATES for this fold (frontier scan): t363 (valid_placement=Equal(match_count,template_size)
+    ->Cast->ConvTranspose, WALL but byte-identical fold is hidden-safe, ~+0.025, has extra Or/Not
+    branches so needs care). Others (t020/190/255/319/396/397) feed Mul/ReduceMax/Reshape — fold
+    only helps when the bool plane is dropped AND the consumer is a float op that tolerates the
+    Relu reuse; not all qualify. t096 is f16-unevaluable locally.
+
+## tick47 BROADCAST-CONSTANT COLLAPSE (+0.1475 t168)
+A Constant operand of a broadcasting op (Where/Add/Mul/Sub/Equal/Greater/Or...) that is
+INVARIANT along one or more axes can be stored with those axes = 1; the op's broadcast
+reproduces it byte-identically. Saves (full_elems - reduced_elems) params. t168: background
+one-hot `bgplane (1,10,10,10) uint8` (ch0=1, rest 0, const across H,W) -> `(1,10,1,1)` =
+-990 params, 7219->6229. Biggest where the redundant axes are large (a 30x30 plane = 9000).
+Scan: `/tmp/scan_bcastconst.py` — for each init, find axes where all slices are equal, and
+check the consuming node is a numpy-broadcasting op so the reduced rank still broadcasts to
+the same output. Distinct from dedup-init (dedups whole equal consts) and CSE (dedups nodes).
+
+## tick48 U8 VALUE-TAIL DEMOTE (+0.051 t222) — generalizes tick39 binary-tail demote
+A float (f16) compositing tail BELOW the float-required detection ops (pools/ConvTranspose/
+MatMul), carrying only small-integer color values (0..9) plus a <256 sentinel, demotes to
+uint8. Recipe: cast the value plane to u8 ONCE right after the last float-required op
+(`Vu8=Cast(Vf,u8)`), run every downstream Where/select in u8 (u8 Where IS impl in local ORT;
+only the bool-BRANCH Where kernel is missing — u8 data branches are fine), reuse the Pad's
+u8 sentinel const as the Where sentinel, and DROP any trailing `masked->u8` Cast since the
+Pad re-onehot tail consumes u8. Each demoted (1,1,N,N) f16 plane halves (512->256 at N=16).
+Distinct from tick39 (which was {0,1}-only binary tails) — this handles full color values.
+Scan: nets with f16 Where/Concat tails feeding a u8 Pad->Equal re-onehot whose values are
+all in 0..9 + sentinel.
+
+## tick49 ANTI-PATTERN + TOOL (t284 dry)
+ANTI-PATTERN: do NOT collapse `Min/Max(Where(rowMask,..),Where(colMask,..))` of RANK-REDUCED
+indicator planes ([1,1,N,1] & [1,1,1,N]) into `Where(And(rowMask,colMask),..)`. The Min/Max
+broadcasts the two small planes to full [N,N] LAZILY (one big output); And forces an EAGER
+full-size broadcast -> two big planes -> cost goes UP. Lazy-broadcast reductions are a feature.
+TOOL: `/tmp/stamp_vi.py <in.onnx> <out.onnx> <taskN>` measures/repairs the empty-value_info
+strict-static OVER-charge (memory caveat): it profiles the net (scorer._profiled_session over
+ALL examples), stamps tight value_info (profiler shapes + onnx non-strict-inferred dtypes,
+mapping sanitized safe_name_N back to original names by positional node zip), and re-scores.
+Use it to read the TRUE Kaggle cost of any team-merge/empty-vi net before gating an edit.
+NOTE: stamped cost can still exceed original if the edit genuinely added memory (as t284 did) —
+always compare profiled-mem of both directly, not just scorer.evaluate of the edited one.
+
+## tick50 SEPARABLE-GATHER (flat 2D index -> two 1D gathers) (+0.189 t388)
+A 2D gather/remap built as a FLAT index `flat = r_idx*W + c_idx` (eager-broadcasting two 1D
+ranges [H,1]+[1,W] into a full [H,W] index plane, then Gather(data_flat, flat)) splits into two
+axis-wise 1D Gathers when the map is SEPARABLE (out[r,c]=data[f(r),g(c)], e.g. periodic tile,
+nearest-neighbor scale, axis-permute, mirror): g1=Gather(data,ridx,axis=H_axis); g2=Gather(g1,
+cidx,axis=W_axis), ridx/cidx 1D [H],[W]. Eliminates the full [H,W]*index_itemsize index plane
+(i32 = 4B/elem — t388 dropped a 576B flat_idx + 36B flat-reshape + 48B row_off). The only
+full-size tensor left is the value output you needed anyway. Inverse of the tick49 anti-pattern:
+there, collapsing a lazy-broadcast Min INTO an eager And was bad; here, an index is ALREADY
+eagerly materialized, so factoring it back into lazy per-axis gathers is the win. SCAN:
+`/tmp/scan_flatgather.py` — Gather(axis=0) whose index is an Add/Mul-of-broadcast producing a
+2D+ plane over a Reshape-flattened data tensor.
+
+## tick51 — OPSET-BUMP UNLOCKS UINT8 VALUE-PLANE TAIL (+0.30 t1)
+A net stuck at a LOW OPSET (t1 was opset 9) can't use uint8 Equal (needs opset 11+), so its
+re-onehot tail is forced into a fat f16 10-channel one-hot. BUMP opset 9->14 (convert
+attribute-form Slice/Pad to input-form — mechanical) and the value-plane-tail lever (tick34)
+becomes available: replace `Where(mask, bg_onehot_f16, fg_onehot_f16) -> [1,10,K,K] f16` with
+  v = Where(mask, bg_val_u8, fg_val_u8)  [1,1,K,K] u8   (single-channel value plane)
+  onehot = Equal(v, palette[0..9] u8)    -> BOOL [1,10,K,K]   (1 byte/ch not 2)
+  output = Pad(onehot)                   [free]
+t1 fractal 9x9: out9 f16 1620 -> v9(81)+onehot9-bool(810). fg color index via
+ReduceSum(color_fg_onehot * [1..9]). uint8 Where (DATA branches) + uint8 Equal both run locally.
+Set graph output type to BOOL. SCAN target: low-opset (<=10) nets whose tail builds an f16/f32
+multi-channel one-hot via Where over one-hot consts — the opset bump is the enabler.
+
+## tick51b — VALUE-PLANE COLLAPSE also kills CONCAT-built one-hot tails (+0.31 t392)
+Generalizes tick51 beyond Where-tails: a one-hot `out10 [1,10,K,K] f16` built by Concat of
+per-channel planes `ch_c = mask * flag_c` collapses to a single value plane
+`v_val = sum_c c*flag_c` (drops ALL the per-channel Mul planes too, not just the Concat).
+Tail: v_val u8 [1,1,K,K] -> Pad with SENTINEL 255 ([1,1,30,30] u8; 255 => off-grid one-hot
+all-zero) -> Equal(palette[0..9] u8) -> BOOL output (free). t392 dropped out10(2000)+8 Mul
+planes(1600)+zero ch0 const(100) for ~1700 of value-plane = -2010.
+KEY opset fact: opset-10 Pad is FLOAT-ONLY and opset-10 Equal is INT-ONLY -> a value plane
+(Pad then Equal) is IMPOSSIBLE at opset<=10; the bump to 14 is MANDATORY. Use
+onnx.version_converter.convert_version(m,14) (auto-fixes ReduceSum/Unsqueeze axes->input),
+then swap the tail. Scan target: opset<=10 nets with a Pad whose input is a multi-channel
+f16/f32 one-hot (t1 + t392 were the gems; remaining hits t46/t72/t6/t186 smaller; t46 is WALL).
+
+## tick51c — value-plane lever SCOPE (when it wins) + bool-tail-via-opset-bump (+0.74: t124,t321)
+The opset-bump value-plane collapse (tick51) WINS BIG only when the padded one-hot is LARGE
+(grid >=~9x9): t124 OneHot [1,10,10,10] f16 2000 -> value plane+u8 pad 1000 (+0.28, opset 12,
+NO bump needed - Pad-u8 + Equal-u8 run at opset>=12). It LOSES on small grids: t180 [1,10,4,4]
+f16 320 -> padding the value plane to 30x30 is 900 > 320 (the one-hot is already tiny; the
+30x30 u8 pad dominates). Rule of thumb: value-plane wins iff (onehot_channels * grid_area * 2B)
+> (grid... ) i.e. the multi-channel one-hot must exceed ~900 (the u8 30x30 pad). For SMALL grids
+prefer Equal-then-Pad (bool onehot at grid size, Pad->output free) only if bool_onehot < f16_onehot.
+NEW sub-lever (t321 +0.45): if the one-hot is ALREADY bool and merely Cast->f16 to satisfy an
+opset-<=13 float-only Pad, just BUMP to opset 14 and Pad the bool directly (drop the Cast) =
+tick27 bool-tail collapse unblocked. version_converter handles the bump.
+
+## tick52 — EINSUM-CROP FUSION (+0.7601 t207, biggest single-task win in many ticks)
+When a net `Slice`s the f32 input one-hot into a sub-grid and then `Conv`/`Einsum`-reduces that
+crop to a value plane, the Slice output is an f32 one-hot `[1,10,K,K]` (40·K²/... B) that is pure
+dead weight. **Fuse the crop INTO the value Einsum** with per-axis selector eyes:
+`Einsum('ncHW,kc,hH,wW->nkhw', input, ramp[1,10]=[0..9], eye_h[K,30], eye_w[K,30])` emits the
+[1,1,K,K] value plane directly — the f32 one-hot crop is never materialized. eye_h/eye_w are
+0/1 selector rows picking the wanted grid rows/cols (e.g. eye picking {0,1} vs {3,4} for the
+4 corners of a 5x5). t207: 3 corner Slice→Conv → 3 Einsums, dropped 480B of f32 one-hot crops,
+834→390. Axis-cropping cousin of tick36 full-span Einsum-selector. Scan: nets with `Slice(input)
+-> {Conv,Einsum,ReduceSum}` where the Slice output is an f32 one-hot intermediate.
+
+## tick53 — EINSUM-CROP FUSION, compute-then-crop variant (+0.1261 t204 flood-fill)
+The tick52 lever also fires when the f32 value plane is computed at FULL 30x30 by Conv/Einsum(input)
+and THEN Sliced to a smaller region (not just Slice(input)->Conv). t204: Conv(input)->value[30x30]
+f32 (3600B)->Cast u8 (900B)->Slice 0:20 -> fuse to Einsum('ncHW,kc,hH,wW->nkhw',input,cw[1,10],
+eye20,eye20)->[1,1,20,20] direct, drop both 30x30 planes. Scan BOTH directions: Slice(input)->reduce
+AND {Conv,Einsum}(input)->[30x30]->Slice. Repo scan: t204 the clean gem; t017's 30x30 plane feeds
+4 large (21-28) slices so SHARING it is cheaper than 4 cropped Einsums (don't fuse shared planes);
+t054/t080 are WALL. Works on flood elephants (their f32-input value-plane front is fusable even
+when the flood body is floored).
+
+## tick54 — UINT8 OP-SUPPORT CORRECTION (local ORT 1.23.2, opset 14) — MEMORY WAS WRONG
+Directly probed: uint8 **Sub, Add, Mul, MaxPool, ReduceMax, Where, Equal, Greater, Pad, Cast all
+WORK** locally. Only uint8 **Min, Max, ReduceSum, Conv** are NOT_IMPLEMENTED. (Prior memory note
+"uint8 Sub/Add/Mul/MaxPool NOT-impl" was FALSE — t251 runs a full u8 Sub/Add/Mul/MaxPool body
+locally and gates fine.) IMPLICATION: an f16 arithmetic plane can demote f16→u8 (halve bytes) IFF
+its values are non-negative integers ≤255 AND the producing/consuming ops are in the safe set
+(no Min/Max/ReduceSum/Conv in-chain — cast across those barriers). BARRIERS that block demote in
+practice (all hit this tick): Sub that goes negative (e.g. value-1 off-grid = -1), Mul that squares
+(30²=900 > 255 overflow), Min/Max (u8 not impl → keep the Less+Where emulation), fractional
+Floor(·×0.5). Examined floored this tick: t387 (negatives + Min + fractional), t291 (square
+overflows u8), t251 (already all-u8, tight), t131/t138/t29 (f32-input floor). Use this lever on
+FRESH nets whose f16 body is provably non-neg-integer with only Add/Mul/Where/MaxPool/ReduceMax.
+
+## tick55 — CONV-PADDING MARGIN REMOVAL (+0.2054 t191)
+A Conv/ConvTranspose with `pads` LARGER than floor(kernel/2) (the "same"-conv minimum for odd
+kernels) carries pure margin: the extra border pixels inflate the feature-map H×W (and thus its
+memory) without changing the byte-exact result. t191: 5x5 kernel with pad=4 → feature maps
+[1,8,27,27] f16 (2×11664B); pad=2 (the minimum) → [1,8,23,23] (2×8464B), 34464→28064 byte-exact
+267/267 (pad=1 loses the outer ring, fails). For matched encoder-decoder (Conv→…→ConvTranspose),
+reduce BOTH pads together so the spatial round-trip size is preserved. SCAN: nets with Conv/
+ConvTranspose/MaxPool where pads > floor(kernel/2); sweep pad down + gate. Sibling of the
+iteration/hop margin-removal vein (tick43/46) but on convolution padding.
+
+## tick56 — FIXED-30x30 → BBOX-MAX CROP REBUILD (+0.2284 t284, NEW STRUCTURAL LEVER)
+Many nets compute every plane at the full 30x30 even though grids are bounded well under 30. If
+(1) max grid bbox <= KxK over ALL examples, (2) the net's reductions use Where-sentinels (so they're
+invariant to which empty cells are included) or don't depend on the cropped region, and (3) grids are
+top-left placed, then crop ALL working planes to KxK and Pad the final value plane back to 30x30 with
+a sentinel not in the Equal palette (→ all-zero one-hot in padding). t284: 30→24, ~10 planes shrink
+to 64%, 21316→16963. Combine with Einsum-crop (tick52) for the f32-input Conv/value front so no 30x30
+plane is materialized. This is the tractable form of the "structural rebuild" headroom. SCAN: pick-mine
+non-WALL nets with many [1,1,30,30]/[1,10,30,30] planes whose example grids max out well below 30.
+
+## tick57 — SCALAR-COND WHERE COLLAPSE (+0.137 t093)
+A select between two FULL planes by a SCALAR/broadcast bool, written as the fp16/u8 arithmetic
+idiom `out = c*A + (1-c)*B` (3 named planes: cA, (1-c)B, sum), collapses to ONE `Where(cond, A, B)`
+when `cond` is a (1,1,1,1) (or otherwise broadcast) bool — saving 2 full planes per select. The
+"no bool Where kernel / use fp16 arithmetic" footgun applies only to PER-CELL bool DATA branches;
+Where with a scalar/broadcast condition and u8/f16 VALUE branches works fine in local ORT (tick54).
+t093 had TWO such selects (orientation-normalize Vin/VinT, then un-normalize the output mask) — the
+transpose-unified primitive (task390) ALWAYS produces this pair, so transpose-unified nets are the
+prime hunting ground. Also folded a trailing Reshape into the value Einsum by giving a weight a unit
+axis (cw (10,)->(1,10), eq '...c...->...' -> '...xc...->...x...') to emit 4D directly (-1 plane).
+SCAN: `Mul,Mul,Add` where both Muls share a (1,1,1,1)-shaped operand (and its 1-x complement).
+
+SCAN VERDICT (tick57): scalar-cond Where collapse swept across pick-mine non-WALL. ONLY t093 was a
+clean win. FALSE POSITIVES to beware: (a) count-WEIGHTED sums `A*c1 + B*c2` where c1,c2 are arbitrary
+scalar VALUES not 0/1 indicators (t131 — 6 such, they're contribution accumulators); (b) two
+INDEPENDENT gates `A*eq1 + B*eq2` where eq1,eq2 aren't complements (both can be 1 or both 0 — the
+sum handles cases Where can't; t065). Genuine collapse REQUIRES cond2==1-cond1 (a Sub(one,c)) AND
+0/1-valued. t188 genuine but saves only ~32B (orthogonal-broadcast outer-product select). Verify the
+complement via the producer graph (look for `Sub(one,c)`), never just "two scalars present".
+
+## tick58 — REDUCE-BEFORE-CAST (+0.132 t270)
+A forced-f32 crop/plane (input-coupled, the floor) that is Cast to f16 ONLY to feed REDUCEs
+(ReduceMax/Sum/Min) or MASK-CONTRACTING einsums: push the reduction/projection up onto the f32
+tensor and Cast only the SMALL result — the full f16 plane (e.g. 900B (1,2,15,15)) vanishes,
+replaced by small f32 reduce temps. t270: f16 C,P (900 each) -> centerRow/Col = Cast(ReduceMax(Cf
+f32)); colProfile/rowProfile = Cast(Einsum(Pf f32, CfCm f32)); Vcenter rebuilt from centerRow(x)
+centerCol via size-1-contraction einsum 'ncim,ncmj,zc->nzij'. Net -1320 (drop 1800, add 480).
+SAFE IFF values are integers exactly representable in BOTH f16 and f32 (0/1 masks, counts <=2048).
+SCAN (Cast->f16 of a >=400B plane consumed only by Reduce*/Einsum/MatMul, pick-mine non-WALL): only
+t270 + t154, and t154 FAILS — its einsum 'ab,nmbc,cd->nmad' is a dimension-PRESERVING spatial
+transform (R@plane@C), so the cast result isn't smaller. The lever REQUIRES the consumer to reduce
+dimensionality (cast output strictly smaller than the full plane). Cousin of einsum-crop fusion but
+at the f16-cast boundary instead of the slice boundary.
+
+## tick59 — OPSET-BUMP BOOL-PAD TAIL (+0.65 across 5 tasks: t183 +0.155, t393 +0.142, t391 +0.124,
+## t290 +0.117, t253 +0.113)
+For any opset<=13 net whose tail is `bool-op -> Cast(numeric) -> Pad-to-30 -> numeric output`, bump
+opset to 14 and Pad the BOOL one-hot DIRECTLY to a BOOL output (pad const = np.bool False), dropping
+the numeric cast plane. Output thresholded >0 is identical. Sibling of tick51 value-plane but for
+SMALL grids (value-plane loses < ~9x9; bool-pad always wins by exactly the cast-plane bytes).
+SCAN: `Pad(out) <- Cast <- {Equal/Greater/And/...}` at opset<=13, pick-mine non-WALL → 5 hits, ALL won.
+TWO FOOTGUNS learned this tick:
+  1. opset 13+ moved ReduceSum `axes` ATTR->INPUT — rewrite ReduceSum nodes (axes int64 init) or the
+     checker rejects. (Hit on t183.)
+  2. ⚠️ NEVER `del g.value_info[:]` on a net with DATA-DEPENDENT shapes (dynamic Slice/ArgMax/Concat):
+     the scorer's strict re-inference can't recover those shapes -> evaluate returns cost=None/
+     ready=False even though the net is byte-exact 266/266. FIX: PRESERVE the original value_info,
+     only drop the removed tensor's entry. (Hit on t290; version_converter ALSO triggers this, so
+     prefer manual opset-set + targeted op migration over version_converter when value_info matters.)
+
+## tick63 (2026-06-17) — NEW LEVER: DROP-CAST-BEFORE-FREE-OUTPUT (+0.345 across 4 tasks)
+A `Cast` whose output is consumed ONLY by a node that writes directly to `output` is PURE WASTE:
+`output` is FREE at any dtype (the final node's output costs 0 memory), so the cast adds a named
+intermediate (its own output plane) for nothing. Redirect the output-node to the cast's INPUT and
+drop the cast. SAVING = size of the cast-OUTPUT plane (the dropped one). The cast INPUT plane stays
+(it's the producer's output, usually an input-coupled f32 Slice/Conv).
+  - **DISCOVERY**: t031 had `Slice(input)->crop f32 (2240) -> Cast u8 crop_u8 (560) -> Pad -> output`.
+    A prior agent added the u8 cast as an "output-frame demote" thinking u8 output is cheaper — but
+    the Pad writes to `output` (FREE), so the u8 cast was net +560B. Dropped it, Pad the f32 crop
+    straight to a f32 output (grader thresholds >0, identical). 4379->3819 (+0.137).
+  - **CONTRAST with the genuine output-frame demote** (task089/370/031-old einsum-stamp): that lever
+    wins when the padded plane is a NAMED INTERMEDIATE (not output) — there demoting it f16->u8 saves
+    on a real tensor. THE TEST: is the Pad/final op's output named `output`? If YES, never cast before
+    it — Pad whatever dtype you have straight to output. If the padded result is a mid-graph tensor,
+    THEN demote it.
+  - SCAN `Cast` whose single consumer is the `output`-writing node, pick-mine non-WALL → 4 hits:
+    t031 (+0.137), t300 ext8 u8 300B (3904->3604 +0.080), t039 crop_u8 90B (909->819 +0.104, NB the
+    Pad had an explicit u8 pad-const → swap to f32 zero), t203 (NOT this lever — Gather needs int
+    indices so the cast is load-bearing; but it was int64->demote to int32 via tick40, 1654->1614
+    +0.024). t141 SKIPPED — cast feeds Where whose OTHER branch is the f32 `input`, so the cast is
+    load-bearing for branch-dtype agreement (can't change the input branch).
+  - FOOTGUN: if the output-node is a Pad with an EXPLICIT pad-const input, that const must match the
+    new (cast-input) dtype — swap a u8 zero for an f32 zero. Preserve value_info on data-dependent
+    Slice nets (drop only the removed cast tensor's entry).
+
+## tick64 (2026-06-17) — sublever: DROP REDUNDANT RESHAPE-FOR-MATMUL (t351 -512B)
+A `Reshape` inserted ONLY to strip leading/batch dims off a tensor before a MatMul is dead weight:
+MatMul follows numpy broadcasting on batch dims, so `A(5,16) @ V(1,1,16,16) -> (1,1,5,16)` works
+without first reshaping V to (16,16). Drop the reshape, feed the rank-4 tensor; downstream tensors
+just carry the extra unit dims (same byte count). Saved the full duplicate value-plane (512B) on
+t351. Scan: Reshape whose only consumer is a MatMul and which only drops size-1 leading dims.
+
+## tick66 (2026-06-17) — NEW LEVER: LINEAR-SELECTOR EINSUM/CONV FUSION (t372 +0.31, 1813->1333)
+Two Einsum (or Conv/MatMul) nodes that share the SAME equation and ALL operands except ONE linear
+selector init, whose outputs are (cast then) ADDED, fuse into ONE op by ADDING the selectors:
+  t6=Einsum('ih,bchw,jw,c->ij', i0, input, i2, i3); t7=Einsum(..., i1, ...); t8=u8(t6)+u8(t7)
+  ==>  t8=u8(Einsum(..., i0+i1, ...))   [einsum linear in i0/i1]
+Drops the 2nd value plane (220B f32), its u8 cast (55B), the Add, AND the 2nd selector's params
+(150). SAFE IFF: (1) the differing operand enters LINEARLY (selector/weight, not a nonlinearity);
+(2) if a u8/int cast sits between the ops and the Add, the per-cell values are INTEGER and the SUM
+doesn't overflow the cast dtype (probe: integer-valued & max sum <= dtype max) so u8(a)+u8(b)==u8(a+b).
+t372 was a 2-row-range overlay (i0,i1 select disjoint row sets, never both-nonzero, max sum 9).
+SCAN: pairs of same-equation Einsums (or Convs) differing in one init operand, both feeding an Add
+(directly or via matching casts), pick-mine non-WALL.
+
+## tick67 — contiguous-span = ReduceSum(presence-mask) (collapses ArgMax-span machinery)
+When a net computes a region's bbox SPAN along an axis as `rmax - rmin + 1` via the standard
+two-ArgMax trick — `rmin = ArgMax(presenceMask)` (first hit) and `rmax = ArgMax(presenceMask * arange)`
+(last hit) — and the region of interest is a CONTIGUOUS run along that axis, the span equals
+`ReduceSum(presenceMask)` (count of set cells). Replace the whole rmin/rmax/arange-mul block with ONE
+ReduceSum. presenceMask is typically `ReduceMax(input, axis)` → a (…,K) 0/1 plane; the `*arange` plane
+(K-wide) and any f16 casts feeding the ArgMaxs all drop.
+- SAVING: the (…,K) `*_arange` plane(s) + the ArgMax-feeding casts + ~5 nodes per axis.
+- BONUS: if those casts were the only reason the decision chain ran in f16, dropping them lets the
+  whole small (…,nColors) tail stay in the input dtype (f32) with no extra cast — the surviving
+  ReduceMax(input) planes are the input-coupled entry fee either way.
+- SAFETY: span==sum ONLY for contiguous masks. Non-contiguous colors (scattered background, a color
+  reused across two rectangles) give sum < span. VERIFY END-TO-END over all examples — the win holds
+  when only the contiguous winner's span matters to the final argmax (t355: span!=sum on every example
+  for non-winner colors, yet 267/267 identical winners). Do NOT assume per-color span correctness.
+- SCAN: nets with `ArgMax(mask)` + `ArgMax(Mul(mask, arange))` + `Sub`+`Add 1` → span. Common in
+  bbox/crop/downsample families (t049, t300, t274 neighbours).
+
+## tick68 — 10-channel one-hot Einsum → value-plane, +offset trick avoids region-mask
+A net whose output one-hot is built by `Einsum('oc,ncHW->noHW', W, base)` (W=(10,nFeat) maps nFeat
+feature/mask planes to the 10 color channels) materializes a fat (1,10,H,W) f16/f32 plane. When each
+feature plane is 0/1 and W's columns each select ONE color (or 0), the one-hot == onehot of a single
+VALUE PLANE: collapse W to a per-feature color vector `m[c] = Σ_o o·W[o,c]` (one tiny `Einsum('oc,o->c',
+W, arange10)`), then `vplane = Einsum('ncHW,cd->ndHW', base, m.reshape(nFeat,1))` is ONE (1,1,H,W) plane;
+`Equal(vplane, palette) → bool one-hot` (1B vs 2/4B → ≥½ off the dominant plane). tick64 4D-einsum form
+('…,cd->ndHW') emits rank-4 directly, no Reshape.
+- ⭐ OUT-OF-REGION / +1 OFFSET SUB-LEVER: when valid output cells are a SUBREGION (variable grid size in
+  a fixed frame) and out-of-region must be ALL-ZERO one-hot (not channel-0), do NOT add a region-And-mask
+  (costs a 2nd full bool plane). Instead bake a +1 offset: build vplane so in-region colors are 1..10
+  and out-of-region cells are 0, then `Equal(vplane, [1,2,…,10])` — 0 matches nothing → all-zero there,
+  while color c lands at channel c. (t109: vplane = folded*cfig + region, region=1 in-region so
+  figure→cfig+1, bg→1, outside→0; compare vs 1..10.)
+- Bool Pad tail needs opset≥14 (tick59); bumping from ≤13 means rewriting ReduceSum axes attr→input.
+- SCAN: nets with `Einsum('oc,ncHW->noHW',…)`/MatMul producing a (1,10,H,W) one-hot from few 0/1 planes,
+  pick-mine non-WALL. Verify creg/color structure numerically first (which W columns are single-color).
+
+## tick69 — FLOOR-AUDIT (4 dries, no win): high-cost focus tasks are float-floored
+Audited t191/t37/t284/t177 — all floored on cheap dtype/value-plane/collapse levers. Reusable rules:
+- VALUE-PLANE / CHANNEL-REDUCE ORDERING: reducing a 10-ch one-hot to a 1-ch value plane only wins when
+  done AFTER the spatial shrink. If the shrink (dynamic Slice/Gather) is the LAST step (e.g. crop to
+  8×8), reduce-FIRST inflates: vplane30 (1,30,30 f32 = 3600B) > the small 10-ch crop (1,10,8,8 = 2560B).
+  So a small dynamic crop of f32 input is cheaper kept as a 10-ch one-hot than as a full-size value plane.
+- u8 EINSUM/MATMUL/CONV all NOT-impl locally → any plane feeding an Einsum/MatMul/Conv is f16/f32-FLOORED
+  (t37 segmf, t191 conv maps). Demote only planes feeding Equal/Where/Add/Mul/Pad/ReduceMax.
+- AT HIGH COST, BYTE CUTS BARELY MOVE ln: a 324B cut at cost 17000 = +0.019 (below the 0.05 dry bar).
+  t284 finalIdx f16→u8 demote was only +0.019 because the big-save version needs the -1/Div/Floor/Min/
+  ReduceSum chain demoted (float-only, impossible). FOCUS GOLF ON MID-COST (~3-8K) tasks where ONE
+  dominant plane is ~40-50% and demotable/collapsible — there a 1-1.4K cut = +0.15 to +0.68 (t355/t109).
+- NEGATIVE-STEP FLIP can't fold into a dynamic windowed Slice (end=x0-1 breaks at x0=0); two-slice
+  flip (crop forward, then full-reverse start=-1/end=INT64_MIN/step=-1) is the safe idiom — leave it.
+
+## tick70 — tick56 crop sublever: SLICE the reduced output, don't bake an eye weight
+When applying FIXED-30->BBOX-MAX crop (tick56) to a net whose input-readers are `Einsum('nchw,c->nh')`
+/ReduceSum producing a small (1,30) or (1,1,30,1) vector, crop by SLICING that output to (1,K), NOT by
+adding an eye[K,30] selector into the Einsum. An eye[K,30] costs K*30 PARAMS (e.g. 630 for K=21) which
+can EXCEED the bytes saved by cropping the few downstream planes — t358 first-built with eye gained only
++0.045, rebuilt with slice-after-einsum gained +0.132 (same byte-exact 265/265). Eye-crop is only worth
+it when it AVOIDS materializing a fat intermediate (e.g. tick52 fusing a 10-ch f32 crop); for an already-
+small reduced vector, a plain Slice is free of params. General: count the eye's params against the crop
+saving before choosing. (Pad the cropped value plane back to 30 with the net's existing out-of-grid
+sentinel before the final Equal so out-of-crop cells stay all-zero one-hot.)
+
+## tick71 — DROP ArgMax-shim reshapes (Reshape-to-4D that only sets an axis)
+When a net Reshapes a channel-reduced profile to 4D *solely* so ArgMax/ReduceX has a clean named
+axis, the reshape is dead weight — ArgMax takes any axis on any rank. A (1,k,30) profile reshaped to
+(1,k,30,1) just to ArgMax(axis=2) can ArgMax(axis=2) directly on the 3D tensor (h/w is already the
+last axis); reshaped to (1,k,1,30) for ArgMax(axis=3) -> ArgMax(axis=2) on the 3D (w is last). The
+materialized 4D reshape is a full named intermediate (e.g. 240B for (1,2,30,1) f32) costing real bytes;
+dropping it adds ZERO params. Downstream Slice on the k-axis (axis=1) is invariant to the trailing
+rank drop, and a final Reshape(i7) to the ScatterND index shape re-flattens regardless. SAFETY: only
+the rank changed, not values — verify byte-exact (t353: 1394->906, +0.431, 271/271). General smell:
+any `Reshape` whose only consumer is an ArgMax/ReduceMax/ReduceSum is probably a removable axis-shim.
+
+## tick72 — FLOOR-AUDIT (focus-family mid-cost, no win) + tick71 scan
+Pulled top pick-mine non-WALL queue; audited 5 mid-cost focus tasks, ALL floored (concrete reasons):
+- t107 (6312, scale_or_tile, 3-dry): three dominant 900B planes are ALREADY u8 (30×30 output genuinely
+  reaches 30 at k=6); int32 indices Gather-locked; four ray vectors feed CumSum (float-required). Peer
+  floor 1724 illusory (those peers are simple GridSample/ConvTranspose upscales; t107 = dynamic-k + rays).
+- t330 (4938, recolor): two i64 (10,10) label planes (1600B) — labels_idx is a ScatterND index (i64
+  LOCKED by spec); labels_i64's Gather could be i32 but it shares the source, so splitting costs MORE.
+  ⭐ FUTURE LEAD: the CC-labeler runs 5× {Where→MaxPool3×3} iterations (nlabels_0..4) — MARGIN-REMOVAL
+  candidate (tick43/46): numpy-probe the true MAX component diameter over all examples; if <5 hops,
+  drop iterations (each is a 400B f32 plane). Must cover the LARGEST component (count correctness), not
+  just size-6 ones. 14-pass dry-1 so possibly already trimmed; probe before assuming.
+- t128 (4307, rearrange_or_fill): V f32 (15,15) = einsum f32-reader floor; coloredf f16 forced by
+  ReduceSum (u8 ReduceSum unimpl); outval_p u8 = 30×30 output-size floor. Value-plane already optimal.
+- t154 (6384, rearrange_or_fill): c2 + c5f = two single-channel f32 input Slices (1800B, f32-reader);
+  c5h feeds dimension-PRESERVING einsum 'ab,nmbc,cd->nmad' (R@plane@C) so reduce-before-cast fails (tick58).
+- t300 (3604, downsample_or_crop): extract = Einsum(f32 input,...) (1,10,6,5) f32-reader floor → Pad →
+  free output (casting before the free output would only ADD bytes, tick63); RSf/CSf f32 OneHot selectors
+  locked to f32 to feed the einsum. tick63 already harvested.
+tick71 reshape-shim SCAN (Reshape whose only consumer is ArgMax/Reduce*, pick-mine non-WALL): 1 hit
+t163 but it's a genuine FLATTEN-for-global-ArgMax (2D→121 then axis-0), NOT a removable axis-shim, and
+only 242B. tick71 confirmed a single-task (t353) lever. VERDICT: mid-cost focus veins remain SWEPT;
+the remaining headroom is margin-removal on iteration-count nets (t330 lead) + algorithmic rebuilds.
+
+## tick74 — REDUCE-BEFORE-CAST + EINSUM-SQUARE stack (Sx^2 without the square plane) +0.542 t291
+Extends tick58. A forced-f32 reader (ReduceSum/Conv/Slice of input) cast to a FULL f16 plane that feeds
+(a) reduces (ReduceMax/ReduceSum) AND (b) a variance-style "square then ReduceSum" (Sx^2) collapses two
+ways at once:
+ - reduce-before-cast: run the reduces on the f32 reader directly (small outputs), drop the full f16 cast.
+ - SELF-EINSUM for the squared-sum: Sx^2 = Einsum('nchw,nchw->nc', t, t) contracts the spatial axes in
+   ONE op, emitting the (1,C) reduced result with NO full square plane (vs Mul(t,t)->ReduceSum which
+   materializes a full C*H*W square). Reshape to (1,C,1,1) for downstream broadcast.
+Moving f16->f32 changes rounding, so VERIFY byte-exact vs EXPECTED output (t291 265/265), not vs the old
+net. t291: dropped t5_to10 (600B f16 cast) + t8 (600B f16 square), 2571->1495. The self-einsum trick
+generalizes to any Sum-of-products term (Sxy = Einsum('...,...->', a, b)) feeding a scalar/per-channel
+decision — never materialize the elementwise product just to reduce it.
+
+## tick75 — FLOOR-AUDIT + tick74-generalization scans (no win)
+Applied tick74's self-einsum-square lever broadly + audited 4 fresh focus tasks. Scans (pick-mine non-WALL):
+- Mul(x,x)->Reduce* (square-then-reduce): 0 hits beyond t291. tick74 was unique.
+- Cast(f32-reader->f16) consumed ONLY by reduces (tick58 core): 0 hits. Vein SWEPT.
+- Mul(a,b)->ReduceSum (cross-product materialized only to reduce -> Einsum-fuse): 0 hits.
+4 fresh focus tasks audited, all floored (concrete reasons):
+- t199 (3172, fill): output=Greater(t60,t61), two (1,10,30,1)+(1,10,1,30) f16 Einsum planes (600B ea)
+  float-locked (einsum needs float) feeding the broadcast outer-comparison. Irreducible.
+- t141 (2748, in_place): cond (1,1,30,30) bool 900B = X-pattern |r-r0|==|c-c0| select mask for the FREE
+  output Where(cond,target,input). Already bool (cheapest); output is 30x30 so no crop. Floored.
+- t269 (2066, scale_or_tile): t36 (1,1,30,30) u8 = 30x30 output floor (Gather-built tile plane). Floored.
+- t377 (5752, downsample_or_crop): three locks — Min-chain (t58/t60/t61, u8 Min unimpl) forces f16 distance
+  field; Gather index t64 forces i32 (484B, int16 not accepted); valp 30x30 u8 = output floor. All floored.
+VERDICT: mid/low-cost focus veins thoroughly swept this session. Remaining headroom = the tick73 t330-style
+margin-removal on iteration-count nets (audit other CC-flood/stamp nets) + algorithmic rebuilds.
+
+## tick76 — Concat-one-hot → value-plane collapse (scan target)
+When a net's OUTPUT is a `Concat` of N separately-`Pad`-to-30 channel planes (each 900B u8/f16) to
+build the one-hot directly: probe whether those channels are binary AND partition per cell
+(max per-cell sum==1 over all examples). If so, collapse to ONE value plane
+`vplane = Σ_i (channel_i * color_i_plus_1)` at the SMALL working size, `Pad` ONCE to 30, then
+`Equal(vplane30, palette[1..10] (1,10,1,1))` -> bool output (free). Replaces N×900B pads with one
+900B pad + a few small combine temps. PRINCIPLED (partition is structural to any valid one-hot) ->
+hidden-safe, unlike margin-removal. Exploit algebraic identities to cut combine temps (e.g.
+Feven=F-Fodd folds 3*Feven+8*Fodd -> 3F+5Fodd, dropping the Feven plane). WIN: t204 17160->15573 (+0.097).
+Scan: a graph whose final node is `Concat -> output` over >=3 padded planes.
+
+## tick76 — never-winning-template prune reconfirmed (t124)
+tick44 prune generalizes to Where-CASCADES (not just Max-of-candidates): acc_k = mb_k?cgu_k:acc_{k-1}
+picks the highest-k matching template. Probe the EFFECTIVE top-winner per example (highest k with
+mb_k true); a chain that is never the top-winner (even if its mb fires, it's always overridden) is dead
+-> drop it and rewire the next chain's fallback to the base const. DATA-DEPENDENT -> revert-candidate.
+WIN: t124 4640->3724 (+0.22), dropped chains 0,1 (never top-winner over 267).
+
+## tick77 — floor-audit + two prune-scans SWEPT (no win)
+Top real-headroom signals all floored:
+- t191 (rearrange, 28064): dominant t60+t61 = two f16 (1,8,23,23) conv/convtranspose maps (16928B=60%).
+  Probed: Relu NOT removable (t60<0 in 267/267, no-relu = 0/267); all 8 channels active (D4 dihedral
+  bar-orientation group, max|t61|=1.0 each); max grid = 23x23 = current crop (no further crop). Conv
+  float-locked. tick55 conv-padding margin already harvested. FLOORED.
+- t131 (fill, 12859, now 4-dry): 106 nodes, cost spread across ~15 (1,1,18,18) planes (max 1296B). t4/t9
+  f32 = Slice(input) reader crops (input-coupled floor) feeding only Cast->f16 t5/t10; t5/t10 feed Conv
+  AND Add (full planes, not reduce-only) so reduce-before-cast N/A. FLOORED.
+- t303 (fill, 3899, slack 0.19): three (1,1,30,30) bool masks (combined_or/grid_mask/combined=2700B=69%);
+  grid_mask suppresses out-of-grid fill (else empty out-of-grid cols get color-2) so all 3 needed; already
+  bool (1B), grids up to 30 (no crop). Algebraic refactor still needs 3 planes. FLOORED.
+SCANS SWEPT (pick-mine non-WALL):
+- Concat->output over >=3 padded planes (tick76 collapse target): 0 hits (t204 was the only one, done).
+- Where-CASCADE dead/always-true branch prune (tick44/76): detected real cascades in t388/154/290/183/
+  112/200/330/251, but probed ALL Where conditions over all examples -> NONE never-true or always-all-true.
+  These are SEMANTIC recolor cascades (each branch handles a distinct color/category, mutually exclusive
+  conditions) -> no dominated candidate like t124. t124's prunability was special (non-exclusive candidate
+  PREDICTIONS, highest-k overrides; dominated chains still fire). Cascade-prune vein swept for pick-mine.
+
+## tick78 — terminal-Max rewrite unlocks full u8 chain demote (+0.213 t163)
+A chain of integer-valued f16 planes is often float-LOCKED by a single terminal `Max`/`Min` (u8 Max/Min
+unimpl locally). When that op is `Max(x, c)` (or Min) with x INTEGER and c adjacent to x's range so the op
+only nudges one boundary value, rewrite it in pure u8: `Max(x,1)` on x in [0,10] == `x + (x==0)` =
+`Add(x, Cast(Equal(x,0)))`. This removes the float lock so the WHOLE upstream value chain (reader-Cast→
+Equal/Mul/Gather→…) demotes f16→u8 (242→121B per 11x11 plane). Also DROP any trailing `Cast(...→u8)` that
+existed only because Where/Max emitted f16 — the u8 Where now emits u8 directly. ArgMax(u8) works locally.
+PRINCIPLED integer-exact -> hidden-safe (verify byte-exact). t163: 9 planes demoted, 5042->4073.
+Scan target: a Max/Min(int_plane, const) feeding a value chain that's otherwise all u8-able ops.
+
+## tick80 — LUT-DOMAIN-TRIM (principled LUT row/index-range reduction)
+When a net Gathers row i from a precomputed LUT `TABLE[Dmax, W]` indexed by some derived count/key,
+the LUT is often sized to the WORST-CASE index range (e.g. 30 rows for a 30-tall grid) but the task's
+OUTPUT-FITS constraint bounds the real index far tighter. t376: idx=Gather(TABLE[30,30], H1) where
+H1=band height; output rows=4H-3<=30 forces H<=8, so rows 9..29 are geometrically UNREACHABLE.
+Trim TABLE to [9,30] (the exact valid domain). PRINCIPLED/hidden-safe — distinct from a data-dependent
+margin trim because the bound is structural (output must fit the 30x30 canvas), not empirical.
+Recipe: (1) find the derived index var and what bounds it (output-fits, palette size, grid dims);
+(2) rebuild the LUT for index 0..Dmax from its generating formula; (3) assert the observed/used rows
+match the original byte-for-byte; (4) swap the initializer (same name) — Gather is unchanged. params
+drop = (old_rows - new_rows)*W. t376 900->270 params, 1295->665 (+0.6665). SCAN: any net whose dossier
+trick mentions a "precomputed LUT"/"hardcoded index array"/large int32 Gather table — check if the index
+range is bounded by output geometry below the table's first dim.
+
+## tick81 — ALGEBRAIC-FOLD (cancel offsets + fold scalar remap into Equal palette)
+Two reusable byte-exact folds on value-plane finishers, found on t072 (1029->817 +0.2307):
+ (A) CANCELLING OFFSETS: when two reader branches each get the same additive const before being
+     subtracted (occ=chan-1 then L_occ-R_occ), the offset cancels -> compute Sub(L,R) directly, drop
+     both offset nodes/planes + the const. Generalizes: any (x+k)-(y+k) or (x-k)-(y-k) -> x-y.
+ (B) FOLD A LINEAR COLOR-REMAP INTO THE Equal PALETTE: a chain `v = combined*s (+t)` -> Cast ->
+     Equal(palette[0..9]) that exists only to map a small set of computed values {0,s,2s,...} to output
+     colors can DROP the Mul/Add/Cast by choosing a custom Equal palette that matches the RAW values:
+     put the target color's raw value at the channel you want lit, and an out-of-range sentinel (255)
+     at every other channel. t072: combined in {0,1}, want ch0/ch3 -> palette [0,255,255,1,255,...].
+     Also lets the whole chain stay in one dtype (Equal works in f32/f16/u8) -> drop interim casts.
+SCAN: small value-plane nets ending `Equal(<palette 0..9>)` preceded by Mul/Add/Sub-const scaling, or
+two symmetric reader branches with matching pre-subtraction offsets. Cheap structural wins (~+0.2).
+
+## tick83 FOLD-INTO-PALETTE confirmed + BINARY full-chain fold (2026-06-17, claude-derive)
+The tick81 "fold a linear color-remap into the Equal palette" lever generalizes and is a STANDING SCAN:
+any tail `...->X->[Mul *k]->[Add +b]->Equal(V, palette)->Pad/output` where the Mul/Add operands are
+CONSTANTS can drop those ops by absorbing them into the palette:
+  - Add +b  : shift palette by −b  (always exact; palp1=[1..10] +1-offset → [0..9]).  [t60, t304-prior]
+  - Mul *k  : divide palette by k  (exact only where divisible) OR, if the feed V is BINARY / small
+              finite set, build a CUSTOM remap palette: palette[c] = the raw V-value that should light
+              color c, sentinel 255 elsewhere. This folds the WHOLE Mul+Add chain into one Equal and
+              drops every intermediate (V9, Vp1...).  [t195: Ku8∈{0,1}, *5+1 → custpal, dropped 162B]
+SCAN RECIPE: for each focus-family best net, find Equal nodes whose data input is produced by Add/Mul/Sub
+AND whose other input is an initializer palette AND which feed Pad/output. Fold ONLY when the Add/Mul/Sub
+operand is itself an initializer (constant). Tensor+tensor Adds (computed offsets) are NOT foldable.
+GOTCHAS: (a) verify the feed's value range before a custom-palette fold (binary assumption must hold on
+ALL examples). (b) a `Add(col(K,1), zeros(1,K))` is a BROADCAST-TILE, not an offset — NOT foldable (t235).
+(c) scalar (1,1,1,1) folds save ~1B — skip on large nets (t201). Focus-family scan COMPLETE this round:
+only t60+t195 had worthwhile constant-offset folds.
+
+## tick84 PADDED-PLANE DEMOTE + corrected BOOL-PAD crossover (2026-06-17, claude-derive)
+A huge class of nets finish: ...valueplane(K×K) -> Pad to 30×30 -> Equal(palette) -> output. The PADDED
+30×30 plane is a charged intermediate. TWO levers to shrink it, picked by K and dtype:
+
+(1) BOOL-PAD (tick59), correct crossover: replace [Pad(valueplane) -> Equal] with [Equal first at K×K ->
+    (1,10,K,K) bool -> Pad the bool one-hot (const False) -> output]. Eliminates the padded value plane
+    entirely (the padded OUTPUT is free). Cost compare = onehot(HW*10 bool, 1B) vs padded plane(900*itemsz):
+      - u8 value plane (900B):  bool-pad wins ⟺ HW*10 < 900 ⟺ HW<90 (K≤9).  [t225 K=6, t343 K=5×15]
+      - f16 value plane (1800B): bool-pad wins ⟺ HW*10 < 1800 ⟺ HW<180.
+    SEMANTICS: old padded-background = pad-value-0 → Equal(0,palette). New background = Pad(bool,False)
+    = all-False. These match ONLY when Equal(padval, palette) is all-False (i.e. padval ∉ palette). Verify.
+    NB my first scan mis-scored this by comparing onehot to the PRE-pad plane (HW*1) and forgetting the
+    900B padded plane is ALSO charged — the padded plane is what bool-pad removes.
+
+(2) PADDED-PLANE DTYPE DEMOTE (when K too big for bool-pad): if the pre-pad plane is f16 but its values
+    are integers, Cast it to a 1-byte dtype right before Pad, Pad in that dtype (same fill value), Equal
+    vs a same-dtype palette. padded 1800B→900B. Use u8 for non-negative integer values [t293,t232]; use
+    INT8 when a NEGATIVE sentinel is present (e.g. -1 = nothing) — int8 Pad+Equal verified to work in local
+    ORT [t284]. Net win = 900B − (the K×K cast plane you add), so it's biggest for small K.
+COMBINABLE: t225 stacked tick81 fold (+1 into palette) WITH bool-pad — but note fold-into-palette ALONE
+is UNSAFE on a value-plane net (shifting palette makes padded-0 light a real channel out-of-grid); it's
+only safe when paired with bool-pad (Equal moved before the Pad, so background bypasses Equal).
+SCAN: 58 focus-family non-WALL nets use the Pad→Equal value-plane tail. Bool-pad wins: t225,t343 (K≤9).
+f16-padded demote wins: t293,t232 (u8), t284 (int8). All other 53 are u8 planes with K≥10 (already optimal).
+
+## tick85 DEMOTE-SCAN (focus families) + verification caveat (2026-06-17, claude-derive)
+Systematic scan for u8-demotable f16/f32 integer planes across focus non-WALL nets. RESULT: nearly all
+big f32 planes (3600B) are Conv/Einsum/Slice/Gather READER outputs — input-coupled, f32 floored, NOT
+demotable. Post-reader planes flagged "u8-safe by direct consumer" are mostly FALSE POSITIVES: must check
+TRANSITIVE consumers — a plane feeding Reshape→MatMul (t202 bg4h), or produced via ConvTranspose/Min/Max
+(t9, t5/t56, t64), is float-locked. Only t4 was genuinely clean (Vsum→Reshape→Equal, Conv sits AFTER the
+bool one-hot so doesn't constrain dtype). LESSON: reader-floored f32 dominates focus nets; demote wins are
+rare and small (+0.02). When scanning, exclude reader-produced planes AND walk transitive consumers for
+any of {Einsum,MatMul,Conv,ConvTranspose,Min,Max,ReduceSum,OneHot,Div}.
+⚠️ VERIFICATION CAVEAT (cost a debug cycle): some nets (t4) output RAW LOGITS, not 0/1 — the grader
+thresholds output>0.0. A scratch byte-exact loop doing `pred.astype(bool)==expected.astype(bool)` is WRONG
+for these (negatives→True). Always trust scorer.evaluate(...)['ready'] / gate.py check (apply >0.0), or
+threshold pred>0.0 explicitly in the scratch harness.
+
+## tick86 DROP-UNIT-CHANNEL / 3D-RESTRUCTURE (claude-derive, t032 1693->1617 +0.046)
+When a fixed-grid net's head is `reader -> Cast -> Reshape(insert unit channel axis) -> 4D logic`,
+the Reshape's output is a pure middleman: run ALL the downstream logic in 3D (1,H,W) instead of
+4D (1,1,H,W). Same element count per plane (no memory change there) but ELIMINATES the one extra
+intermediate the Reshape created (here ng_enc_h, 72B) + the shape-const init. Mechanical rewrite:
+  - ReduceSum/ReduceMax/CumSum/ScatterElements axes & `axis`: shift 4D axis k -> k-1 (drop axis 1).
+  - reshape every (1,1,H,W) CONST to (1,H,W), (1,1,H,1) -> (1,H,1), etc.
+  - FOOTGUN: any rank-4 const operand (e.g. a scalar one_f (1,1,1,1)) re-inflates a 3D op back to
+    rank 4 by broadcast — demote those consts to rank 3 too. EXCEPTION: keep a (1,C,1,1) palette
+    rank-4 on purpose if a late Equal must broadcast (1,H,W)->(1,C,H,W) to re-one-hot.
+Cheap, principled, hidden-safe (pure shape bookkeeping; no value change). Scan candidates: nets with
+a Reshape inserting a unit axis right after the input-reader's Cast.
+
+### tick86 SWEEP RESULT (focus families, claude-derive)
+Scanned all 80 focus-family non-WALL nets for Cast-fed unit-channel Reshapes. QUALIFIED (cast-out is
+pure middleman + downstream all broadcast/Pad/Equal-safe, no Conv/Gather forcing rank): t032 (+0.046),
+t348 (+0.026), t188 (+0.020), t197 (+0.021, 2D tail drops TWO planes). DISQUALIFIED: most reshapes
+feed Conv/MaxPool/ConvTranspose (need 4D) or Gather (axis-coupled) downstream, or the reshape input
+is einsum/reduce-fed and reused. t79 looked close but a Conv forces 4D and the head reshape is
+unavoidable (3D path costs MORE via an f32 reshape). Lever now SWEPT for focus families.
+
+## tick87 RANGE-TEST -> EQUAL fold (claude-derive, t008 +0.050, t245 +0.044)
+A two-sided threshold band `And(Greater(X, k-0.5), Less(X, k+0.5))` (or GreaterOrEqual/LessOrEqual)
+on an INTEGER-valued plane X isolates a single integer k -> fold to `Equal(X, float(k))`. Drops both
+comparison bool planes + the And (3 nodes -> 1). Common on value-plane nets that detect "color c"
+as Vp1==c+1 written as a band. Exact for integer X. Both t008/t245 detected the mover (color 2) as
+Greater(Vp1,2.5)&Less(Vp1,3.5)==Vp1==3. NOT applicable when the band spans MULTIPLE integers
+(t173: GreaterOrEqual(idx,0)&LessOrEqual(idx,29) is a genuine [0,29] grid-bounds check, 30 values).
+SWEEP `/tmp` scan of And(Greater|Less,..) on same source across focus non-WALL: only t008,t245
+single-integer (SWEPT); t173's 14 hits are all wide bounds-checks.
+
+## tick88 CORRECTED: uint8 Greater/Less DO work in local ORT (+ t268 demote win)
+EARLIER CLAIM RETRACTED: uint8 Greater/Less ARE implemented locally (Greater(u8,u8) verified OK;
+t139 best net ships Greater(t13 u8, i3 u8) and passes). The "Could not find a CPU kernel ... can't
+constant fold Greater" line is a BENIGN constant-folding optimizer warning, NOT a runtime failure.
+My t301 0/N was a SELF-INFLICTED bug: when surgically replacing a ReduceMax node I dropped its
+`axes`/`keepdims` attributes (reduced to scalar instead of (1,1,12,1)). LESSON: when rebuilding a
+node in a scratch, COPY the original node (or re-attach ALL its attributes) — never hand-make a
+reduce/pool/conv node without its axes/kernel attrs. u8 comparison caveat that IS real: operands
+must be SAME dtype (Greater(u8 x, f32 const) FAILS type-check) — recast the const to u8.
+u8-SAFE ops CONFIRMED: Equal, Greater, Less, GreaterOrEqual, LessOrEqual, And, Or, Not, Where,
+ReduceMax, Pad, Add/Sub/Mul. u8-UNSAFE (kernel/overflow): Einsum, MatMul, Conv(Transpose), Min/Max,
+ReduceSum, CumSum (u8 invalid-type; int32 OK but 4B), OneHot, Div, Floor, Mod, TopK.
+WIN this tick: t268 (fill_with_new_color) 8257->8056 (+0.025) demoted t14/t154 to u8.
+
+## tick89 DEMOTE RE-SCAN (post u8-Greater correction) — methodology + t301 win
+Re-scanned focus non-WALL nets for f16 planes now that u8 Greater/Less are known-safe. A plane is
+u8-demotable ONLY if ALL THREE hold:
+  (1) PRODUCER can emit u8 (non-neg int): Cast/Where/Mul/Add/Pad/Concat/Transpose/Slice/Reshape/
+      Gather/ReduceMax. NOT MatMul/Einsum/CumSum/Conv(Transpose)/ReduceSum/MaxPool/Min/Max/Sqrt/Div/
+      Floor/OneHot (these force f16/f32 output) — e.g. t202 `raw` is MatMul-out (floored).
+  (2) all transitive CONSUMER ops u8-safe (now incl Greater/Less/GE/LE).
+  (3) **NO DTYPE-JOIN with a float-locked plane**: if the demoted plane later feeds an Add/Mul/Concat/
+      Where whose OTHER operand is a float-locked plane (MatMul/ConvTranspose/Einsum/CumSum output),
+      the dtypes clash and you'd need a re-cast (no net win). This is the killer — e.g. t9 `t14`
+      (Cast-produced, consumers Equal+Add) joins the ConvTranspose chain at Add(t14,t33) -> floored;
+      t30 `out5` Concat inputs are MatMul/Sub-produced f16 (entangled). Also exclude signed producers
+      (Sub/Neg/Abs) — u8 wraps on negatives.
+The 169 raw structural hits collapse to a handful of genuinely-clean value-plane tails, MOSTLY ALREADY
+HARVESTED (t268,t301,t348,t245,t4,t232,t293,t284,t195,t188,t197). WIN: t301 +0.021. Dry (entangled/
+floored): t9,t30,t92,t139,t202. Scan condition (3) is the durable lesson — pure consumer-closure was
+too optimistic.
+
+## tick90 SCORE-FUNCTIONAL FOLD (Neg + scalar-scale into coefficients)
+When a fixed-grid net builds a SCORE plane as `s = k*(a*iotaR + b*iotaC) + tiebreak` over several
+(1,1,H,W) float planes and then `Neg`s it to feed an ArgMax-as-min (ArgMax has no min mode in
+opset14), you can usually eliminate BOTH the scalar-`Mul`(by k) plane AND the `Neg` plane by folding
+them into NEW coefficient consts:
+  - scale fold: bake k (and its sign) into the iota coefficient vectors that feed the gradient Muls
+    (c = -k*iota) so the post-add plane is already -k*(...). Drops the separate `Mul(plane, k)` plane.
+  - neg fold: negate the tiebreak add-const and the Where sentinel (sentinel -> very-negative, e.g.
+    -2000) so the Where output is already -score. Drops the standalone `Neg` plane.
+  ArgMax(max of -score) == argmin(score); flat-index tie behavior is identical (Neg preserves it).
+FOOTGUN: if the iota coefficient const is REUSED elsewhere (t370 i22/i23 double as shift bound-check
+vectors), do NOT mutate it — add fresh c32R/c32C consts; params are element-count-cheap, the win is
+the two removed (1,1,H,W) planes. Verify magnitudes stay f16-integer-exact (|k*iota| <= 2048).
+Applied t370: 21801->20260 (+0.0733), two 800B (1,1,20,20) planes removed.
+
+## tick91 REACH-MASK -> BOOL (Min-clip-as-multiplier demote)
+When a 0/1 reach/indicator plane is produced by Min(prefix_sum, 1) (or any clip-to-1 of an
+integer-valued plane) and is used ONLY as a 0/1 MULTIPLIER in a downstream product, demote it to
+bool via Greater(x, 0.5) and convert the product to Where(mask_bool, other_operand, 0). The bool
+plane is half the f16 bytes. PRECONDITION: the mask must feed ONLY multiply-by sites (a mask that
+also feeds a MatMul/Min/ReduceSum or a value-extraction Mul whose other operand stays f16 forces a
+dtype-join -> skip that one). Reuse an existing 0.5 const if present. Applied t333: four dot-reach
+planes 9915->9516 (+0.0411).
+
+## tick92 U8-WHERE-MAX (avoid f16 round-trip for elementwise max of small u8 planes)
+When a net casts u8 planes UP to f16 solely to run an elementwise Max/Min (because u8 Max/Min has no
+local ORT kernel) and then casts the result back DOWN to u8, replace the whole detour with the
+identity: Max(a,b) == Where(Greater(a,b), a, b) and Min(a,b) == Where(Less(a,b), a, b). Greater/Less/
+Where are ALL u8-safe and locally verifiable. Saves the up-casts + the f16 max plane + the down-cast
+(keep only the bool compare + u8 Where). Exact for any dtype. PRECONDITION: the operands must already
+be u8 (or u8-demotable); the max must be a genuine max (an Add/Or substitution is only valid if the
+supports are disjoint -- verify byte-exact, t324 Add-version failed 207/266). Applied t324 16030->15430.
+
+## tick93 ORT-1.23.2 INT-KERNEL MAP (probe-verified 2026-06-17)
+Corrects the old "ArgMax fails on demoted inputs" note — it fails ONLY on bool:
+  - u8 ArgMax: **OK** (returns i64). u8 ReduceMax: **OK** (returns u8). i32 ArgMax/ReduceMax: OK.
+  - u8 ReduceSum: **FAILS** (INVALID_GRAPH, no kernel). i32 ReduceSum: OK (but i32=4B > f16=2B, so
+    demoting a ReduceSum-fed f16 plane to i32 is a COST REGRESSION — only u8=1B helps, and u8 is barred).
+  - bool ArgMax / bool ReduceMax: FAIL (known).
+IMPLICATION: a 0/1 or small-int f16 plane feeding ArgMax/ReduceMax (but NOT ReduceSum) is now
+u8-demotable (half the bytes) — the ArgMax/ReduceMax no longer block it. ReduceSum still forces
+float/i32. Probe snippet: build 1-node graph w/ concrete output type, run on [[3,1,2],[0,5,1]].
+
+## tick94 TARGETING: demotion-headroom scan (NOT raw f16 bytes)
+Ranking focus nets by raw f16 bytes steers into Conv/Einsum/Min-LOCKED nets (t4/t85/t196 are
+flood-fill dilations / V1-Conv pipelines where every fat f16 plane is a Conv input/output =
+float-only, irreducible). The right signal is f16 bytes in planes whose producer is NOT in
+{Conv,Einsum,MatMul,ConvTranspose,Mod,Div,Sqrt,Floor,CumSum,ReduceSum,Min} AND none of whose
+consumers are in that set. Those are the genuinely demotable planes. Cross-ref with passes.json
+dry-count; prefer dry=0..1 (recent yields). This scan found t293 (+0.117) after 3 Conv-floored
+dead-ends. KEY sub-pattern (t293): a net often splits into a u8-demotable VALUE chain and an
+f16-locked chain that share only bool ops (Equal/Greater) — if the ONLY float-locker (e.g.
+ReduceSum) sits entirely in one chain, demote the other chain wholesale.
+
+## tick95 — signed-composition → u8 nested-Where (unlocks negative-arithmetic regions)
+A value plane built as `base - Σ kᵢ·maskᵢ` (e.g. t125 `outval = 8 - 2·six - 4·hole - 5·ring`)
+forces f16/f32 because of the negative coefficients — u8 can't hold the intermediates. BUT when the
+masks are **mutually exclusive** (each later mask carries a ¬(earlier) factor, common in
+flood-fill/enclosure nets: hole=encl&¬src, ring=dil&¬src&¬hole), the composition is *exactly* a
+priority select: `Where(mask₁,c₁, Where(mask₂,c₂, … , base))`. Rewrite it as a u8 nested Where over
+bool masks → the whole post-lock region (mask web + value comp) demotes f16→u8/bool, halving every
+450B plane to 225B. Bonus: the final Where writes the u8 output plane directly, dropping the trailing
+`Cast(outval→u8)`. u8 MaxPool kernel is locally OK (verified) so dilation masks demote too. t125
+10001→7526 (+0.284) this way. Verify mutual exclusivity holds on ALL examples (it's a rule property,
+not guaranteed) — here six/hole/ring provably disjoint by construction.
+
+## tick96 — RE-AUDIT "Max/Min-locked" verdicts with tick92 where-max (+ preserve value_info)
+Many pre-tick92/tick93 floor verdicts say "f16 region float-LOCKED by Max/Min (no u8 kernel) → no
+demote" (e.g. t159 tick82). These are STALE: `Max(a,b)≡Where(Greater(a,b),a,b)`, `Min≡Where(Less)`
+are u8-safe, so a Max/Min sitting inside an otherwise-u8 value region is NOT a lock — rewrite it and
+demote the whole region. t159 8965→7065 (+0.238) overturned its own "no clean demote" note this way.
+ACTION: when a dossier/note dismisses a region as Max/Min-locked, re-open it.
+ALSO (general, bit me on t159 + t174): for nets with DATA-DEPENDENT shapes (dynamic Slice, computed
+starts/ends), do NOT `del g.value_info[:]` — the scorer needs static value_info to size those planes;
+without it the profiler crashes on the all-zero dummy → `cost None / ready False`. Keep value_info,
+patch demoted planes' elem_type in place, drop removed entries, add new ones (copy a sibling vi).
+
+## tick97 — Sub→Cast(bool) fuses to Greater/NotEqual (drops the difference plane)
+When a Sub output's ONLY consumer is `Cast(→bool)` (a "is the difference nonzero" test), fuse it:
+`Cast(Sub(a,b)→bool) ≡ NotEqual(a,b)`; and when the values guarantee a≥b (e.g. a=inclusive
+cumsum/count, b=the self/subset term), `≡ Greater(a,b)`. This eliminates the intermediate difference
+plane entirely with NO replacement (the comparison reads a,b directly). Common in CumSum prefix-count
+nets: `strict = cum - self; has = strict != 0` → `has = Greater(cum, self)`. t356 dropped four 200B
+f16 planes this way (3961→3161, +0.226), no demote needed — pure algebraic node fusion, hidden-safe.
+Look for it anywhere a Sub feeds only a bool Cast / a `>0` Greater / an Equal-to-0.
+
+## NOTE — transitive Einsum/Conv coupling defeats the demote scan (t132, t2)
+The tick94 demote scan checks only a plane's DIRECT producer/consumer. A plane can pass the scan
+(producer Mul/Cast, consumer Reshape) yet feed Einsum/Conv two hops downstream — those are still
+float-LOCKED (no u8 Einsum/MatMul/Conv kernel) and demoting needs a cast-back that washes the gain.
+t132 (valp=Einsum(rfk,cfk)) and t2 (14-layer Conv) both look high-headroom in the scan but are floored.
+Before building, trace each "demotable" plane forward to a terminal op; if it reaches Einsum/Conv/
+MatMul (or backward to a CumSum/ReduceSum it must stay float for), it's not really demotable.
+
+## tick98 — NEGATIVE: f16 CumSum is INVALID in this ORT (CumSum needs f32/f64/int, not f16)
+Demoting a CumSum-feeding plane to f16 fails to LOAD ("Type 'tensor(float16)' of input (..) of
+operator CumSum is invalid"). So CumSum chains are f32-locked (can't even f16 them, let alone u8).
+Pair with the known u8-ReduceSum gap. The CumSum prefix-count nets (t125 six, t356 cums, t178
+run-cumsum) keep their CumSum planes at f32 — only the DERIVED bool/value tail demotes.
+Also: t178 (downsample compaction) is near-floored — mostly bool [1,10,5,5] planes + 556 fixed
+Einsum-crop params; the f32 CumSum run-detection chain can't shrink. A real cut needs rebuilding the
+15-wide Einsum crop (eyeW[15,30]=450 params) — deferred structural target, not a demote.
+
+## tick-einsumcorner: static-inferable dynamic corner/edge reads (t183, +0.358)
+A net's cost is measured via `infer_shapes(strict_mode=True)`: EVERY intermediate must have a
+fully-concrete static shape or the scorer returns "performance could not be measured" (and the
+all-zero profiling dummy may crash). So ops whose OUTPUT SHAPE depends on dynamic VALUES are unusable
+even if byte-exact: a strided Slice `start=[0,0],end=[W,W],step=[lastW,lastW]` grabs the 4 corners
+cheaply but its shape is value-dependent → unmeasurable (and W=0 dummy → negative step crash).
+USE INSTEAD: ops whose output shape depends only on STATIC operand shapes (Gather/GatherND output
+shape = index shape; Einsum output shape = equation+operand shapes). To read corners/edges at
+dynamic positions, build a SELECTION-VECTOR with Equal(iota, dyn_targets) (dynamic values, static
+[K,30] shape) and contract via Einsum. Fold the channel→color collapse into the SAME Einsum
+(`'nchw,Rh,Cw,c->nRC'` with wvals=[0..9]) → corner color values directly, no big intermediate.
+This beat a 640B int64 GatherND index expand on t183.

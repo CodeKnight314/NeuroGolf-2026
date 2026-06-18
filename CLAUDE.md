@@ -14,6 +14,27 @@ Two things live here: the original **build pipeline** that produced the 400/400 
 (deterministic solvers + an agentic LLM harness), and the **golf grind loop** that is the
 day-to-day activity now. Most sessions are the grind loop.
 
+## Session handoff — 2026-06-17 (READ FIRST)
+
+- **New team canonical merged.** The team dropped a fresh `canonical-submission/` (Kaggle-verified
+  **6825.97**, ref submission "merged solution" 2026-06-17). It was merged into `submission/` and the
+  dir deleted: per task, the cheaper of canon vs my locally-byte-exact frontier. Result = **canon 309
+  nets + 91 of mine** (76 non-WALL + 15 WALL strict improvements). `submission.zip` rebuilt to match.
+  Decisions cached at `/tmp/final_merge.json`; profiled true-costs of the 44 uint8 nets at `/tmp/prof44.json`.
+- **Kaggle IS reachable this session** (despite the "local-only" memory note): `kaggle` CLI is authed
+  (cached creds), competition slug `neurogolf-2026`. Submit with
+  `kaggle competitions submit -c neurogolf-2026 -f submission.zip -m "<msg>"`; poll with
+  `kaggle competitions submissions -c neurogolf-2026 --csv` (NB: `status` is a reserved zsh var — use
+  another name in poll loops). A calibration submission of the merge was uploaded (msg mentions
+  "canon 6825.97 baseline + 91 local-verified cheaper…"); **read its public score** to calibrate — if
+  it lands below 6825.97, some of the 15 WALL substitutions are hidden-set-wrong and should be reverted
+  to canon. If ≈6896, all 91 are hidden-correct.
+- **Biggest takeaway:** the local scorer over-charges the team's uint8/empty-value_info nets — see the
+  ⚠️ CRITICAL caveat in the scoring contract below. Trust Kaggle to calibrate before believing local
+  totals on canon-style nets.
+- This session also golfed **t255 65091→55840 (+0.1533)** via never-winning-template prune (margin-removal
+  vein, tick44) — independent of the merge.
+
 ## The scoring contract (the whole game)
 
 `lab/scorer.py` is a faithful port of the official grader and is the source of truth for
@@ -30,6 +51,20 @@ every cost number. Memorize:
   - Tensors named `input` and `output` are **free** (excluded). A node writing directly to
     `output` costs 0 memory — always end the graph that way.
   - itemsizes: bool/uint8 = 1B, fp16 = 2B, fp32 = 4B, int64 = 8B per element.
+- **⚠️ CRITICAL local-scorer caveat (found 2026-06-17 — see `memory/scorer-profiled-vs-static-divergence.md`):**
+  `lab/scorer.py.calculate_memory` runs `onnx.shape_inference.infer_shapes(model, strict_mode=True)`
+  and maxes that against the profiler trace. For a net that **declares tight value_info** (every net
+  *you* build), strict-static == profiled, so the cost is exact (verified: runnable nets `static==eval`).
+  But for nets that **ship empty/loose value_info AND have data-dependent shapes** (Min/Max/Slice/dynamic),
+  strict re-inference massively **over-approximates** — the real grader effectively charges the
+  *profiler-observed* runtime shape, which is far smaller. The team's canonical nets exploit this:
+  e.g. t158 strict-static 158362 but profiled **11994**; t255 24747 vs **213**; t233 70086 vs **2715**.
+  So `lab/scorer.py` (empty trace) **over-charged the 44 canonical uint8 nets by ~108 pts** — my
+  static merge read 6788 when the true Kaggle score is **6825.97**. **Implication & untested lever:**
+  value_info is NOT actually required (canon passes Kaggle with empty value_info); a data-dependent net
+  whose tensors *run* smaller than strict inference suggests can be cheaper than the local scorer reports
+  — probe loosening value_info on such a net. To measure true cost of an un-runnable net here, use the
+  uint8→int32 shim + real profiler trace (`/tmp/prof_cost.py`).
 - Because it's `ln(cost)`, a 50% cut is worth the same **+0.69** everywhere. **Small
   fixed-grid tasks crush hardest**: a 10×10 task's net pays mostly the 1800B Pad-to-30, so
   rebuilding a fat 24K fleet net at ~4–8K is routine and worth +1 to +1.6.
@@ -214,9 +249,14 @@ Every hand-built net follows the same shape (see `scratch_task051_arrowray.py`,
 
 ## Hard constraints & footguns
 
-- **Locally unevaluable** (gate refuses; Kaggle-only): tasks **74, 96, 115, 117, 146, 286,
-  287, 325** (local ORT fp16 `Max`/`Min` gap). Don't avoid only these — avoid fp16 `Max`/`Min`
-  in *any* new net or you can't verify it locally.
+- **Locally unevaluable — TWO distinct kernel gaps in local ORT 1.23.2** (don't conflate them):
+  - **fp16 `Max`/`Min`**: tasks **74, 96, 115, 117, 146, 286, 287, 325** (the gate refuses these).
+    Avoid fp16 `Max`/`Min` in *any* new net or you can't verify it locally.
+  - **uint8 `Min`/`Max`** (and int8): NOT implemented at any opset locally. The team's canonical
+    submission uses these heavily — ~40 canon nets fail to *load* with `NOT_IMPLEMENTED` here. They
+    are NOT fp16 and NOT broken; they're fine on Kaggle. **Verify them locally with a value-preserving
+    uint8→int32 shim** (Cast inputs to int32 around each `Min`/`Max`, run, Cast output back) — doesn't
+    change the submitted net's bytes/cost. All 44 such canon nets confirmed byte-exact this way 2026-06-17.
 - **WALL tasks** (overfit traps — cheaper local fit is often hidden-set-wrong; get isolated
   Kaggle verification): 18,23,34,44,46,54,66,71,74,76,77,80,86,90,96,101,118,133,145,157,158,
   170,205,208,209,216,219,233,243,255,264,265,271,275,277,280,285,286,319,349,361,363,366,367,

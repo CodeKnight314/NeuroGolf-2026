@@ -1,8 +1,8 @@
 {
 "1": {
-"cost": 2690,
-"points": 17.102703527404117,
-"tag": "blend-biohack44"
+"cost": 1993,
+"points": 17.402603679787205,
+"tag": "claude-derive"
 },
 "2": {
 "cost": 41348,
@@ -15,8 +15,8 @@
 "tag": "claude-derive"
 },
 "4": {
-"cost": 26873,
-"points": 14.801122655943889,
+"cost": 26361,
+"points": 14.820359075836047,
 "tag": "claude-derive"
 },
 "5": {
@@ -25,8 +25,8 @@
 "tag": "claude-derive"
 },
 "6": {
-"cost": 395,
-"points": 19.021114235098878,
+"cost": 269,
+"points": 19.40528862039816,
 "tag": "claude-derive"
 },
 "7": {
@@ -35,8 +35,8 @@
 "tag": "claude-derive"
 },
 "8": {
-"cost": 10527,
-"points": 15.738301335748675,
+"cost": 10014,
+"points": 15.788260607110109,
 "tag": "claude-derive"
 },
 "9": {
@@ -105,8 +105,8 @@
 "tag": "team-merge"
 },
 "22": {
-"cost": 1529,
-"points": 17.667630794070938,
+"cost": 1492,
+"points": 17.692127219236294,
 "tag": "claude-derive"
 },
 "23": {
@@ -150,13 +150,13 @@
 "tag": "team-merge"
 },
 "31": {
-"cost": 4379,
-"points": 16.615424333198604,
+"cost": 3575,
+"points": 16.818279544871892,
 "tag": "claude-derive"
 },
 "32": {
-"cost": 1693,
-"points": 17.565742617866864,
+"cost": 1617,
+"points": 17.611672140422893,
 "tag": "claude-derive"
 },
 "33": {
@@ -180,8 +180,8 @@
 "tag": "agent"
 },
 "37": {
-"cost": 13487,
-"points": 15.490518462483143,
+"cost": 12398,
+"points": 15.574709551738135,
 "tag": "claude-derive"
 },
 "38": {
@@ -190,8 +190,8 @@
 "tag": "team-merge"
 },
 "39": {
-"cost": 909,
-"points": 18.18765490582252,
+"cost": 819,
+"points": 18.29191591614693,
 "tag": "claude-derive"
 },
 "40": {
@@ -200,8 +200,8 @@
 "tag": "team-merge"
 },
 "41": {
-"cost": 9724,
-"points": 15.817647664563985,
+"cost": 9320,
+"points": 15.860082092320363,
 "tag": "claude-derive"
 },
 "42": {
@@ -295,8 +295,8 @@
 "tag": "team-merge"
 },
 "60": {
-"cost": 1725,
-"points": 17.54701767053454,
+"cost": 1669,
+"points": 17.580020076338165,
 "tag": "claude-derive"
 },
 "61": {
@@ -320,9 +320,9 @@
 "tag": "agent"
 },
 "65": {
-"cost": 6555,
-"points": 16.212016603802198,
-"tag": "exact-compress"
+"cost": 6278,
+"points": 16.2551932625981,
+"tag": "claude-derive"
 },
 "66": {
 "cost": 18953,
@@ -340,8 +340,8 @@
 "tag": "claude-derive"
 },
 "69": {
-"cost": 5343,
-"points": 16.41645742804223,
+"cost": 4987,
+"points": 16.485410194453877,
 "tag": "claude-derive"
 },
 "70": {
@@ -355,9 +355,9 @@
 "tag": "claude-derive"
 },
 "72": {
-"cost": 1309.0,
-"points": 17.823,
-"tag": "canon"
+"cost": 817,
+"points": 18.294360905139996,
+"tag": "claude-derive"
 },
 "73": {
 "cost": 300,
@@ -370,8 +370,8 @@
 "tag": "canon"
 },
 "75": {
-"cost": 3299,
-"points": 16.898625328771416,
+"cost": 2241,
+"points": 17.285322526199074,
 "tag": "claude-derive"
 },
 "76": {
@@ -385,13 +385,13 @@
 "tag": "claude-derive"
 },
 "78": {
-"cost": 3842,
-"points": 16.746251656671497,
+"cost": 3240,
+"points": 16.916671391213626,
 "tag": "claude-derive"
 },
 "79": {
-"cost": 14709,
-"points": 15.403785169680656,
+"cost": 14266,
+"points": 15.434365637162017,
 "tag": "claude-derive"
 },
 "80": {
@@ -460,8 +460,8 @@
 "tag": "team-merge"
 },
 "93": {
-"cost": 7699,
-"points": 16.051154270721952,
+"cost": 6712,
+"points": 16.18834775185296,
 "tag": "claude-derive"
 },
 "94": {
@@ -495,8 +495,8 @@
 "tag": "blend-rajathrpai"
 },
 "100": {
-"cost": 2802,
-"points": 17.06191127310305,
+"cost": 2034,
+"points": 17.382240423391494,
 "tag": "claude-derive"
 },
 "101": {
@@ -540,8 +540,8 @@
 "tag": "claude-derive"
 },
 "109": {
-"cost": 7600,
-"points": 16.064096473725577,
+"cost": 6486,
+"points": 16.222598713132736,
 "tag": "claude-derive"
 },
 "110": {
@@ -600,8 +600,8 @@
 "tag": "canon"
 },
 "121": {
-"cost": 1349,
-"points": 17.792881143792243,
+"cost": 1140,
+"points": 17.96121645861146,
 "tag": "claude-derive"
 },
 "122": {
@@ -615,13 +615,13 @@
 "tag": "claude-derive"
 },
 "124": {
-"cost": 6131,
-"points": 16.278886852237314,
+"cost": 3724,
+"points": 16.77744636160304,
 "tag": "claude-derive"
 },
 "125": {
-"cost": 10001,
-"points": 15.789559633023483,
+"cost": 7526,
+"points": 16.073881028846618,
 "tag": "claude-derive"
 },
 "126": {
@@ -775,8 +775,8 @@
 "tag": "team-merge"
 },
 "156": {
-"cost": 3457,
-"points": 16.851843560078375,
+"cost": 3257,
+"points": 16.911438194723765,
 "tag": "claude-derive"
 },
 "157": {
@@ -790,8 +790,8 @@
 "tag": "canon"
 },
 "159": {
-"cost": 8965,
-"points": 15.898916613960766,
+"cost": 7065,
+"points": 16.13709170488137,
 "tag": "claude-derive"
 },
 "160": {
@@ -810,9 +810,9 @@
 "tag": "agent"
 },
 "163": {
-"cost": 5041,
-"points": 16.47464024591737,
-"tag": "exact-compress"
+"cost": 4073,
+"points": 16.687864892351588,
+"tag": "claude-derive"
 },
 "164": {
 "cost": 30.0,
@@ -825,9 +825,9 @@
 "tag": "claude-derive"
 },
 "166": {
-"cost": 5739,
-"points": 16.344959741891635,
-"tag": "agent"
+"cost": 5492,
+"points": 16.38895223311214,
+"tag": "claude-derive"
 },
 "167": {
 "cost": 237,
@@ -835,9 +835,9 @@
 "tag": "team-merge"
 },
 "168": {
-"cost": 7219,
-"points": 16.11552828186084,
-"tag": "team-merge"
+"cost": 6229,
+"points": 16.263028914745853,
+"tag": "claude-derive"
 },
 "169": {
 "cost": 4738,
@@ -885,8 +885,8 @@
 "tag": "claude-derive"
 },
 "178": {
-"cost": 2877,
-"points": 17.035496636448453,
+"cost": 2261,
+"points": 17.27643752772203,
 "tag": "claude-derive"
 },
 "179": {
@@ -895,8 +895,8 @@
 "tag": "canon"
 },
 "180": {
-"cost": 981,
-"points": 18.111427540434637,
+"cost": 645,
+"points": 18.530749683204228,
 "tag": "claude-derive"
 },
 "181": {
@@ -910,14 +910,14 @@
 "tag": "team-merge"
 },
 "183": {
-"cost": 2478,
-"points": 17.18479293781091,
+"cost": 1483,
+"points": 17.698177657862068,
 "tag": "claude-derive"
 },
 "184": {
-"cost": 3733,
-"points": 16.775032521085414,
-"tag": "agent"
+"cost": 3615,
+"points": 16.807152865407133,
+"tag": "claude-derive"
 },
 "185": {
 "cost": 6130,
@@ -925,9 +925,9 @@
 "tag": "team-merge"
 },
 "186": {
-"cost": 351,
-"points": 19.139213776534135,
-"tag": "team-merge"
+"cost": 335,
+"points": 19.185869468174936,
+"tag": "claude-derive"
 },
 "187": {
 "cost": 44846,
@@ -935,8 +935,8 @@
 "tag": "agent"
 },
 "188": {
-"cost": 3382,
-"points": 16.873777470541476,
+"cost": 3314,
+"points": 16.894088802013492,
 "tag": "claude-derive"
 },
 "189": {
@@ -950,8 +950,8 @@
 "tag": "claude-derive"
 },
 "191": {
-"cost": 34464,
-"points": 14.552329420043884,
+"cost": 28064,
+"points": 14.757757104828091,
 "tag": "claude-derive"
 },
 "192": {
@@ -970,8 +970,8 @@
 "tag": "claude-derive"
 },
 "195": {
-"cost": 3322,
-"points": 16.89167770982676,
+"cost": 3158,
+"points": 16.94230580518441,
 "tag": "claude-derive"
 },
 "196": {
@@ -980,8 +980,8 @@
 "tag": "claude-derive"
 },
 "197": {
-"cost": 9189,
-"points": 15.874237604499115,
+"cost": 9001,
+"points": 15.894909038742915,
 "tag": "claude-derive"
 },
 "198": {
@@ -1010,13 +1010,13 @@
 "tag": "team-merge"
 },
 "203": {
-"cost": 1654,
-"points": 17.589048124416365,
+"cost": 1614,
+"points": 17.613529151170106,
 "tag": "claude-derive"
 },
 "204": {
-"cost": 19466,
-"points": 15.123575367013562,
+"cost": 14771,
+"points": 15.3995789219594,
 "tag": "claude-derive"
 },
 "205": {
@@ -1030,8 +1030,8 @@
 "tag": "claude-derive"
 },
 "207": {
-"cost": 834,
-"points": 18.273766597641252,
+"cost": 390,
+"points": 19.033853260876306,
 "tag": "claude-derive"
 },
 "208": {
@@ -1075,9 +1075,9 @@
 "tag": "claude-derive"
 },
 "216": {
-"cost": 46635,
-"points": 14.249893388839036,
-"tag": "team-merge"
+"cost": 45115,
+"points": 14.283029935571399,
+"tag": "claude-derive"
 },
 "217": {
 "cost": 1720,
@@ -1105,8 +1105,8 @@
 "tag": "team-merge"
 },
 "222": {
-"cost": 10279,
-"points": 15.762141741987078,
+"cost": 9766,
+"points": 15.813337755378395,
 "tag": "claude-derive"
 },
 "223": {
@@ -1120,8 +1120,8 @@
 "tag": "team-merge"
 },
 "225": {
-"cost": 1949,
-"points": 17.42492830049244,
+"cost": 1372,
+"points": 17.77597519171417,
 "tag": "claude-derive"
 },
 "226": {
@@ -1155,8 +1155,8 @@
 "tag": "team-merge"
 },
 "232": {
-"cost": 9374,
-"points": 15.85430482151735,
+"cost": 6378,
+"points": 16.239390152429998,
 "tag": "claude-derive"
 },
 "233": {
@@ -1220,8 +1220,8 @@
 "tag": "team-merge"
 },
 "245": {
-"cost": 4684,
-"points": 16.548092275282393,
+"cost": 4484,
+"points": 16.591729215807952,
 "tag": "claude-derive"
 },
 "246": {
@@ -1245,14 +1245,14 @@
 "tag": "nemotron"
 },
 "250": {
-"cost": 4571,
-"points": 16.572512721668254,
+"cost": 4073,
+"points": 16.687864892351588,
 "tag": "claude-derive"
 },
 "251": {
-"cost": 9155,
-"points": 15.877944542891388,
-"tag": "exact-compress"
+"cost": 7139,
+"points": 16.12667201049754,
+"tag": "claude-derive"
 },
 "252": {
 "cost": 5420.0,
@@ -1260,8 +1260,8 @@
 "tag": "canon"
 },
 "253": {
-"cost": 1249,
-"points": 17.869901489874422,
+"cost": 1116,
+"points": 17.982493857058742,
 "tag": "claude-derive"
 },
 "254": {
@@ -1335,8 +1335,8 @@
 "tag": "team-merge"
 },
 "268": {
-"cost": 8257,
-"points": 15.98118339558257,
+"cost": 8056,
+"points": 16.0058275656016,
 "tag": "claude-derive"
 },
 "269": {
@@ -1345,9 +1345,9 @@
 "tag": "claude-derive"
 },
 "270": {
-"cost": 10651,
-"points": 15.726590936556834,
-"tag": "exact-compress"
+"cost": 9331,
+"points": 15.858902530765977,
+"tag": "claude-derive"
 },
 "271": {
 "cost": 2323,
@@ -1415,9 +1415,9 @@
 "tag": "canon"
 },
 "284": {
-"cost": 21316,
-"points": 15.032786756583327,
-"tag": "golfsearch"
+"cost": 16639,
+"points": 15.280495383584492,
+"tag": "claude-derive"
 },
 "285": {
 "cost": 91831,
@@ -1435,8 +1435,8 @@
 "tag": "canon"
 },
 "288": {
-"cost": 3244,
-"points": 16.915437584764696,
+"cost": 2893,
+"points": 17.029950695023864,
 "tag": "claude-derive"
 },
 "289": {
@@ -1445,13 +1445,13 @@
 "tag": "team-merge"
 },
 "290": {
-"cost": 3263,
-"points": 16.909597703406682,
+"cost": 2903,
+"points": 17.02650003597537,
 "tag": "claude-derive"
 },
 "291": {
-"cost": 2571,
-"points": 17.14794979273411,
+"cost": 1495,
+"points": 17.690118514175214,
 "tag": "claude-derive"
 },
 "292": {
@@ -1460,9 +1460,9 @@
 "tag": "claude-derive"
 },
 "293": {
-"cost": 8885,
-"points": 15.907880259411249,
-"tag": "golfsearch"
+"cost": 7305,
+"points": 16.1036856758152,
+"tag": "claude-derive"
 },
 "294": {
 "cost": 910.0,
@@ -1495,13 +1495,13 @@
 "tag": "team-merge"
 },
 "300": {
-"cost": 3904,
-"points": 16.730243052467017,
+"cost": 3604,
+"points": 16.81020038127177,
 "tag": "claude-derive"
 },
 "301": {
-"cost": 6326,
-"points": 16.247576596134408,
+"cost": 6194,
+"points": 16.26866363946685,
 "tag": "claude-derive"
 },
 "302": {
@@ -1515,8 +1515,8 @@
 "tag": "claude-derive"
 },
 "304": {
-"cost": 1724,
-"points": 17.547597548776363,
+"cost": 1634,
+"points": 17.601213724580052,
 "tag": "claude-derive"
 },
 "305": {
@@ -1600,8 +1600,8 @@
 "tag": "team-merge"
 },
 "321": {
-"cost": 883,
-"points": 18.21667479939604,
+"cost": 563,
+"points": 18.666720371860308,
 "tag": "claude-derive"
 },
 "322": {
@@ -1615,8 +1615,8 @@
 "tag": "team-merge"
 },
 "324": {
-"cost": 16030,
-"points": 15.3177827543964,
+"cost": 15430,
+"points": 15.355931054642793,
 "tag": "claude-derive"
 },
 "325": {
@@ -1645,8 +1645,8 @@
 "tag": "claude-derive"
 },
 "330": {
-"cost": 4938,
-"points": 16.495284330094876,
+"cost": 4738,
+"points": 16.53662961528127,
 "tag": "claude-derive"
 },
 "331": {
@@ -1660,8 +1660,8 @@
 "tag": "team-merge"
 },
 "333": {
-"cost": 9915,
-"points": 15.798195959046105,
+"cost": 9516,
+"points": 15.839270128577152,
 "tag": "claude-derive"
 },
 "334": {
@@ -1710,8 +1710,8 @@
 "tag": "claude-derive"
 },
 "343": {
-"cost": 5188,
-"points": 16.445896454563666,
+"cost": 5038,
+"points": 16.475235543087443,
 "tag": "claude-derive"
 },
 "344": {
@@ -1735,8 +1735,8 @@
 "tag": "agent"
 },
 "348": {
-"cost": 4110,
-"points": 16.67882169250972,
+"cost": 4004,
+"points": 16.70495085956489,
 "tag": "claude-derive"
 },
 "349": {
@@ -1750,8 +1750,8 @@
 "tag": "claude-derive"
 },
 "351": {
-"cost": 6152,
-"points": 16.27546748881452,
+"cost": 5287,
+"points": 16.426993743764548,
 "tag": "claude-derive"
 },
 "352": {
@@ -1760,8 +1760,8 @@
 "tag": "blend-wguesdon"
 },
 "353": {
-"cost": 1394,
-"points": 17.760067408679532,
+"cost": 906,
+"points": 18.19096069395702,
 "tag": "claude-derive"
 },
 "354": {
@@ -1770,13 +1770,13 @@
 "tag": "canon"
 },
 "355": {
-"cost": 5604,
-"points": 16.368764092543103,
-"tag": "exact-compress"
+"cost": 2853,
+"points": 17.0438736487865,
+"tag": "claude-derive"
 },
 "356": {
-"cost": 3961,
-"points": 16.715748202378084,
+"cost": 3161,
+"points": 16.94135628778438,
 "tag": "claude-derive"
 },
 "357": {
@@ -1785,8 +1785,8 @@
 "tag": "claude-derive"
 },
 "358": {
-"cost": 4888,
-"points": 16.505461499148566,
+"cost": 4285,
+"points": 16.63712416896812,
 "tag": "claude-derive"
 },
 "359": {
@@ -1795,8 +1795,8 @@
 "tag": "claude-derive"
 },
 "360": {
-"cost": 1612,
-"points": 17.614769076933428,
+"cost": 1449,
+"points": 17.721371057679317,
 "tag": "claude-derive"
 },
 "361": {
@@ -1820,9 +1820,9 @@
 "tag": "claude-derive"
 },
 "365": {
-"cost": 6366,
-"points": 16.241273392157964,
-"tag": "agent"
+"cost": 5863,
+"points": 16.323583303035782,
+"tag": "claude-derive"
 },
 "366": {
 "cost": 83847,
@@ -1845,8 +1845,8 @@
 "tag": "team-merge"
 },
 "370": {
-"cost": 24586,
-"points": 14.890067545772714,
+"cost": 20260,
+"points": 15.083596222197325,
 "tag": "claude-derive"
 },
 "371": {
@@ -1855,8 +1855,8 @@
 "tag": "team-merge"
 },
 "372": {
-"cost": 1813,
-"points": 17.49726178924515,
+"cost": 1278,
+"points": 17.84694836506252,
 "tag": "claude-derive"
 },
 "373": {
@@ -1875,8 +1875,8 @@
 "tag": "agent"
 },
 "376": {
-"cost": 1295,
-"points": 17.833734025866363,
+"cost": 665,
+"points": 18.500212959344147,
 "tag": "claude-derive"
 },
 "377": {
@@ -1890,9 +1890,9 @@
 "tag": "claude-derive"
 },
 "379": {
-"cost": 20802,
-"points": 15.057195585086921,
-"tag": "team-merge"
+"cost": 18497,
+"points": 15.17463616424545,
+"tag": "claude-derive"
 },
 "380": {
 "cost": 99,
@@ -1905,8 +1905,8 @@
 "tag": "claude-derive"
 },
 "382": {
-"cost": 22955,
-"points": 14.958708943316678,
+"cost": 22076,
+"points": 14.997753675440608,
 "tag": "claude-derive"
 },
 "383": {
@@ -1935,8 +1935,8 @@
 "tag": "claude-derive"
 },
 "388": {
-"cost": 2863,
-"points": 17.040374694901885,
+"cost": 2370,
+"points": 17.229354765870823,
 "tag": "claude-derive"
 },
 "389": {
@@ -1950,18 +1950,18 @@
 "tag": "claude-derive"
 },
 "391": {
-"cost": 284,
-"points": 19.351025761838795,
+"cost": 251,
+"points": 19.47454706086822,
 "tag": "claude-derive"
 },
 "392": {
-"cost": 7502,
-"points": 16.077075069358166,
+"cost": 5492,
+"points": 16.38895223311214,
 "tag": "claude-derive"
 },
 "393": {
-"cost": 249,
-"points": 19.482547103535293,
+"cost": 216,
+"points": 19.624721592315836,
 "tag": "claude-derive"
 },
 "394": {

@@ -24,3 +24,25 @@ LEVER (general, -> findings): a flood/select net dominated by f16 carrying only 
 SOLE u8-blocker is elementwise Max/Min, is fully u8-demotable via Max->Where(Greater) / Min->Where(Less).
 Each Max swap adds one bool plane (half the f16 it frees) so it's still a net win on any sizable body.
 Remaining fat: input_crop f32 [1,10,18,18] 12960B (input-reader floor); 28 added Greater bools 9072B.
+
+## tick44 ⭐ U8-MAX REVERT — 71059 -> 61987 (+0.1366), VERIFIED but PENDING KAGGLE (claude-derive 2026-06-17)
+The r188 demote replaced 28 elementwise `Max(a,b)` (4-conn cross-dilation combine) with
+`Where(Greater(a,b),a,b)` SOLELY to make the net load in local ORT (which lacks a uint8 Max
+kernel). Each swap costs one extra bool `[1,1,18,18]` plane (324B) = **9072B of pure
+local-gateability tax**. On KAGGLE uint8 Max IS implemented (canon norm) -> revert all 28 to a
+single `Max` each, dropping the 28 Greater bool planes. 265/265 byte-exact (Max(a,b) ==
+Where(Greater(a,b),a,b) for u8, strict-Greater ties resolve to b==a). Static cost 61987 (params
+103 + mem 61884); tight value_info so static==true Kaggle cost.
+- WHY HIDDEN-SAFE ON WALL: identical computed function on all inputs => hidden-identical to the
+  verified 71059 net (same r186/r188 logic). No new fit.
+- CAN'T be gate.py-adopted: uint8 Max -> NOT_IMPLEMENTED in local ORT 1.23.2 -> won't load ->
+  scorer/gate refuse. Verify byte-exactness via the int32 shim (Cast u8->i32 around each Max,
+  run, Cast back) — does NOT change submitted bytes/cost. Builder + shim:
+  `work/pending_kaggle/build_task243_u8max.py`; submitted net
+  `work/pending_kaggle/task243_u8max.onnx` (md5 b09081deb858fd15f71de75e8bf535e1, 16387B).
+- STATUS: user chose "persist, don't submit yet" (2026-06-17). To bank: drop into a Kaggle
+  verify round (it's a canon-style uint8 net). NOT in work/best (would break local gate).
+- GENERIC LEVER: any locally-gated net that demoted `Max->Where(Greater)` / `Min->Where(Less)`
+  to dodge the missing uint8 Max/Min kernel carries one wasted bool plane per swap. Reverting to
+  the real u8 Max/Min on a Kaggle-bound net recovers them. Repo scan (/tmp/scan_maxwhere.py):
+  t243 dominates (28 swaps, 9072B); only crumbs elsewhere (t161 509B, t169 300B).

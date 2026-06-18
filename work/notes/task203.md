@@ -28,3 +28,5 @@ REVERT it (safe — submission keeps the prior net). Not a WALL task; banking to
 
 ## Reusable (-> findings.md "RECOLOR = channel Gather"). (10,10)-rank variant; task389 is
 the cheap no-(10,10) 3-cycle variant.
+
+## tick63 (claude-derive, 2026-06-17): int32-index demote (tick40), 1654->1614 +0.024 (remap_i int64->int32, Gather accepts int32)

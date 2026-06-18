@@ -31,3 +31,12 @@ matrix = "snap every cell to the nearest cell of a target box."
 
 ## HIDDEN-SET: one 2x2 color-2 block, color-5 markers snap to its 8-ring by clip, no collisions.
 Principled, 265/265 incl arc-gen.
+
+## r-tick u8-TAIL WIN — 4571 → 4073 (+0.1154) [claude-derive]
+`scratch_task250_u8tail.py`. The clip-ramp coordinate math holds NEGATIVES (br-1 can be -1) and
+Rsel/Csel/tmp/snapped feed MatMul → f16-LOCKED. But the value tail is clean integers: v2=2*two∈{0,2},
+v5=5*snapped∈{0,5}, outval∈{0,2,5,7}. Demoted tail→u8: two stays f16 (feeds ReduceMax penalty path,
+BIG=1000 overflows u8) → two_u8=Cast(two) for v2; folded v5=snf*5 → Where(snb,5,0) (tick91, drops snf
+plane); outval=Add→u8; dropped identity outU Cast (Pad reads outval). 265/265 exact. Floor now:
+five/Rsel/Csel/tmp/snapped (5×200B f16 MatMul-locked) + the negative-valued clip ramps (tiny, not
+u8-able) + padded. MatMul snap is irreducible.

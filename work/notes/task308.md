@@ -66,3 +66,8 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: bool:4096B, f32:3000B, u8:1879B, i32:276B, i64:8B
 - dominant tensor: row_count_all [1, 10, 30, 1] f32 (1200B)
 - optimization landed on: low-precision bool planes; works on ~1x1 crop, Pad to 30 (output-free); reduction-based feature extraction
+
+## tick82 — FLOOR ANALYSIS (dry). Two 1200B f32 readers (row_count_all=ReduceL1, col_max=ReduceMax)
+are per-color row/col stats, reader-floored. The ~6 (1,10,7,7) bool planes (490B) are the 10-ch 7x7
+working set (rect/diamond detection). Tail already bool-pads (out7_b -> Pad -> output). No single lever;
+the high slack (2.13) is an illusory peer floor from simpler crop tasks. ~9.4K is genuine.

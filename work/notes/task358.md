@@ -83,3 +83,17 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: u8:2971B, f32:744B, i16:366B, i32:248B, bool:120B, i64:32B
 - dominant tensor: gout [1, 1, 30, 30] u8 (900B)
 - optimization landed on: low-precision u8 planes; works on ~1x1 crop, Pad to 30 (output-free); reduced-channel intermediate C=1; Einsum/Conv value-plane collapse; reduction-based feature extraction
+
+## tick70 (claude-derive): 4888 -> 4285 (+0.132) — FIXED-30 -> 21x21 CROP (tick56)
+Net ran ALL planes at full 30x30 (gout/base/X u8 dominant) but grids are <=21x20. Cropped to K=21:
+only 4 nodes read `input` (tmpg_rsum/tmpg_csum Einsums 'nchw,c->nh|nw', rall/call ReduceSum) + 4 iota
+inits (arc/arr/arc16/arr16) are 30-bound; ALL downstream (Where/GatherElements/Mod/Equal) propagates
+21 shapes automatically — `base = Where(rinb(1,1,21,1), padc(1,1,1,21), c100)` broadcasts to 21x21.
+CHANGES: (1) Einsum (1,30) then **Slice to (1,21)** — NOT an eye[21,30] weight (eye = 630 params that
+ate the whole crop saving: first build with eye gained only +0.045; slice-after-einsum gained +0.132).
+(2) rall/call ReduceSum (1,1,30,1)/(1,1,1,30) -> Slice to 21. (3) iotas arc/arr/arc16/arr16 + reshape
+consts sh_r4/sh_c4 resized to 21. (4) Pad gout (1,1,21,21)->30 with the existing 100 sentinel BEFORE
+Equal(K) (100 not in palette 0..9 -> out-of-crop = all-zero one-hot). SAFE: colidx/rowidx (mod-Li shift)
+stay <= grid_width-1 <= 19 < 21 so GatherElements in-bounds; K=21 covers max grid 21x20. 265/265.
+scratch_task358_crop21.py. KEY LESSON: for tick56 crops, Slice the small reduced output, don't bake an
+eye weight — the eye's params can exceed the cropped-plane savings.

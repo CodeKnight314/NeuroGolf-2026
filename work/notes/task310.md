@@ -58,3 +58,17 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: f32:3712B, u8:2229B, bool:1637B, i64:304B
 - dominant tensor: colour_index [1, 1, 30, 30] f32 (3600B)
 - optimization landed on: low-precision u8 planes; works on ~1x1 crop, Pad to 30 (output-free); reduced-channel intermediate C=1; Einsum/Conv value-plane collapse; reduction-based feature extraction
+
+## tick66 (claude-derive, 2026-06-17): FLOOR-AUDIT, DRY. cost 7917.
+Examined for cheap dtype/structural levers — all dominant planes mandatory:
+- colour_index f32 (1,1,30,30) 3600 = Conv(input,wt) value plane, consumed only by Cast->u8 but
+  FLOORED: Conv output is f32-input-coupled; full 30×30 needed for both marker detection AND the
+  data-dependent Gather crop. ArgMax-over-channels alt = int64 (7200, worse); f16 impossible (input f32).
+- colour_index_u8 900 needed (Equal mask + Gather crop, both u8).
+- marker_mask bool 900 (Equal output) + marker_mask_u8 900 (Cast for the 2 ReduceMax). PROBED:
+  ReduceMax does NOT accept bool in local ORT -> the u8 cast is load-bearing. Per-color Einsum/ReduceMax
+  projection alternatives cost MORE (2×1200 f32 vs 1800). Reduce-before-cast blocked (ReduceMax bool).
+- onehot_crop bool (1,10,8,8) 640 = final one-hot at MAX crop 8×8 (output sizes {5,6,7,8}); feeds
+  Pad->output (free). Floored at max size.
+VERDICT: floored at 7917; 3→4 dry. Remaining headroom would need an algorithmic rebuild of the
+detection, not a quick golf.

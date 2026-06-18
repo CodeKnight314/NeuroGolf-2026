@@ -25,3 +25,10 @@ ORIGINAL f32 t26). Consts i8/i9->f16; SPLIT i2 (f32 for t17 color + t33 Min; i2_
 casts t35/t37/t41/t46/t47 to=1->10. All vals int |v|<=1069<=2048 f16-exact; ArgMax(t33/t43) inputs
 EXACT {0,1}/small-int -> tie-break identical. Replica (dtype/split-only, byte-exact) -> hidden safe.
 LESSON: the output-Where(cond,X,input) idiom f32-LOCKS the X color-value branch (must match input).
+
+## r-tick u8-MASK CHAIN — 3244 → 2893 (+0.1145) [claude-derive] `scratch_task288_u8mask.py`
+The mask chain t26_h → t38=(1-mask) → t39 → t42 → t43=ReduceMax → ArgMax is all 0/1 (four 162B
+[1,1,9,9] f16 planes) and feeds ReduceMax then ArgMax (both u8-OK, tick93), NEVER ReduceSum. Demoted
+it to u8: recast Casts {t26_h,t37,t41}→u8; t38=Sub(one_u8,t26_h)∈{0,1} (no underflow); t39/t42/t43
+inherit u8; ArgMax(u8)→i64 unchanged. Coordinate arithmetic (t46..t51 signed) stays f16; t23 fill
+value stays f32 (Where-coupled to f32 input, per the LESSON above). 267/267 exact.

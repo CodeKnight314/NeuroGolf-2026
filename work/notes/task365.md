@@ -62,3 +62,15 @@ Built per the handoff above; 266/266 exact. scratch_task365_integral.py.
   sentinels -> Equal(chiota f16) (1,10,7,7) -> free bool-Pad output.
   7x7 window is hidden-verified safe (old build passed r18 with it);
   6x6 observed locally but generator allows 7.
+
+## r-tick u8 CROP-TAIL DEMOTE — 6366 → 5863 (+0.0823) [claude-derive] `scratch_task365_u8tail.py`
+The crop-value tail held color values 0..10 in f16: t84(f32 einsum, input-locked)→t85=Cast(f16)→
+t86=Pad[16,16] (512B, the SINGLE LARGEST tensor)→t87=Slice[7,7]→t90/t91=Where(over-read,sentinel,·)→
+t92=Equal(t91,i6 palette). No negatives → u8-safe. Cast t84→u8 directly (skip f16); patch vi for
+{t85,t86,t87,t90,t91}→u8 (keep value_info: data-dependent Slice elsewhere); palette i6 f16→u8.
+t86 512→256B + three [7,7] planes halve ≈ −503B. 266/266 exact.
+GOTCHA (load-bearing): the over-read sentinel i20 was **NaN** in f16 (Equal(NaN,·)=all-false →
+all-zero one-hot at over-read cells, DISTINCT from color-0 channel-true). NaN→0 in u8 would falsely
+Equal channel0. Fix: sentinel = **255** (a non-color; palette is 0..9) → Equal stays all-false. The
+two value-plane Einsums t28≠t84 (t28 collapses color-2→1 for ranking) so NOT shareable. The integral
+image t60[11,11] + t28/t84 are all input-coupled Einsums → f32-locked (the remaining floor).

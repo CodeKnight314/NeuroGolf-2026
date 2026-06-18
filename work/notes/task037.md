@@ -59,3 +59,18 @@ Output frame Cast-before-Pad (generic_u8frame.py): value plane `outp1` (integer,
 function-preserving (hidden-SAFE even if WALL). Value path ['Einsum']-locked
 (no u8 kernel) -> FLOORED for further dtype at 13607. The value-path lock does NOT block the
 frame; a prior value-path DRY audit (if any) is orthogonal.
+
+## tick60 (2026-06-17, claude-derive) 13607 -> 12398, +0.093 — U8 DIAGONAL-INDEX DEMOTE (offset trick)
+Biggest f16 plane was coord (1,10,10,10) f16 = 2000B: a per-cell diagonal-INDEX plane =
+Where(ismain, rc=i-j, rpc=i+j). i-j in [-9,9] (NEGATIVE -> can't u8 directly), i+j in [0,18].
+LEVER: offset the MAIN-diagonal branch by +9 (rc_u8=i-j+9 in [0,18] fits u8) and apply the SAME +9
+to its target rmcm (rmcm_u8=(rmin+9)-cmin, computed as Add-then-Sub to stay non-neg). online=
+Equal(coord,target) is byte-UNCHANGED because a constant offset on both sides cancels. coord 2000->
+1000; rc went from a computed (1,1,10,10) f16 intermediate (200B mem) to a u8 const init (params).
+Anti-diagonal branch (rpc/rpcm) already [0,18], left unshifted. u8 Where/Equal/Add/Sub all work
+locally (tick54). 266/266.
+REUSABLE: a SIGNED-integer plane (coordinate diffs, distances) that feeds Equal/Where can still be
+u8-demoted by OFFSETTING to non-negative, IFF the same offset is applied to whatever it's compared/
+matched against (offset cancels in Equal). Compute offset Subs as Add-then-Sub to avoid u8 underflow.
+NOT applicable to segmf (other 2000B f16): it feeds Einsum('nkpq,k->npq') which is float-only (MatMul);
+the bool AND-chain online/seg/segm (3x1000) is binary-And-forced, can't collapse.

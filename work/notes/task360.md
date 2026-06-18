@@ -15,3 +15,13 @@ incorrectly.)
 NEVER materializing the [1,10,10,4] slice. eyeH (rows 0-9) SHARED. BONUS: the mirror Gather
 [3,2,1,0] folds INTO eyeW_right (eyeWr[j,8-j]=1) -> Gather eliminated. Max(vpl,vpr) in f32
 (values 0-9 exact), Equal(palette f32 [0..9]), bool-Pad. 572 params, 1040 mem.
+
+## r-tick DROP-RESHAPE via dummy-operand Einsum — 1612 → 1449 (+0.1066) [claude-derive] `scratch_task360_dropreshape.py`
+Two Einsums 'nchw,c,Hh,Ww->nHW' emit [1,10,4] f32 (left/right half value planes), Max'd, then
+Reshaped [1,10,4]->[1,1,10,4] only to add a singleton axis before Equal vs palette — the Reshape
+duplicated a 160B f32 plane (ng_vmax4d) for nothing. Applied the t379 dummy-operand trick: append a
+size-1 'ng_ones1' operand and change the equation to 'nchw,c,Hh,Ww,q->nqHW' so each Einsum emits
+[1,1,10,4] DIRECTLY -> Max -> Equal reads it. Dropped the Reshape node + the 160B plane. 266/266.
+LEVER (generalizes t379): when an Einsum value plane is Reshaped only to insert a singleton channel
+axis, fold that axis into the Einsum with a dummy size-1 operand — kills the Reshape's duplicate plane.
+The Einsum f32 outputs + the Max are input-coupled f32 (floor); u8 Max has no local kernel anyway.

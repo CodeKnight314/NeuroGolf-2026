@@ -42,3 +42,5 @@ WALL. Generalized builder /tmp/onehot_foldN.py (auto-detects all such chains in 
 <!-- claude-derive 2026-06-16 -->
 ## fp16 demote (demote_v2.py): +0.0601 pts
 Pinned-f32 island + boundary casts; byte-exact under scorer DISABLE_ALL.
+
+## tick63 (claude-derive, 2026-06-17): drop-cast-before-free-output, 3904->3604 +0.080 (ext8 u8 cast dropped, Pad extract f32 -> output)

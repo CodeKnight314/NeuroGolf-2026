@@ -64,3 +64,22 @@ Score planes t72..t85 are f16-LOCKED (signed: i9=-1, i11=32, i12=2000) -> not de
 t25 is f32-LOCKED (Einsum reads the free f32 `input`). Remaining floor ~24586:
 1800->900 done; the residual is the f16 score machine + the f32 input-reader plane.
 LIKELY FLOORED now for dtype; further cuts need a structurally cheaper c*/delta finder.
+
+## tick46 (claude-derive) — MARGIN-REMOVAL: drop the m=8 doubling step 24586->21801 (+0.120), 266/266
+probe_t370_k.py: ACTUAL max k (in-grid stamp copies) over ALL 266 = 4 (dist {1:116,2:109,3:37,4:4}).
+The log-doubling stamp covers k=0..15 via m in {1,2,4,8}; but m in {1,2,4} -> t153 covers source-
+offsets 0..7, and the final shift(.,delta) emits stamps k=1..8 >> observed 4 (margin 4). Deleted the
+entire m=8 block (nodes t155..t175: 2 Mul-by-8 + 2 Cast + shift Gather/And/Mod/GoE/LoE chain + Or) and
+redirected the final-stamp Gather from t175 -> t153. Dropped unused init i154(=8). The note's stated
+"k<=10 needed / k<=15 suffice" was a worst-case theoretical bound (|delta|>=2 on 20-frame); real data
+maxes at 4. Margin to 8 retained (could NOT drop m=4: t131 covers 0..3 -> stamps 1..4 = zero margin vs
+observed max 4). Generic: log-doubling/unrolled-iteration nets carry worst-case-bound margins; numpy-
+probe the TRUE max over all examples and trim to (observed + safety) coverage.
+
+## Pass (claude-derive) 21801 -> 20260, gain +0.0733 [scratch_task370_scorefold.py]
+SCORE-FUNCTIONAL FOLD. The c* min-score selector built score = 32*(drs*iotaR+dcs*iotaC)+iotaR
+as five f16 (1,1,20,20) planes then Neg before ArgMax. Folded the *32 scale and the final Neg
+into NEW coefficient consts: c32R=-32*iotaR, c32C=-32*iotaC for t78/t79 -> t80 already = -32*(...);
+t82=Add(t80, negIotaR=-iotaR) = -score; Where(motif, t82, -2000); Reshape; ArgMax picks max(-score)
+= min(score), tie-break identical. Dropped t81(Mul *32) + t84(Neg) = two 800B planes (-1600B).
+Could NOT repurpose i22/i23 (reused 8/7x as shift bound-check vectors) -> added separate consts.

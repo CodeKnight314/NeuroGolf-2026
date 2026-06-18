@@ -44,3 +44,7 @@ algorithm (verified 267/267 in numpy too) handles 3 OR 4 colors at ~2806 cost (+
 GridSample static-diag ring stack D4 (1,10,15,1) + a fused multi-operand einsum
 "bcjx,brkx,jk,k->crxb" emitting the conv weight directly, + a wrap-pair outer product. Correct but
 fat; the 3-color insight (read only 3 diagonal cells, a pure 3-cycle, einsum recolor) collapses it.
+
+## tick82 — FLOOR ANALYSIS (dry). Minimal 5-node Einsum net (3x3 color-permutation transform), cost
+1024. P (1,10,10) f32 400B and in3 (1,10,3,3) f32 360B are Einsum/reader-coupled to f32 input (final
+Einsum(P,input) forces P=f32). Fusing P away makes it WORSE (intermediate Q (1,3,30,30)=2700B). Optimal.

@@ -37,3 +37,37 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: bool:10682B, f16:6520B, f32:4080B
 - dominant tensor: idx32 [1, 1, 30, 30] f32 (3600B)
 - optimization landed on: low-precision bool planes; works on ~1x1 crop, Pad to 30 (output-free); reduced-channel intermediate C=1; Einsum/Conv value-plane collapse; reduction-based feature extraction
+
+## tick49 (claude-derive 2026-06-17): DRY — bg=Min->And "simplification" BACKFIRES
+Tried bg = Min(Where(rowIn,0,-1), Where(colIn,0,-1)) -> Where(And(rowIn,colIn),0,-1).
+266/266 byte-exact BUT cost rose (profiled 27142->27802). REASON: rowIn/colIn are
+RANK-REDUCED ([1,1,30,1] & [1,1,1,30]); Min is the only op that broadcasts them to full
+[1,1,30,30] (one big plane). And(rowIn,colIn) forces an EARLY full-size broadcast -> rcIn
+[1,1,30,30] bool (900) PLUS bg [1,1,30,30] (1800) = two big planes. LESSON: Min/Max of two
+rank-reduced indicator/sentinel planes is CHEAPER than Where(And(...)) because the reduction
+broadcasts lazily — never collapse a lazy-broadcast Min/Max into an eager And. Also: this net
+is empty-value_info; lab/scorer.py strict-static OVER-charges it (21316 reported, train+test
+profiled ~21222) and ANY graph edit perturbs the static over-approximation, so gate the TRUE
+profiled cost via /tmp/stamp_vi.py (profiler shapes + onnx-inferred dtypes) before trusting
+scorer.evaluate. Real headroom here = crop 30->24 (grids max 23x24) = full 113-node rebuild.
+
+<!-- claude-derive tick56 -->
+## claude-derive adoption (2026-06-17): cost 21316 → 16963 (+0.2284 pts)
+FIXED-30x30 → BBOX-MAX CROP REBUILD (new structural lever). t284 (glyph-detect/recolor) ran every
+plane at 30x30 (~10 planes: glyphV/H, bg, pH, finalIdx, stem/bar/wing V&H) but grids are <=23x24.
+Cropped ALL working planes to 24x24: idx32 Conv→Einsum-crop [1,1,24,24] (tick52), R/C iota consts→
+24-sized, rowGsum/colGsum ReduceSum(input)→Slice axis2/axis3 to 24, finalIdx [1,1,24,24]→Pad to
+30x30 with sentinel -1 (matches original bg=-1 → Equal(levels)=all-zero in padding). 266/266.
+WHY SAFE: bbox detection uses Where-sentinels (Rlo/Clo=99 empty, Rhi/Chi=0, bg=-1) so reductions
+are invariant to cropping empty rows/cols beyond the grid; content is top-left placed.
+REQUIREMENTS: (1) grids bounded <=KxK over ALL examples (probe max h,w); (2) reductions use
+sentinels OR don't depend on cropped region; (3) top-left placement. Pad value = a sentinel not in
+the Equal palette so padded region → all-zero one-hot. FOOTGUN: Slice the correct axis — rowGsum
+[1,1,30,1] is axis2, colGsum [1,1,1,30] is axis3 (collapsing wrong axis → 0/266).
+
+## tick84 padded-plane INT8 demote — claude-derive 16963→16639 (+0.019), 266/266 exact, gated+adopted
+Pad(finalIdx f16 (1,1,24,24) [-1,10] int, fill=-1.0)→padded f16 1800B; Equal(padded,[0..9])→out. -1 is
+the nothing-sentinel (in-grid + pad fill). Values span [-1,10] so u8 can't hold -1 → demote to INT8
+(verified int8 Pad+Equal work in local ORT): Cast finalIdx→int8, Pad int8 -1, Equal vs int8 [0..9].
+1800→900B (minus 576B int8 cast plane). When a padded f16 plane has a NEGATIVE sentinel, int8 demote
+still halves it (just net-smaller win due to the larger cast plane).

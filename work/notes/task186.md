@@ -1,9 +1,4 @@
-# task186
-
-<!-- team-merge-note -->
-## team-merge adoption (2026-06-16): cost 360→351 (+0.025 pts)
-Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen exact; opset 10).
-- ops: Castx2, Subx2, Slicex1, ReduceSumx1, Gatherx1, Unsqueezex1, Concatx1, Padx1
-- working mem by dtype: f16:256B, f32:36B, i32:4B
-- dominant tensor: small_out [1, 10, 3, 3] f16 (180B)
-- optimization landed on: low-precision f16 planes; works on ~3x3 crop, Pad to 30 (output-free); reduction-based feature extraction
+# task186 — red-template LUT (351 -> 335, +0.03 marginal, claude-derive)
+Binary output (color 0 / color 2): red_4d {0,1} pattern Gathered from red_bank by blue-count idx.
+Original Concat one-hot small_out [1,10,3,3] f16 (180). tick51 value-plane v_val=2*red_4d ->
+Equal(palette) -> bool onehot (90) -> Pad. opset 10->14. 267/267. Small net, marginal gain.

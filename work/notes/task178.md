@@ -62,3 +62,12 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: f32:1568B, bool:671B, f16:666B
 - dominant tensor: col_line [1, 10, 15, 1] f32 (600B)
 - optimization landed on: low-precision f16 planes; works on ~1x1 crop, Pad to 30 (output-free); Einsum/Conv value-plane collapse; CumSum prefix trick; reduction-based feature extraction
+
+<!-- claude-derive tick52 -->
+## claude-derive adoption (2026-06-17): cost 2877 → 2261 (+0.2409 pts)
+EINSUM-CROP fusion (col path). Net already fused the ROW path via
+`Einsum('ncHW,kc,hH,wW->nkhw', input, cf178_w, cf178_eyeH[1,30], cf178_eyeW[15,30])`. The COLUMN
+path still did `Slice(input)->col_line [1,10,15,1] f32 (600B) -> Conv(color_kernel)`. Converted
+to the SAME Einsum, REUSING existing eyes (H=15 rows -> cf178_eyeW, W=1 col -> cf178_eyeH):
+`Einsum(input, cf178_w, cf178_eyeW, cf178_eyeH) -> col_scalar_f [1,1,15,1]`. Zero new params;
+dropped the 600B f32 one-hot crop + color_kernel + slice inits. 268/268 byte-exact.

@@ -37,3 +37,17 @@ swaps which bar looks continuous. All non-crossing cells unchanged.
 - Exactly two nonzero colors, one full-width horizontal bar + one
   full-height vertical bar, crossing once. Output = crossing recolored
   to the under bar. Holds on all 267 local examples (5x5..15x15).
+
+## tick84 padded-plane u8 demote — claude-derive 8885→8210 (+0.079), 267/267 exact, gated+adopted
+Pad(t54 f16 (1,1,15,15) [0,10] int)→padded f16 1800B; Equal(padded,[1..10] f16)→out. Cast t54→u8, Pad
+u8 (default 0), Equal vs u8 [1..10]. padded 1800→900B (minus 225B u8 cast plane). HW=225>90 so bool-pad
+worse; u8-demote is the right lever for f16 padded planes with integer values.
+
+## Pass (claude-derive): 8210 -> 7305 (+0.1168), 267/267
+Value-chain u8 demote (tick85 + tick93). The net splits into a VALUE chain (t13 plane ->
+t15/t18/t19/t43/t44/t52/t54; colors/positions <=14) through only Greater/Less/Equal/ReduceMax/
+Where (all u8-safe; u8 ReduceMax verified) and a MASK chain (t20/t21..t48) that feeds the lone
+ReduceSum (no u8 kernel) and stays f16. The chains touch only via bool Equal(t13,t15)->t20/t22,
+so demoting the value chain leaves ReduceSum untouched. Cast(t12->u8); thresholds i6 1.5->1,
+i7 0->0 (u8); t54 now u8 so t54_u8 cast is identity -> dropped, Pad reads t54. Build:
+scratch_task293_valu8.py. This is the canonical "ReduceSum-isolated value chain" demote pattern.

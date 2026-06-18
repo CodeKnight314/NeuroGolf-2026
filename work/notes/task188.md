@@ -34,3 +34,8 @@ repetition or a diagonal tile would break it (unseen).
 <!-- padswap-note -->
 ## padswap (3706->3446) [claude-derive 2026-06-17]
 Tail was Pad(vp[1,1,N,N])->vp30; Equal(vp30,pal)->output. Reordered to Equal(vp,pal)->[1,10,N,N] bool; Pad->output(free), dropping the 30x30 padded value plane. See work/notes/findings.md 'padswap'.
+
+## tick86 DROP-UNIT-CHANNEL (claude-derive) — 3382 -> 3314, +0.0203. 266/266.
+Net runs ALL logic in 3D (1,8,8); reshaped to (1,1,8,8) only to feed the tail Equal->bool-pad. Cast(Vp1
+f16 -> Vp1_ch u8) -> Reshape -> Vu pure middleman. Cast Vp1 straight to 3D Vu (u8), drop Reshape,
+Equal(Vu (1,8,8), palp1 (1,10,1,1)) -> eqNN (1,10,8,8), Pad unchanged. Eliminated Vp1_ch (1,8,8) u8 =64B.

@@ -58,3 +58,7 @@ t226 in [1,10]=color+1 (0=free pad/out-of-grid sentinel). u8: t13 DUAL-USE (Redu
 palette i4->u8. Pad 1800->900 + t226. 266/266. LESSON: node COUNT (esp ReduceSum/ArgMax/Mod count)
 is NOT the EV signal - TRACE THE PAD-INPUT (output-writer) CHAIN; if the heavy ops are index-side
 (feed a Gather INDEX, not the Gather data), the value plane is a clean u8 target.
+
+## tick59 bool-pad — claude-derive 5188→5038 (+0.029), 266/266 exact, gated+adopted
+Tail Gather(t13u,t225)→t226(1,1,5,15)u8; Pad→t227(30x30)u8 900B; Equal(t227,[1..10])→out. HW=75<90 ⇒
+Equal first at 5x15 → onehot(1,10,5,15) bool 750B, Pad bool→output. Drops 900B t227 for 750B onehot.

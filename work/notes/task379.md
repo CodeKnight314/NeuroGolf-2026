@@ -114,3 +114,16 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: u8:9719B, bool:7381B, f32:3600B
 - dominant tensor: lab_f32 [1, 1, 30, 30] f32 (3600B)
 - optimization landed on: low-precision u8 planes; works on ~1x1 crop, Pad to 30 (output-free); reduced-channel intermediate C=1; Einsum/Conv value-plane collapse; reduction-based feature extraction
+
+## r-tick EINSUM-CROP value plane — 20802 → 18497 (+0.1174) [claude-derive] `scratch_task379_einsumcrop.py`
+The value plane was full-frame: lab_f32=Conv(input,ARANGE)→[1,1,30,30] f32 (3600B); lab_full=Cast→u8
+(900B); lab=Slice[0:20,0:20]. Only the 20x20 top-left is used. Replaced with the V1 Einsum-CROP:
+  labE = Einsum('nchw,c,ih,jw,q->nqij', input, arange[10], eye(20,30), eye(20,30), ones1[1])
+→ [1,1,20,20] f32 (1600B) DIRECTLY (dummy q-operand gives the singleton channel, no Reshape), then
+Cast→u8 = lab. The two eye crops share ONE [20,30] init. Dropped lab_f32(3600)+lab_full(900) →
+labE(1600)+lab(400); +615 params (eye 600 + arange 10 + ones1). Byte-identical (266/266). NOTE: a
+naive Einsum→Reshape→Cast leaves a redundant 1600B f32 Reshape plane — use the dummy-operand Einsum
+to emit [1,1,N,N] directly + Cast straight to u8.
+## REMAINING: still 18497 (fattest focus net). ~50 working planes [1,1,20,20] u8/bool (already minimal,
+1B each) — the cost is their COUNT (directional-fill: 7 MaxPool + 12 Where + 8 And). A further cut
+needs collapsing redundant mask planes (algorithm dive), not dtype. labE 1600B f32 is input-coupled floor.

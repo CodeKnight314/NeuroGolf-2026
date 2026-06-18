@@ -32,3 +32,7 @@ Shift chain locked: shifted=Einsum(trow,Scol) NO u8 kernel; sm=Sub(shifted,M2f)[
 (sm,2)[-2,2] NEGATIVE -> stay f16. FINAL outp1=Add(Vp1h,sm2)[0,4] non-neg -> INSERT outp1u=Cast
 (->u8), padded=Pad(outp1u) u8 (pad const 0), palp1->u8. Only padded 1800->900 recovers (rest tiny
 coord/ArgMax planes). 267/267 byte-exact. builder scratch_task245_u8.py.
+
+## EQUAL-FOLD of mover mask (claude-derive) — 4684 -> 4484, +0.0436. 267/267.
+M2 = And(Greater(Vp1,2.5), Less(Vp1,3.5)) == (Vp1==3) since Vp1 is integer-valued (color+1).
+Folded to Equal(Vp1, 3.0 f32); dropped g2+l3 (two bool planes) + 2 nodes. Same lever as t008.

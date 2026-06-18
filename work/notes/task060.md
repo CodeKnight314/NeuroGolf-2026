@@ -31,3 +31,8 @@ occupancy+coord stay f16, SPLIT one16; 40: ReduceSum count chain stays f32). Pur
 <!-- padswap-note -->
 ## padswap (2075->1725) [claude-derive 2026-06-17]
 Tail was Pad(vp[1,1,N,N])->vp30; Equal(vp30,pal)->output. Reordered to Equal(vp,pal)->[1,10,N,N] bool; Pad->output(free), dropping the 30x30 padded value plane. See work/notes/findings.md 'padswap'.
+
+## tick81 ALGEBRAIC-FOLD (+1 into palette) — claude-derive 1725→1669 (+0.033), 265/265 exact, gated+adopted
+Tail was Mul(raf,fill)→outV (u8 color 0..9); Add(outV,one16=1)→Vp1 (1..10); Equal(Vp1,palp1=[1..10])→Pad.
+The +1 just shifts color into the [1..10] palette. FOLD: Equal(outV, [0..9]) directly (palette −1), drop
+Add+one16+Vp1 (55B). Empty cell outV=0 → color0 either way. Exact/hidden-safe.

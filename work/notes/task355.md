@@ -35,3 +35,16 @@ REOPEN only if: (a) a cheap int8/MatMulInteger profile-matmul template appears i
 way to produce the (30,30) outlier plane + (10,30) profiles in <=1B/elt WITHOUT a full-input cast.
 Hidden-set: solid-rectangle patchwork + sparse unique outlier; the quadratic-form rule is principled
 and held 267/267 incl arc-gen, so even the current MatMulInteger net is very likely hidden-safe.
+
+## PASS 9 (claude-derive, tick67) — 5604 -> 2853 (+0.675) ADOPTED
+**Lever: contiguous-span = ReduceSum(presence-mask).** The net found each color's bbox span via
+ArgMax(rowHas)=rmin + ArgMax(rowHas*arange30)=rmax + (rmax-rmin+1)=bh — needing the (1,10,30) `*_arange`
+planes (600B each) AND `*_h16` casts (600B each). But rowHas/colHas are 0/1 masks, and the WINNER region
+is a solid contiguous rectangle, so its span == **ReduceSum(rowHas)** (count of active rows). Verified
+end-to-end 267/267: bh=ReduceSum(rowHas,axes=[2]), bw=ReduceSum(colHas,axes=[2]) gives identical winners
+(span!=sum on non-winner/background colors every example, but they never win). This (a) collapses the
+rmin/rmax/arange-mul machinery into ONE ReduceSum per axis, and (b) lets the entire (1,10) decision chain
+stay f32 — so the three `*_h16` casts (counts_h16/row_act_h16/col_act_h16) all drop. Only row_act/col_act
+(1,10,30 f32 = 1200B each) survive as the input-coupled entry fee. New cost 2853 ≈ that 2400 floor + tiny
+(1,10) tail. The stale notes feared "build floors ~7500" — wrong; this is the real floor and we're at it.
+scratch_task355_spansum.py. 4 dry passes overturned.

@@ -22,3 +22,10 @@ never area-tied). Smaller rect's interior -> 1, larger's -> 2.
 - a1 = ReduceSum(four*m1), a2 = total - a1; val1/val2 = scalar Where
   on a1<a2; two Where paints on interior&m1 / interior&~m1.
 - Pad 30 (1800B = 40% of cost), Equal pal1.
+
+## tick-dropf16 — 3457 → 3257 (gate +0.06, claude-derive). 265/265.
+`scratch_task156_dropf16.py`. The V1 value plane was staged f32->f16->u8: t16=Cast(t15 f32->f16)
+[1,1,10,10] 200B was used ONLY to make t16u (u8 value plane) and t17=Equal(t16,i9=5 f16). Both work
+on u8 (value plane = colors 0..9, exact). Cast t15->u8 directly (t16u) + Equal(t16u, i9u=uint8(5)) ->
+t16 eliminated, -200B. LESSON: look for an f16 plane that exists only as a staging step between an
+f32 source and u8 consumers — collapse the f32->u8 cast and skip the f16 middleman.

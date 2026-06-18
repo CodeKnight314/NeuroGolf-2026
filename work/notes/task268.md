@@ -54,3 +54,10 @@ All painted color 4, on EMPTY cells only (the shape C is preserved).
 <!-- padswap-note -->
 ## padswap (9057->8257) [claude-derive 2026-06-17]
 Tail was Pad(vp[1,1,N,N])->vp30; Equal(vp30,pal)->output. Reordered to Equal(vp,pal)->[1,10,N,N] bool; Pad->output(free), dropping the 30x30 padded value plane. See work/notes/findings.md 'padswap'.
+
+## U8-DEMOTE of value/paint planes (claude-derive) — 8257 -> 8056, +0.0246. 266/266.
+t14=Cast(t13 f32 reader) value plane (colors+1, ints 1..10) and t154=Where(t153,5,t14) painted result
+both demoted f16->u8. Transitive consumers all u8-safe: t14->ReduceMax (u8 OK, verified) / Equal x2 /
+Where; t154->Equal([1..10] palette). Consts i4(=1),i6(=5),i3(palette) recast u8. -200B (two 10x10
+planes 200->100). The f16 products t49/t54/t56/t58/t60 LEFT f16: they feed ReduceSum (gap-count for
+open-side ArgMax) = u8-unsafe. 40 bool 10x10 ray/cone masks (4000B) are the floor — algorithmic.

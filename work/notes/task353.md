@@ -17,3 +17,14 @@ Net (opset 14; scratch_task353_step.py):
 
 Cost: params 1218, memory 848. ScatterND-as-free-finish for sparse pixel
 edits is the headline trick.
+
+## Pass [claude-derive] 1394 -> 906 (+0.431), 271/271 — drop the ArgMax-shim reshapes (tick71)
+The net built two channel-reduced profiles tmp_r/tmp_c=Einsum('nchw,kc->nkh|nkw') (1,2,30) f32,
+then Reshape each to 4D (t9=(1,2,30,1), t10=(1,2,1,30)) ONLY to give ArgMax a clean axis. Those
+two reshapes were 240B each (480B = 34% of cost) and bought nothing. ArgMax works directly on the
+3D einsum output: ArgMax(tmp_r,axis=2) [h is last axis], ArgMax(tmp_c,axis=2) [w is last axis] ->
+(1,2,1). Downstream Slice picks axis=1 (the k dim, unchanged); Concat/Reshape(i7=[4,1])/ScatterND
+all propagate the rank drop. Zero params added; sh_r/sh_c inits dropped. scratch_task353_noreshape.py.
+NB CROP NOT VIABLE: train/test are 3x3 but arc-gen grids reach 14x12, so a tick56 crop needs K>=14
+and eye[14,30]=420 params would exceed the ~256B profile saving. The reshape-drop is the clean win.
+Remaining floor: tmp_r+tmp_c (480B) = the f32-reader floor (einsum reads f32 input -> f32 out).

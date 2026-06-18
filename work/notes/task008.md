@@ -42,3 +42,10 @@ Output frame Cast-before-Pad (generic_u8frame.py): value plane `outp1` (integer,
 function-preserving (hidden-SAFE even if WALL). Value path ['Einsum']-locked
 (no u8 kernel) -> FLOORED for further dtype at 10527. The value-path lock does NOT block the
 frame; a prior value-path DRY audit (if any) is orthogonal.
+
+## EQUAL-FOLD of the mover mask (claude-derive) — 10527 -> 10014, +0.0500. 266/266.
+M2 (mover = color-2 cells) was built as ge3=Greater(Vp1,2.5); le3=Less(Vp1,3.5); M2=And(ge3,le3),
+i.e. (2.5<Vp1<3.5). Vp1 is integer-valued (color+1) so this is exactly Vp1==3. Folded the 3-op
+chain into one Equal(Vp1, 3.0 f32). Dropped ge3+le3 (two (1,1,16,16) bool planes, -512B) + 2 nodes.
+Remaining floor: Vp1 f32 reader 1024B (input-coupled), padded u8 900B (HW=256>90 so bool-pad loses),
+10x (1,1,16,16) f16 @512 (Einsum-coupled Srow/Scol/M2f/trow/shifted + signed-arith sm/sm2/outp1/Vp1h).

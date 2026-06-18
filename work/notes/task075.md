@@ -45,3 +45,11 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: f32:1944B, u8:1224B, f16:180B, bool:81B
 - dominant tensor: left10 [1, 10, 9, 4] f32 (1440B)
 - optimization landed on: low-precision u8 planes; works on ~3x3 crop, Pad to 30 (output-free); Einsum/Conv value-plane collapse
+
+<!-- claude-derive tick52 -->
+## claude-derive adoption (2026-06-17): cost 3299 → 2241 (+0.3867 pts)
+EINSUM-CROP fusion (same lever as t207). The net ALREADY fused crop+value-collapse via Einsum
+for the Pidx path, but the `left` path still did `Slice(input)->left10 [1,10,9,4] f32 (1440B!)
+-> Conv(w_color)`. Converted to `Einsum('ncHW,kc,hH,wW->nkhw', input, w[1,10]=[0..9],
+eye9[9,30] rows{0..8}, eye4[4,30] cols{0..3})` -> left_f directly. Dropped the 1440B f32 one-hot
+crop; +400 params (eyes). 265/265 byte-exact.

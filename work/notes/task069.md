@@ -63,3 +63,13 @@ Pad(S->[1,1,30,30], cval=100 not-in-palette) -> Equal(palette) -> output free (t
 Float-locked Einsum/Conv/ConvTranspose/ReduceSum stay f16; only the padded value plane is u8.
 Build: scratch_task069_vplane.py. GENERAL: any one-hot-domain linear correlate/stamp net on a
 fixed grid collapses to a value plane at ~1/10 the memory + drops the bg-channel fill.
+
+## tick45 (claude-derive) — CONV-BIAS THRESHOLD FOLD: 5343->4987 (+0.069), 264/264 exact
+The correlation tail had `C=Conv(Mf,F,pads9)` [1,1,19,19] f16 -> `pkb=Equal(C,N)` BOOL
+[1,1,19,19] (361B) -> `pkf=Cast(pkb)` f16 (722B) -> ConvTranspose. C is integer-valued
+(count of overlapping {0,1} cells; =N at exact footprint match, <=N-1 otherwise).
+FOLD the threshold into the Conv BIAS: B = 1 - N (Reshape N->[1], Sub(one,Nr); Conv
+accepts a NON-CONSTANT bias just like its non-constant weight F). Then C' = Conv(Mf,F,B)
+= C+1-N, so Relu(C') = exactly 1 at peaks, 0 elsewhere (C=N-1 -> C'=0 -> Relu 0). Replace
+Equal+Cast with a single `Relu(C')` -> pkf (reuses the 722B f16 slot the Cast had).
+NET: drop the 361B bool peaks plane (bias/Nr are [1] ~4B). ConvTranspose unchanged.

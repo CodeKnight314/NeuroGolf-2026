@@ -45,3 +45,19 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: f32:2800B, u8:1280B, i32:480B, i64:256B, bool:60B
 - dominant tensor: crop [1, 10, 8, 8] f32 (2560B)
 - optimization landed on: low-precision u8 planes; works on ~1x1 crop, Pad to 30 (output-free); Einsum/Conv value-plane collapse; reduction-based feature extraction
+
+## tick69 (claude-derive) FLOOR-AUDIT — DRY (no cheap lever)
+crop=(1,10,8,8) f32 = 2560B (50% of cost) is the DOMINANT plane. Audited:
+- crop = Slice(input, starts, ends, [2,3]) with DATA-DEPENDENT bounds (starts/ends = ArgMax of
+  bbox row/col masks). DYNAMIC slice → tick52 einsum-crop fusion (static eyes) does NOT apply.
+  Slice(f32 input)=f32, forced; casting input to u8 first = (1,10,30,30) u8 9000B (far worse).
+- VALUE-PLANE rebuild LOSES here: vplane30=Einsum('nchw,c->nhw',input,arange)=(1,30,30) f32 3600B >
+  crop 2560B (the crop is only 8×8, so a full-size value plane is BIGGER than the 10-ch small crop).
+  General rule: value-plane/channel-reduce only wins when done AFTER a spatial shrink, not before;
+  here the shrink (Slice) is the LAST thing, so reduce-first inflates.
+- NEGATIVE-STEP FLIP FOLD blocked: crop_u8 = full hflip via Slice(axis3, start=-1, end=INT64_MIN,
+  step=-1) of crop_u8raw. Folding the flip into the INPUT slice (axis3 step=-1, end=x0-1) would drop
+  crop_u8raw (640B, +0.13) BUT the windowed-reverse end=x0-1 hits Slice's negative-step end-semantics
+  at x0=0 (-1 means "last elem", not "before 0") → breaks on left-edge bboxes. The TWO-slice structure
+  (crop forward, then full-reverse the small result) exists precisely to dodge this. Not safely foldable.
+VERDICT: crop f32 2560 = dynamic-Slice-of-f32-input floor; downstream already u8. FLOORED.

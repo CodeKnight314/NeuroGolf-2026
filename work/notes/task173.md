@@ -72,3 +72,11 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: f16:24000B, bool:15744B, u8:10740B, f32:7200B, i64:5568B
 - dominant tensor: red6 [1, 30, 30] f32 (3600B)
 - optimization landed on: low-precision f16 planes; works on ~24x24 crop, Pad to 30 (output-free); Einsum/Conv value-plane collapse; reduction-based feature extraction
+
+## Pass (claude-derive) DRY — priority is a SCORER ARTIFACT
+Profiled the team net: value_info is EMPTY and the graph has data-dependent shapes
+(TopK/ScatterND/Mod/Gather/Div/Floor). Per scorer-profiled-vs-static-divergence: lab/scorer.py
+strict re-inference OVER-charges (gate reads 65452) but the real grader charges profiler-observed
+(far lower). So the 1.64 slack vs floor 12698 is illusory — there is no real local headroom to gate
+against here without gaming value_info (which doesn't change true Kaggle cost). Confirmed PARKED.
+Do NOT reopen on the high gate-cost signal alone.

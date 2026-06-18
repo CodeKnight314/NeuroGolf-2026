@@ -31,3 +31,12 @@ Output frame Cast-before-Pad (generic_u8frame.py): value plane `t61` (integer, r
 function-preserving (hidden-SAFE even if WALL). Value path ['Div', 'Einsum', 'Max', 'Mod']-locked
 (no u8 kernel) -> FLOORED for further dtype at 5042. The value-path lock does NOT block the
 frame; a prior value-path DRY audit (if any) is orthogonal.
+
+# task163 — full-chain u8 demote past a terminal Max (5042 -> 4073, +0.213, claude-derive)
+11x11 value chain was all f16 (242B/plane), float-locked by terminal Max(t52,1) (u8 Max unimpl).
+But t52 integer in [0,10] and Max(.,1) only clamps 0->1 == t52 + (t52==0) -> pure u8 (Equal+Cast+Add).
+tick54 demote: Cast reader t16->u8 (t17), carry t17/t18/t19/t45/t46/t51/t52/t60/t61 in u8 (Equal/Mul/
+Gather/Add/Where all u8-ok; ArgMax(u8) verified), DROP the now-redundant t61_u8 Cast (Where emits u8).
+New u8 consts i5_u8=5/i6_u8=6/zero_u8=0; drops i4(Max const)+f16 i5/i6. 9 planes 242->121B. 267/267.
+PRINCIPLED integer-exact rewrite -> hidden-safe. Remaining floor: t16 f32 Einsum reader 484B + t62 900B
+u8 30x30 output frame.

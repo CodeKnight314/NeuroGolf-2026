@@ -42,3 +42,16 @@ when the per-colour planes come from `Equal(Vplane, colour+1)` in f16, not a f32
 10-channel slice.
 
 Build: `scratch_task079_motif.py`.
+
+## tick82 — FLOOR ANALYSIS (dry). cost 14709. Big planes Mcf (1,9,14,14) f16 3528B, conv9/p9f
+(1,9,12,12) f16 2592B each: Mcf is the float Cast feeding a grouped Conv (per-color 5x5 pattern count),
+conv9 is Conv output, p9f feeds ReduceSum -> ALL float-locked (u8 Conv/ReduceSum unimplemented). The
+9-channel one-hot separation is inherent to per-color pattern counting. High slack (2.56) illusory.
+
+## Pass (claude-derive): 14709 -> 14266 (+0.0306), 266/266
+Value-plane u8 demote: Vef/V/Vr/Vc carry integer colors (0..10) through a pure Equal/Gather
+chain -> all u8-safe. Cast(Ve f32->u8) [was f16]; Equal vs u8 palettes (pal9_u8/pal_u8).
+Build: scratch_task079_valu8.py.
+FLOORED REMAINDER: Mcf(3528) + conv9(2592) are Conv input/output = float-only (no u8 Conv
+kernel), irreducible. p9f(2592) feeds ReduceSum which has NO u8 kernel locally (verified),
+so it can't demote to u8 (i32 works but is 4B > f16 2B = worse). Net is now near-floored.

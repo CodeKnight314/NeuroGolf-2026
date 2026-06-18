@@ -1,1 +1,7 @@
-{"score": 6714.21, "round": "r221", "zip_md5": "f9664d61a820dd412570625a3925f77c", "reused_group_score": true}
+{
+"score": 6840.49,
+"round": "calib-2026-06-17",
+"zip_md5": "237272e77183852ec07fe87e8431911d",
+"reused_group_score": false,
+"note": "direct calibration submit: prev 6837.62 + 8 byte-exact pick-mine golf swaps (75,124,178,207,251,321,388,392); +2.87 actual == +2.866 predicted (exact)"
+}

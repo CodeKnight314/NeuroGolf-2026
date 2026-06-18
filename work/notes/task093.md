@@ -43,3 +43,16 @@ re-checked and the accumulation was secretly 1-D. Re-audit "plane-heavy" parks f
 ## HIDDEN-SET ASSUMPTIONS: grids exactly 14x14 (all 265 local; matches the prior banked net's N=14);
 exactly one of full-5-row / full-5-col (never both/neither — 0 ambiguous local); band spans full
 grid; markers are non-5 nonzero; output is only {0,5}. Principled (geometric, no fit). NOT a WALL task.
+
+## tick57 (2026-06-17, claude-derive) 7699 -> 6712, +0.137 — SCALAR-COND WHERE + 4D-EINSUM
+Three full (14x14)-plane redundancies collapsed (265/265):
+1. Pwork = isHu*Vin + nisHu*VinT (pw1,pw2,Add = 3 planes) -> ONE Where(isHb, Vin, VinT). isHb is a
+   SCALAR (1,1,1,1) bool, so the arithmetic select was pure waste; u8 Where works locally (tick54).
+2. maskU = isHu*outWu + nisHu*outWTu (s1,s2,Add) -> Where(isHb, outWu, outWTu).
+   (1)+(2) drop 4 planes (4x196=784) and free isHu/nisHu (their Cast/Sub deleted).
+3. Vin3 Einsum 'nchw,c,rh,kw->nrk'(1,14,14) -> Cast u8 -> Reshape(1,1,14,14). Made cw (1,10) + eq
+   'nchw,xc,rh,kw->nxrk' to emit (1,1,14,14) DIRECTLY; Cast->Vin, dropped the Reshape plane (-196).
+REUSABLE: any "select between two FULL planes by a SCALAR bool" done as `c*A + (1-c)*B` (3 planes)
+collapses to ONE Where(scalar_bool, A, B) — the fp16-arithmetic-select footgun is about per-CELL
+bool branches; a scalar/broadcast condition is fine for Where on u8/f16. Scan for `Mul;Mul;Add`
+triples gated by a (1,1,1,1) mask. Floor now 900 Pad + 784 f32 crop + 3 locked-f16 reduce-feeds.

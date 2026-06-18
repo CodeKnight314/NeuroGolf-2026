@@ -19,3 +19,15 @@ GOLF VERDICT: skip. Best designs all land 31-35K vs banked 34512:
   orbit membership (NOT verified on hidden).
 23x23 planes are 1058B each; the task needs ~25 plane ops minimum.
 Banked fleet model is genuinely tight here.
+
+<!-- claude-derive tick55 -->
+## claude-derive adoption (2026-06-17): cost 34464 → 28064 (+0.2054 pts)
+CONV-PADDING MARGIN REMOVAL (new margin-removal variant). t191 is a fixed-23x23 template-match net:
+Conv(t20, t50[8,1,5,5]) -> feature map t60 [1,8,27,27] f16 (11664B) + Relu t61 (11664B) = 23328B
+dominant. Both Conv & ConvTranspose used `pads=[4,4,4,4]` — but a 5x5 kernel only needs pad=2 for a
+"same" conv (center reaches every cell). Pad 4 = 2 extra border pixels of pure margin -> 27x27 maps.
+Probed pad 4→3→2 all byte-exact 267/267; pad=1 fails (257/267, loses outer ring); pad=0 fails. pad=2
+is the true minimum: feature maps shrink [1,8,27,27]→[1,8,23,23] (11664→8464B each), 34464→28064.
+METHOD: for any Conv/ConvTranspose, the byte-exact-minimum pad = floor(kernel/2) for odd kernels;
+larger is margin. Test by sweeping pad down and gating. (Matched encoder-decoder: reduce BOTH the
+Conv and ConvTranspose pads together to keep the spatial round-trip to 23x23.)

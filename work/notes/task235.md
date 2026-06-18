@@ -32,3 +32,8 @@ Build: scratch_task235_panels.py (repo root).
 
 ## r173 WIN — general u8-conversion sweep: 262 -> 223 (+gain, claude-derive). 266/266 exact.
 `/tmp/u8_convert.py 235` -> dtype-only replica: value/mask/coord planes (range_probe u8-safe, non-neg int <=255) cast to u8, float-only locks (MatMul/Einsum/ReduceSum/Conv/Div/Mod/TopK) kept float, boundary Casts auto-inserted, dual-role consts split. Found by the full u8_convert sweep (scan_dtype heuristic had missed it).
+
+## tick83 NOTE (no fold) — claude-derive
+Tail `Add(t7, i8_u8=[0,0,0] shape(1,1,1,3)) → t9` is NOT an offset — it's a BROADCAST-TILE: t7 is a
+column (1,1,3,1), adding a (1,1,1,3) zero tensor broadcasts to (1,1,3,3), replicating the column across
+3 cols. Looks like a foldable +0 but it does real work; cannot drop. Net already tiny (223, pts 19.6).

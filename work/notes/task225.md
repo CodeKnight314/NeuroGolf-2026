@@ -37,3 +37,13 @@ THREE zones bridged only by bool: (A) occupancy nz/nzf/rocc/cocc KEEP f16 (feed 
 ArgMax kernel); (B) coordinate pf/qf + pm*/pp*/qm*/qp* KEEP f16 (Sub goes negative -> signed);
 (C) value plane Vh + all Mul/ReduceMax/Add bands + mask casts -> u8 (range-probe: non-neg ints
 <=10, value chain has NO Sub). THRESHOLD half16=0.5->u8 0; SPLIT one16: f16 coord + one16u8 value.
+
+## tick81+tick59 DOUBLE (fold + bool-pad) — claude-derive 1949→1372 (+0.351), 265/265 exact, gated+adopted
+Tail was Add(outV,one16u8=1)→Vp1; Pad(Vp1,[..24,24])→padded(1,1,30,30)u8=900B; Equal(padded,[1..10])→out.
+outV only 6x6 (HW=36). Combined: (1) fold +1 into palette → Equal(outV,[0..9]); (2) move Equal BEFORE
+Pad (bool-pad) → onehot(1,10,6,6) bool 360B, then Pad bool (const False) → output. Eliminates the 900B
+padded plane. Background: in-grid outV=0→color0 (palette[0]=0); out-of-grid = pad False = all-False
+(matches old padded-value-0→Equal[1..10]→all-False). KEY: fold-into-palette ALONE breaks a value-plane
+net (padded 0 → Equal[0..9] lights ch0 in out-of-grid); it's only safe COMBINED with bool-pad (Equal
+before pad, so background never goes through Equal). Bool-pad crossover: onehot(HW*10 bool) < padded
+plane (900 u8) ⟺ HW<90 (K≤9).

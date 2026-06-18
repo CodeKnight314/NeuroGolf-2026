@@ -37,3 +37,13 @@ Mul boundary rather than trying to retype the locked chain.
 <!-- padswap-note -->
 ## padswap (3493->3403) [claude-derive 2026-06-17]
 Tail was Pad(vp[1,1,N,N])->vp30; Equal(vp30,pal)->output. Reordered to Equal(vp,pal)->[1,10,N,N] bool; Pad->output(free), dropping the 30x30 padded value plane. See work/notes/findings.md 'padswap'.
+
+## tick81 ALGEBRAIC-FOLD (full Mul+Add) — claude-derive 3322→3158 (+0.0506), 265/265 exact, gated+adopted
+Tail was: Reshape→Ku8 (u8, binary {0,1} — VERIFIED range 0..1 over all 265 ex); Mul(Ku8,five16=5)→V9
+(0/5); Add(V9,one16=1)→Vp1 (1/6); Equal(Vp1,palp1=[1..10])→eqNN; Pad. So Vp1=Ku8*5+1, Equal vs [1..10]
+lights color0 when Ku8=0, color5 when Ku8=1. FULL FOLD: since Ku8 binary, fold BOTH *5 and +1 into a
+custom palette — Equal(Ku8, custpal) with custpal=[0,255,255,255,255,1,255,255,255,255] (value that
+lights each color channel; 255 sentinel unreachable). Dropped Mul, Add, five16, one16, AND V9+Vp1 (162B).
+LESSON: when the value feeding Equal-palette is BINARY (or small finite set), you can fold an entire
+linear remap chain (Mul *k then Add +b then Equal vs [..]) into ONE custom Equal palette — no need to
+keep the *k or +b ops or their intermediates. Verify the feed's range first.

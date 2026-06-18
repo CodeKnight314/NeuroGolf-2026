@@ -25,3 +25,9 @@ come from `ReduceMax(iota * has)` on a single-line marker.
 ## Hidden-set assumptions
 Single vertical 7-line, cone opens upward from the bottom tip, 7/8 parity alternation, grids <=10
 (held 265/265). A horizontal line or downward cone would need the transposed/flipped construction.
+
+## tick86 DROP-UNIT-CHANNEL (claude-derive) — 4110 -> 4004, +0.0261. 265/265.
+Net runs ALL logic in 3D (1,10,10); only reshaped to (1,1,10,10) to feed the tail Pad. Cast(Vp1 f16
+-> Vp1_ch u8) -> Reshape -> Vu was a pure middleman. Cast Vp1 straight to 3D Vu (u8), drop Reshape,
+Pad in 3D (pad30_3d=[0,0,0,0,20,20]) -> (1,30,30), Equal(palp1 (1,10,1,1)) broadcasts -> (1,10,30,30).
+Eliminated Vp1_ch (1,10,10) u8 = 100B.

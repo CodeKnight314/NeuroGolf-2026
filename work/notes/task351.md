@@ -37,3 +37,16 @@ straddling center -> handled by the 3-way first-non-3 fallback). Principled (sym
 <!-- padswap-note -->
 ## padswap (6827->6177) [claude-derive 2026-06-17]
 Tail was Pad(vp[1,1,N,N])->vp30; Equal(vp30,pal)->output. Reordered to Equal(vp,pal)->[1,10,N,N] bool; Pad->output(free), dropping the 30x30 padded value plane. See work/notes/findings.md 'padswap'.
+
+## tick64 (claude-derive, 2026-06-17): two clean wins, 6152 -> 5287 (+0.152)
+1. DROP REDUNDANT RESHAPE-FOR-MATMUL (-512B, 6152->5638 +0.087): Vm = Reshape(Vf,(16,16)) was a
+   pure copy of the f16 value plane Vf (1,1,16,16) made only to feed MatMul. MatMul BROADCASTS batch
+   dims, so `rowsel (5,16) @ Vf (1,1,16,16) -> (1,1,5,16)` directly. Dropped Vm; downstream blocks
+   become (1,1,5,5) (harmless). GENERAL LEVER: a Reshape inserted only to drop batch dims before
+   MatMul is unneeded — MatMul broadcasts; feed the rank-4 tensor.
+2. THR U8 DEMOTE (-351B, 5638->5287 +0.064): thr = Cast(thrB bool->f16) (1,1,16,16) fed only two
+   ReduceMax (rowHas/colHas). Demoted thr->u8 + ran the row/col penalty chain in u8 (one=1,BIG=99,
+   iH/iW<=15 fit u8; ReduceMax u8 works). u8 ReduceMin NOT impl -> Cast the SMALL rmask/cmask
+   (1,1,16,1) back to f16 before ReduceMin.
+FLOORED now: Vf32 f32 1024 (einsum input-coupled), Vf f16 512 (MatMul+Equal, u8 MatMul not impl),
+the f16 selection matrices (MatMul needs float). 265/265.

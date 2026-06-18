@@ -41,3 +41,15 @@ Byte-identical (16x16 frame already committed by the Slice csN=[16,16]; out-of-f
 Removed Conv(V4)+Slice(VN)+Cast(VNf); dropped unused inits wconv/cs0/csN/cax23; added crop16
 (480p)+wconv10(10p). Net -3600B mem +474p. Downstream (dot/ArgMax/Mod-parity/Where/Pad) UNTOUCHED.
 Function-preserving -> hidden-safe. See findings r203. Floored now (16x16 ray chain + Pad output).
+
+## tick84 padded-plane u8 demote — claude-derive 9374→8730 (+0.071), 266/266 exact, gated+adopted
+Pad(oV4 f16 (1,1,16,16) [0,10] int)→padded f16 1800B; Equal(padded,[1..10] f16)→out. Cast oV4→u8, u8
+Pad+Equal. 1800→900B padded (minus 256B cast). Same lever as t293.
+
+## Pass (claude-derive): 8730 -> 6378 (+0.3139), 266/266
+WHOLESALE value-chain u8 demote (tick85 + tick93). t232 has NO ReduceSum/Conv in its value path,
+so the entire chain (V, ingf, dotf, vdot, dcolor, rayv, outV; seven 512B@16x16 f16 planes) demotes
+to u8 in one shot -- Greater/Mul/ReduceMax/ArgMax/GreaterOrEqual/Where are all u8-safe (u8 ArgMax +
+u8 ReduceMax verified). The i64 path (dotcol/Mod/colpar/even) is untouched. oV4 now u8 -> oV4_u8
+identity cast dropped, Pad reads oV4. Consts: half 0.5->0, oh 1.5->1, c6->6, iotaR->u8 arange(16).
+Build: scratch_task232_valu8.py. NEAR-FLOORED now (eg f32 reader 1024B is the only fat non-u8 plane).

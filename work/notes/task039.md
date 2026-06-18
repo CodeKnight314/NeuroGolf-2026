@@ -44,3 +44,5 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: f32:600B, i32:240B, u8:90B, i64:80B, bool:60B
 - dominant tensor: crop [1, 10, 3, 3] f32 (360B)
 - optimization landed on: low-precision u8 planes; works on ~1x1 crop, Pad to 30 (output-free); Einsum/Conv value-plane collapse; reduction-based feature extraction
+
+## tick63 (claude-derive, 2026-06-17): drop-cast-before-free-output, 909->819 +0.104 (crop_u8 dropped, Pad crop f32 -> output, swap pad-const to f32)

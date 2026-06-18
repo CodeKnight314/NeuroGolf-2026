@@ -50,3 +50,23 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: f16:2800B, bool:1700B, u8:1010B, f32:480B
 - dominant tensor: out10 [1, 10, 10, 10] u8 (1000B)
 - optimization landed on: low-precision f16 planes; works on ~1x1 crop, Pad to 30 (output-free); Einsum/Conv value-plane collapse; reduction-based feature extraction
+
+## tick47 (claude-derive 2026-06-17): BROADCAST-CONSTANT COLLAPSE 7219->6229 (+0.1475), 265/265
+The team-merge net stored the background one-hot as a full `bgplane (1,10,10,10) uint8`
+= 1000-param Constant, used as the else-branch of `Where(painted(1,1,10,10), col_u(1,10,1,1),
+bgplane)`. But bgplane is channel-0=1 / rest=0, CONSTANT across H,W. Since Where broadcasts
+all three inputs, store it at reduced rank `(1,10,1,1)` = 10 params -> identical broadcast,
+byte-exact, -990 params. LEVER (broadcast-constant collapse): any Constant operand of a
+broadcasting op (Where/Add/Mul/Sub/Equal/...) that is invariant along a spatial/broadcast
+axis can be stored with that axis = 1. Scan inits for shape (.,.,K,K)/(.,C,H,W) whose values
+repeat along an axis; reshape to the unique slice. Cheapest where the full plane is big
+(here 30x30 would be 9000). Distinct from CSE/dedup-init (this shrinks ONE const's footprint).
+
+## Pass (claude-derive) DRY — near floor (full structural profile)
+Profiled @6229: fat planes are all locked. bg32 (1,1,10,10) f32 400B = Slice(input) reader-floor;
+cscore (1,4,10,10) f16 800B = 4-orientation corner Conv (Conv-locked); rs0-3 f16 200B each = the 4
+diagonal ray Convs (each a 9x9 kernel with DIRECTION-SPECIFIC pads — can't merge into one grouped
+Conv); tl/tr/bl/br f16 casts feed those Convs (Conv needs float). out10 (1,10,10,10) u8 1000B must
+stay: Pad-after-Where zeroes the out-of-grid border, whereas pad-painted-first would write bgplane
+(channel0=1) into the border and mismatch the all-zero expected border. Split-then-Cast beats
+Cast-then-Split for the corner masks (checked). No >100B reducible plane. PARKED near floor.

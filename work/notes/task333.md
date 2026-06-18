@@ -24,3 +24,11 @@ Output frame Cast-before-Pad (generic_u8frame.py): value plane `t60` (integer, r
 function-preserving (hidden-SAFE even if WALL). Value path ['Einsum', 'MatMul', 'Min', 'ReduceSum']-locked
 (no u8 kernel) -> FLOORED for further dtype at 9915. The value-path lock does NOT block the
 frame; a prior value-path DRY audit (if any) is orthogonal.
+
+## Pass (claude-derive) 9915 -> 9516, +0.0411 [scratch_task333_dotreachbool.py]
+DOT-REACH -> BOOL. The 4 dot-reach planes t25/t33/t42/t51 = Min(matmul,1) feed ONLY their seg-product
+Mul. Triangular-MatMul prefix sums are integer-valued so Min(x,1)-as-0/1-multiplier == Greater(x,0.5).
+Demoted each to bool (Greater(matmul, i6=0.5), reused existing 0.5 const) and rewrote seg Mul(sqreach,
+dotreach) -> Where(dotreach_bool, sqreach_f16, 0). 4x 200B f16 -> 100B bool (-400B). SQ-reaches stay
+f16 (also feed the value-extraction Mul -> dtype-join). Ray machinery otherwise float-locked
+(MatMul/Min/ReduceSum producers). t333 now near floor.

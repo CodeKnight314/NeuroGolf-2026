@@ -3,6 +3,18 @@
 **DONE: 11496 → 4140 (+1.02, claude-derive, r77-pending). 266/266 exact.**
 Build `scratch_task078_stack.py`. Fixed 10×10, palette {0,1,2}. (Phantom-dry.)
 
+## r-tick u8-BAND WIN — 3842 → 3240 (+0.1704) [claude-derive] `scratch_task078_u8band.py`
+Old build used signed `rank = iotaR - low1` (low1 = lowest-1 row, or -1 sentinel) + (rank≥1 & rank≤n2)
+— the subtraction + -1 sentinel forced f16 on the whole row-rank web (rank = 200B [10,10] plane).
+REWROTE the band test as direct UNSIGNED comparisons: with `low1' = low1+1` (shift → non-negative;
+marker cols = maxr+1, no-1 cols = 0), the band {iotaR : low1' ≤ iotaR < low1'+n2} is EXACTLY the
+original (incl the no-1 case [0,n2) — no sentinel behavior change, hidden-safe). new2 =
+GreaterOrEqual(iotaR,low1') & Less(iotaR, low1'+n2). No subtraction, no negatives, no -1 sentinel.
+Eliminates the 200B signed `rank` plane and lets the value/mask web go u8: Ve→u8, ones/twos Equal(u8),
+onesf/rowterm/maxr/colhas1/low1'/hi all u8 (u8 ReduceMax OK). twosf stays f16 (feeds ReduceSum, no u8
+kernel). 266/266 exact. LEVER (findings tick95-vein): a signed `iota - pos` rank+threshold band is an
+unsigned `iota ≥ pos' & iota < pos'+len` window after a +1 shift — kills the signed plane, unlocks u8.
+
 ## Rule (numpy-verified 266/266)
 Per column independently: the colour-2 cells rise and **stack contiguously just
 below the lowest colour-1 cell** in that column (as if anti-gravity pulls them up

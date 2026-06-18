@@ -1,5 +1,16 @@
 # task356 — single-color "between-extremes" fill (cost 5001 -> 3961, +0.233 r-pending claude-derive). 266/266.
 
+## r-tick SUB+CAST→GREATER FUSE — 3961 → 3161 (+0.2256) [claude-derive] `scratch_task356_subfuse.py`
+The four `*_strict_f = Sub(cumsum, ch8_h)` f16 [1,1,10,10] planes (200B each) were consumed ONLY by
+`Cast→bool` (= "strict count != 0"). Since the cumsum minus self is integer ≥0, `!=0 ⟺ >0 ⟺
+Greater(cumsum, self)`. FUSED each Sub+Cast into ONE Greater:
+  has_left=Greater(left_cum,ch8_h); has_right=Greater(row_total,left_cum);
+  has_top=Greater(top_cum,ch8_h);  has_bottom=Greater(col_total,top_cum).
+Eliminates 4 f16 planes (800B) with NO replacement plane (left_cum/top_cum/row_total/col_total stay
+f16 CumSum/ReduceSum outputs, read directly). 266/266 exact, hidden-safe (pure algebraic identity).
+GENERAL LEVER: `Cast(Sub(a,b) → bool)` ≡ `NotEqual(a,b)`, and for a≥b counts ≡ `Greater(a,b)` —
+drops the intermediate difference plane. Same for `Cast(x→bool)` after any subtract-to-test-nonzero.
+
 FIXED 10x10 grid. Rule: for color 8 (the only active channel), fill every cell that sits
 *between* two color-8 cells in its row OR its column (strict prefix-count both directions).
 Construction: ch8_f = Slice(input, ch8) -> CumSum left/top (prefix counts) + ReduceSum row/col

@@ -37,3 +37,30 @@ else is 1-D. NO further obvious headroom without killing the f32 crop (would nee
 ## HIDDEN-SET ASSUMPTIONS: exactly one color-1 and one color-2 singleton; partner colors exactly 7/3;
 grid fixed 15x15 fully in-grid (no IG mask needed). Holds across all 266 local; principled (geometry,
 no fit) so should transfer.
+
+## tick58 (2026-06-17, claude-derive) 10651 -> 9331, +0.132 — REDUCE-BEFORE-CAST
+The note said "NO further headroom without killing the f32 crop" — WRONG. The f32 crops Cf/Pf (1800
+each, the real floor) stay, but the f16 casts C,P (900 each = 1800B) were pure waste: each was only
+consumed to make SMALL reductions/projections.
+  - centerRow/centerCol: Cast(ReduceMax(Cf f32, ax3/ax2)) instead of ReduceMax(C f16) — reduce on
+    the f32 crop, cast the (1,2,15,1)/(1,2,1,15) result. Masks 0/1 -> exact in f16.
+  - Vcenter rebuilt from centerRow (x) centerCol via the size-1-contraction einsum
+    'ncim,ncmj,zc->nzij' (single-cell mask = row-mask (x) col-mask), so C is never needed.
+  - colProfile/rowProfile: Einsum(Pf f32, CfCm/CfRm f32) then Cast the (1,2,15,1) result. Counts
+    <=15 -> exact in both dtypes. So P is never needed either.
+Drop C+P (-1800), add 4 small f32 reduce/proj temps (+480). Net -1320. 266/266 byte-identical.
+REUSABLE (findings tick58): whenever a forced-f32 crop/plane is Cast to f16 only to feed REDUCEs or
+mask-contracting einsums, push the reduce/projection up onto the f32 tensor and cast the small
+result — the full f16 plane vanishes. Safe iff values are integers exactly representable in both
+dtypes (0/1 masks, small counts). Generalizes the einsum-crop family to the f16-cast boundary.
+
+## DRY (claude-derive, post-tick58) — value-einsum merge parked
+9331 cost. Re-confirmed Cf/Pf f32 [1,2,15,15] (1800 ea, input-coupled Einsum 'nkij,ck,pi,qj->ncpq')
+are the irreducible floor. Vcenter/VarmV/VarmH f16 (450 ea, Einsum 'ncim,ncmj,zc->nzij') are
+Einsum-float-locked → can't u8; Vp1=Sum(3 arms,ones15)→Vu8=Cast already minimal.
+PARKED LEVER (est −470..−870B, risky): merge the 3 arm einsums + the +1 into ONE stacked-arm einsum
+'ncaim,ncamj,zca->nzij' where RowStack=Concat([centerRow,vertRow,centerRow,ones],a-axis),
+ColStack=Concat([centerCol,centerCol,horizCol,ones]), Wstack[z,c,a] folds cvW/pvW/(+1 via the ones
+arm, set Σ_c W[z,c,3]=1). Removes Vcenter/VarmV/VarmH/Vp1 (1800B) but adds 8 Unsqueeze + 2 Concat +
+RowStack/ColStack (~480B) + Vmerged(450) — the scaffolding eats most of the gain, hence parked.
+Worth it only if the stacks can be built without per-arm Unsqueeze overhead. 266/266 must hold.

@@ -14,3 +14,9 @@ FOOTGUN (281/256/197): ORT Cast(float→u8) SATURATES negatives to 0, colliding 
 — so the -1 o.o.g. sentinel was flipped to +100 before the cast (byte-exact; Equal(100,palette)=empty).
 Hidden-safe: function-preserving dtype/structural replica, same fixed box → same hidden coverage.
 Tool: work/collapse_u8.py 197. See work/notes/findings.md (one-hot collapse, f16-value-plane variant).
+
+## tick86 DROP-UNIT-CHANNEL / 2D-tail (claude-derive) — 9189 -> 9001, +0.0207. 267/267.
+Net runs entirely in 2D (15,12). Tail was masked(15,12 f16)->Cast->masked_ch(15,12 u8)->Reshape->
+valu8(1,1,15,12)->Pad(u_sent=100)->valp(1,1,30,30)->Equal(u_pal (1,10,1,1)). Cast masked straight to
+a 2D u8 `mu8`, Pad in 2D (pad2d_197=[0,0,15,18]) -> (30,30), Equal broadcasts (30,30) vs (1,10,1,1)
+-> (1,10,30,30). Dropped BOTH masked_ch and valu8, keeping one 180B u8 plane.

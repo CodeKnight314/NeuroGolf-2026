@@ -35,3 +35,14 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 - working mem by dtype: f32:2968B, u8:560B, i32:240B, i64:208B, bool:60B
 - dominant tensor: crop [1, 10, 7, 8] f32 (2240B)
 - optimization landed on: low-precision u8 planes; works on ~1x1 crop, Pad to 30 (output-free); Einsum/Conv value-plane collapse; reduction-based feature extraction
+
+## tick63 (claude-derive, 2026-06-17): drop redundant u8 cast before free Pad->output, 4379->3819 +0.137 (output is FREE at any dtype; prior u8 output-frame demote was net +560B)
+
+## tick-f16ramp — 3819 → 3575 (gate +0.066, claude-derive). 266/266.
+`scratch_task031_f16ramp.py`. crop [1,10,7,8] f32 = 2240B (Slice of f32 input) is the irreducible
+floor — slicing a 1-ch value plane needs a 3600B full-frame Einsum first (worse). Demoted the bbox-
+FINDING chain to f16: row_ramp/col_ramp (iota 0..29, exact in f16) and row_f/col_f/row_ix/col_ix
+(120→60B each, 4 planes = -240B). Index maxes are <30 → exact in f16. CAUTION: this net ships TIGHT
+value_info the scorer needs for the data-dependent Slice crop shape — do NOT `del g.value_info`
+(strict re-inference would over-approximate the Slice → unmeasurable). PATCH demoted tensors'
+value_info elem_type in place (row_f/col_f/row_ix/col_ix/r1_f/c1_f → f16). At floor now (crop dominates).

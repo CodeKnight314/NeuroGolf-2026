@@ -43,3 +43,9 @@ The u8 tail was already mined (r145). Remaining f32 mass = out6=Einsum(mask3,V3)
 out6=Einsum(mask3_h,V3_h) inherits f16. out9h=Cast(out9_f16->u8) unchanged. Index/count spine
 (count/cadj -1000 sentinel/maxc/ind) stays f32 -- off the value path, untouched. No opset bump
 (f16 Einsum/Reshape native). Replica (dtype/sentinel-only, byte-exact) -> hidden-set safe.
+
+# task304 — bool-pad tail (value-plane crossover) (1724 -> 1634, +0.054, claude-derive)
+Tail was +1-offset value-plane: Vp1 (1,1,9,9) u8 -> Pad to (1,1,30,30) u8 'padded' 900B -> Equal(palp1
+[1..10]) -> output. Output grid is 9x9 and 9*9*10=810 < 30*30=900, so tick59 BOOL-PAD wins: Equal at
+9x9 -> (1,10,9,9) bool 810B -> Pad bool (default False) -> output free. -90B. 266/266. Right at the
+K^2<90 crossover. Remaining floor: out6 f16 (1,1,3,3,3,3) MatMul-locked + small Einsum readers.

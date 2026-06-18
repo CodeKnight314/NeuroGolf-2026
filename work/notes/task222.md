@@ -43,3 +43,16 @@ SOLID-BLOCK DETECTION: uniform-window = AveragePool==MaxPool & max>0 (cheap min-
 then ConvTranspose with an all-ones kernel DILATES window-top-left hits back to covered cells
 (OR-dilation, correct anchoring). Run the whole detect/dilate path in f16. Use a KxL and LxK pair
 to be orientation-agnostic.
+
+## tick48 (claude-derive 2026-06-17): U8 VALUE-TAIL DEMOTE 10279->9766 (+0.051), 266/266
+The compositing tail ran in f16: mk=Where(kept,Vf,0) [f16 512] -> masked=Where(ingrid,mk,99)
+[f16 512] -> maskedu=Cast(masked,u8) [256] -> Pad. But the values are only colors 0..9 +
+sentinel 99 (all u8-exact). Inserted ONE Cast Vf->Vu8 (after the float pools that genuinely
+need f16), rewired both Wheres to uint8 (zero_u8, reuse p99u=99 as the ingrid sentinel),
+dropped the masked->maskedu Cast (masked is already u8). Pad consumes masked directly. Net
+-512 (mk/masked 512->256 each, maskedu cast removed, +Vu8 256), -2 unused-const params.
+uint8 Where IS implemented in local ORT (only the bool-branch Where kernel is missing; u8
+data branches are fine). LEVER (value-tail u8 demote, generalizes tick39): a float compositing
+tail below the float detection ops, carrying only small-int color values + a <256 sentinel,
+demotes to u8 — cast the value plane to u8 ONCE after the last float-required op, run all
+Where/select in u8, and drop any trailing ->u8 Cast (Pad re-onehot tail wants u8 anyway).

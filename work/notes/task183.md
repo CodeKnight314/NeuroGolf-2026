@@ -40,3 +40,32 @@ Adopted byte-exact net from `submission-from-team/` (local train+test+arc-gen ex
 ## fp16 demote (2026-06-16): via demote_v2.py
 Mechanical f32→f16 demote with pinned-f32 island (couplers reading input + no-f16-kernel ops),
 boundary casts auto-inserted; byte-exact under scorer DISABLE_ALL.
+
+## tick59 (2026-06-17, claude-derive) 2478 -> 2122, +0.155 — OPSET-BUMP BOOL-PAD TAIL
+Tail was Equal->bool one-hot oh_b(360) -> Cast u8 oh(360) -> Pad to 30x30 -> u8 output. The u8 cast
+existed ONLY because opset-12 Pad is numeric-only. Bumped opset 12->14, Pad the BOOL one-hot oh_b
+DIRECTLY -> BOOL output (pad const = False), dropped the u8 plane (-360). Note: opset 13+ moved
+ReduceSum's `axes` from ATTR to INPUT — had to rewrite both ReduceSum nodes (axes int64 init,
+keepdims stays attr) or the checker rejects them. 265/265 byte-identical.
+VALUE-PLANE collapse does NOT apply (6x6 < 9x9 small-grid floor — padding a (1,1,30,30) sentinel
+plane (900B) costs more than the 10-ch one-hot it replaces). cidx int64 (640B, biggest item) is
+LOCKED by GatherND batch_dims=2 (needs the (1,10,4,2) channel-replicated index).
+REUSABLE: for any opset<=13 net whose tail Casts a bool one-hot to numeric just to feed a numeric
+Pad-to-30 then outputs, bump to 14 + Pad the bool directly to a BOOL output. Distinct from tick51
+value-plane (that's for LARGE grids); this is the small-grid sibling. Watch the ReduceSum axes
+attr->input migration on any opset bump.
+
+## einsum-corner read — 2122 → 1483 (gate +0.3583, claude-derive). 265/265.
+`scratch_task183_einsumcorner.py`. The GatherND corner-read's index `cidx [1,10,4,2]` int64 = 640B
+(Expand of lmask*lastW across all 10 channels) was the single biggest tensor (~30% of cost).
+REPLACED the whole GatherND chain (cidx_bc+cidx+cor_oh+cor_oh_to10+cor_w+cor = ~1032B) with ONE
+selection-Einsum that folds row/col-select AND channel→color collapse:
+  rowsel[2,30] = Cast(Equal(iota30[1,30], [0,lastW]^T[2,1]))   # onehot rows {0, W-1}, f32
+  corners_val = Einsum('nchw,Rh,Cw,c->nRC', input, rowsel, rowsel, wvals[0..9]) -> [1,2,2] f32
+  cor4 = Cast(Reshape(corners_val,[1,1,1,4]), f16)             # row-major = TL,TR,BL,BR (lmask order)
+KEY LESSON: a strided Slice (start=[0,0],end=[W,W],step=[lastW,lastW]) ALSO grabs the 4 corners and is
+~590B cheaper on paper, BUT its output shape is VALUE-dependent -> infer_shapes(strict) yields a
+symbolic dim -> scorer returns "performance could not be measured" (and all-zero dummy W=0 -> negative
+step crashes). GatherND/Einsum-with-static-index-shapes are static-inferable; dynamic-VALUE Slice/steps
+are not. Prefer selection-vector Einsum for dynamic corner/edge reads — folding wvals into the same
+Einsum gives the color values directly with NO big intermediate (corners_val is only 16B).
